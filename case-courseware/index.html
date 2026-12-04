@@ -187,6 +187,9 @@ table.matrix tr:nth-child(even) td:first-child{background:#f3f6fd}
 .modal-origin{background:#f5f7fc;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--sub);margin:10px 0 16px;line-height:1.7}
 .modal-origin .jp{color:var(--ink)}
 .modal-label{font-size:12px;font-weight:800;color:var(--sub);margin:0 0 8px}
+.modal-lang-intro{font-size:13.5px;line-height:1.8;color:var(--sub);background:#fbfcff;border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin:0 0 12px}
+.modal-divider{display:flex;align-items:center;gap:10px;margin:20px 0 10px;color:var(--sub);font-size:11.5px;font-weight:900;letter-spacing:.08em}
+.modal-divider::before,.modal-divider::after{content:"";height:1px;background:var(--line);flex:1}
 .modal-case .point{margin:8px 0}
 .modal-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .modal-actions .btn{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
@@ -510,7 +513,7 @@ table.matrix tr:nth-child(even) td:first-child{background:#f3f6fd}
   </div>
   <div class="callout">
     <h3>字母·数词 → C 层基础课程</h3>
-    <p>矩阵中只要是「用字母表示基数/序数」的单元格（希伯来字母、阿拉伯字母、阿拉伯字母数字、梵语数词、希腊语数词、爱奥尼亚字母数字、拉丁语数词、罗马数字），点击即可打开该行对应的 C 层格知识点，并朗读日语例句。现代阿拉伯数字列仅作索引，不链接。</p>
+    <p>矩阵中只要是「用字母表示基数/序数」的单元格（希伯来字母、阿拉伯字母、阿拉伯字母数字、梵语数词、希腊语数词、爱奥尼亚字母数字、拉丁语数词、罗马数字），点击即可打开：<b>该语言系统的迷你基础课</b>（文字·数词说明＋原文朗读）＋<b>该行 C 层格知识点</b>（日语例句＋朗读）。现代阿拉伯数字列仅作索引，不链接。</p>
   </div>
   <div class="matrix-wrap">
     <table class="matrix" id="matrix-table"></table>
@@ -531,10 +534,11 @@ table.matrix tr:nth-child(even) td:first-child{background:#f3f6fd}
 <div class="modal-backdrop" id="case-modal" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="case-modal-title">
     <button class="modal-close" id="case-modal-close" aria-label="关闭">×</button>
-    <div class="modal-kicker">文明矩阵 → C 层基础课程</div>
+    <div class="modal-kicker" id="case-modal-kicker">文明矩阵 → 言語別基礎課程 + C 層基礎課程</div>
     <h3 id="case-modal-title"></h3>
     <div class="modal-origin" id="case-modal-origin"></div>
-    <p class="modal-label">C 层基础课程 · 格知识点的核心标记与例句</p>
+    <p class="modal-lang-intro" id="case-modal-lang-intro"></p>
+    <div class="modal-divider">C 層基礎課程 · 日本語の格</div>
     <div class="modal-case" id="case-modal-case"></div>
     <div class="modal-actions">
       <button class="btn primary" id="case-modal-speak">🔊 朗读日语例句</button>
@@ -4965,6 +4969,48 @@ const DATA = {
  ]
 };
 const C_BY_ID = Object.fromEntries(DATA.cCases.map(c => [c.id, c]));
+const LANG_INFO = {
+  '希伯来文字母与数词': {
+    title: 'ヘブライ文字と数詞',
+    intro: 'ヘブライ文字は22字＋終端形5字。各字母に数値があり（ゲマトリア）、基数詞・序数詞は語形でも表される。0は אֶפֶס (efes)。',
+    tts: 'he-IL',
+  },
+  '阿拉伯语字母': {
+    title: 'アラビア文字（アブジャド）',
+    intro: 'アラビア文字は28字。伝統的なアブジャド順では各字母に数値が割り当てられる。',
+    tts: 'ar-SA',
+  },
+  '阿拉伯字母数字': {
+    title: 'アラビア字母数字（アブジャド数詞）',
+    intro: 'アラビア文字のアブジャド数値と、基数詞・序数詞の語形。0は صِفْر (ṣifr)。',
+    tts: 'ar-SA',
+  },
+  '梵语数词': {
+    title: 'サンスクリット数詞',
+    intro: 'デーヴァナーガリー数字（०१२३…）と、サンスクリットの基数詞・序数詞。0は शून्य (śūnya)。',
+    tts: 'hi-IN',
+  },
+  '古希腊语数词': {
+    title: '古代ギリシア語数詞',
+    intro: '古代ギリシア語の基数詞・序数詞。0は μηδέν (mēdén)。',
+    tts: 'el-GR',
+  },
+  '古希腊爱奥尼亚字母数字': {
+    title: 'イオニア式字母数字',
+    intro: 'ギリシア文字を数値として使うイオニア式（αʹ=1, βʹ=2…）。',
+    tts: 'el-GR',
+  },
+  '拉丁语数词': {
+    title: 'ラテン語数詞',
+    intro: 'ラテン語の基数詞・序数詞。0は nihil / nūllus。',
+    tts: 'it-IT',
+  },
+  '古典罗马数字': {
+    title: 'ローマ数字',
+    intro: 'I, V, X, L, C, D, M の字母で表す古典ローマ数字。',
+    tts: 'it-IT',
+  },
+};
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
@@ -5208,13 +5254,17 @@ const LANG_TTS = {
 function openCaseModal(caseId, lang, text) {
   const c = C_BY_ID[caseId];
   if (!c) return;
-  $('#case-modal-title').textContent = `${c.id} ${c.name}`;
-  $('#case-modal-origin').innerHTML = `<b>文明矩阵原文</b>（${esc(lang)}）<br><span class="jp">${esc(text).replace(/ \| /g, '<br>')}</span>`;
+  const info = LANG_INFO[lang] || { title: lang || '文明基礎', intro: '', tts: 'ja-JP' };
+  const num = caseId.replace(/^C0*/, '') || '0';
+  $('#case-modal-kicker').textContent = '文明矩阵 → 言語別基礎課程 + C 層基礎課程';
+  $('#case-modal-title').textContent = `${info.title} · ${num}`;
+  $('#case-modal-origin').innerHTML = `<b>${esc(info.title)}</b> · 行列原文<br><span class="jp">${esc(text).replace(/ \| /g, '<br>')}</span>`;
+  $('#case-modal-lang-intro').textContent = info.intro || '';
   $('#case-modal-case').innerHTML = c.points.map(p => pointHTML(p)).join('');
   $('#case-modal-speak').onclick = () => speak(c.points[0]?.example || '');
   $('#case-modal-speak-origin').onclick = () => {
     const clean = String(text).replace(/ \| /g, '。').replace(/ \/ /g, '。');
-    speakWithLang(clean, LANG_TTS[lang] || 'ja-JP');
+    speakWithLang(clean, info.tts || 'ja-JP');
   };
   $('#case-modal-link').onclick = (e) => {
     e.preventDefault();
