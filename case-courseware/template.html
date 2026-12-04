@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日语格位与命题斜格 · 完整课件</title>
+<meta name="description" content="从物与人的实体格，到命题斜格，再到认知格的日语语法课件。34 个实体格、24 个命题格、12 个认知功能，255 个语法点，一点一例句。">
+<style>
+:root{
+  --bg:#f5f7fb; --card:#ffffff; --ink:#1c2333; --sub:#5b6478; --line:#e4e7f0;
+  --acc:#4f6ef7; --acc-dark:#33418f; --acc-soft:#eef1ff;
+  --c:#2f9e44; --c-bg:#e9f7ed; --c-line:#b7e4c7;
+  --p:#e8590c; --p-bg:#fff0e6; --p-line:#ffd8bf;
+  --m:#7048e8; --m-bg:#f0ebff; --m-line:#d8ccff;
+  --radius:18px;
+  --shadow:0 6px 24px rgba(30,40,90,.10);
+  --shadow-sm:0 2px 10px rgba(30,40,90,.07);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;
+  line-height:1.75;-webkit-font-smoothing:antialiased;
+}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit;cursor:pointer}
+code{background:#eceff7;border-radius:6px;padding:1px 6px;font-size:.92em}
+.hero{
+  position:relative;overflow:hidden;color:#fff;
+  background:linear-gradient(135deg,#232a5c 0%,#33418f 45%,#6b3fd4 100%);
+  padding:64px 20px 88px;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(700px 340px at 15% 0%,rgba(255,255,255,.18),transparent 60%),
+             radial-gradient(600px 300px at 90% 20%,rgba(255,180,120,.18),transparent 60%);
+}
+.hero-inner{position:relative;max-width:1080px;margin:0 auto}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;opacity:.72;font-weight:700}
+.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.15;margin:14px 0 10px;letter-spacing:.02em}
+.hero .lead{font-size:clamp(16px,2.2vw,21px);opacity:.95;margin:0 0 14px;font-weight:600}
+.hero .intro{max-width:820px;font-size:14.5px;line-height:1.9;opacity:.82;margin:0 0 22px}
+.stats{display:flex;flex-wrap:wrap;gap:14px;margin:26px 0 24px}
+.stats > div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 18px;min-width:120px;backdrop-filter:blur(6px)}
+.stats b{display:block;font-size:26px;line-height:1.2}
+.stats span{font-size:12px;opacity:.78}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;padding:11px 18px;font-size:14px;font-weight:700;border:1.5px solid transparent;transition:.18s}
+.btn.primary{background:#fff;color:#2b2f6b}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.btn.ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.28);color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.16)}
+.tabs{
+  position:sticky;top:0;z-index:40;display:flex;gap:6px;overflow-x:auto;
+  padding:10px 14px;background:rgba(245,247,251,.92);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+  scrollbar-width:thin;
+}
+.tabs::-webkit-scrollbar{height:6px}
+.tabs::-webkit-scrollbar-thumb{background:#cfd5e6;border-radius:99px}
+.tab{
+  white-space:nowrap;border:1.5px solid transparent;background:#fff;color:var(--sub);
+  border-radius:99px;padding:7px 14px;font-size:13px;font-weight:700;transition:.15s;
+}
+.tab:hover{border-color:#c9d0e6;color:var(--ink)}
+.tab.active{background:var(--acc-dark);border-color:var(--acc-dark);color:#fff;box-shadow:0 4px 14px rgba(51,65,143,.25)}
+main{max-width:1120px;margin:0 auto;padding:26px 16px 72px}
+.panel{display:none;animation:fade .22s ease}
+.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.section-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin:6px 0 18px}
+.section-head h2{font-size:clamp(24px,3.2vw,32px);margin:0;letter-spacing:.01em}
+.section-head p{margin:4px 0 0;color:var(--sub);font-size:14px}
+.count-pill{background:var(--acc-soft);color:var(--acc-dark);border-radius:99px;padding:5px 12px;font-size:12.5px;font-weight:800;white-space:nowrap}
+.callout{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:14px;padding:16px 18px;margin:16px 0;box-shadow:var(--shadow-sm)}
+.callout h3{margin:0 0 6px;font-size:16px}
+.callout p{margin:0;color:var(--sub);font-size:14px}
+.grid{display:grid;gap:16px}
+.grid.two{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.grid.three{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow-sm)}
+.card h3{margin:0 0 8px;font-size:17px}
+.card p{margin:0;color:var(--sub);font-size:14px}
+.continuum{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:stretch;margin:18px 0 22px}
+.cont-card{border-radius:var(--radius);padding:20px;border:1.5px solid;position:relative;overflow:hidden}
+.cont-card.c{background:var(--c-bg);border-color:var(--c-line)}
+.cont-card.p{background:var(--p-bg);border-color:var(--p-line)}
+.cont-card.m{background:var(--m-bg);border-color:var(--m-line)}
+.cont-kicker{font-size:11.5px;font-weight:900;letter-spacing:.12em;opacity:.65}
+.cont-card h3{margin:6px 0 6px;font-size:19px}
+.cont-card p{margin:0;color:var(--sub);font-size:13.5px}
+.cont-ex{margin-top:14px;background:rgba(255,255,255,.72);border-radius:10px;padding:10px 12px;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;font-size:14px}
+.arrow{display:flex;align-items:center;justify-content:center;font-size:26px;color:#a6afc8;font-weight:300}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.badge{display:inline-flex;align-items:center;gap:4px;border-radius:99px;padding:3px 10px;font-size:11.5px;font-weight:800;background:#eef1f7;color:#4a5368;white-space:nowrap}
+.badge.c{background:var(--c-bg);color:#1e6b32}
+.badge.p{background:var(--p-bg);color:#a33d05}
+.badge.m{background:var(--m-bg);color:#4d2fb0}
+.badge.n1{background:#fff4d6;color:#8a5a00}
+.badge.n1-A{background:#ffe3e3;color:#a61b1b}
+.badge.n1-B{background:#e7f0ff;color:#1f4fa3}
+.case-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:16px 0;box-shadow:var(--shadow-sm);border-top:5px solid var(--line)}
+.case-card.c{border-top-color:var(--c)}
+.case-card.p{border-top-color:var(--p)}
+.case-card.m{border-top-color:var(--m)}
+.case-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.case-id{display:inline-flex;align-items:center;justify-content:center;min-width:48px;height:28px;border-radius:8px;background:var(--acc-dark);color:#fff;font-size:12px;font-weight:900;letter-spacing:.04em;padding:0 8px}
+.case-card.c .case-id{background:var(--c)}
+.case-card.p .case-id{background:var(--p)}
+.case-card.m .case-id{background:var(--m)}
+.case-head h3{margin:0;font-size:20px;line-height:1.35}
+.case-head h3 small{font-size:13px;color:var(--sub);font-weight:600;margin-left:4px}
+.def{margin:12px 0 6px;font-size:14.5px;color:var(--ink)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--sub);font-size:12.5px;margin:6px 0}
+.meta span{background:#f4f6fb;border-radius:8px;padding:2px 8px}
+.note{color:var(--sub);font-size:13px;margin:8px 0 0}
+.point-list{margin-top:14px;display:grid;gap:8px}
+.point{display:flex;gap:10px;align-items:flex-start;background:#fafbfe;border:1px solid #edf0f7;border-radius:12px;padding:10px 12px}
+.point-main{min-width:0;flex:1}
+.form{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:8px;padding:1px 9px;font-size:13px;font-weight:900;color:var(--acc-dark);margin-bottom:3px}
+.case-card.c .form{color:#1e6b32;border-color:var(--c-line);background:var(--c-bg)}
+.case-card.p .form{color:#a33d05;border-color:var(--p-line);background:var(--p-bg)}
+.case-card.m .form{color:#4d2fb0;border-color:var(--m-line);background:var(--m-bg)}
+.example{margin:0;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;font-size:15.5px;line-height:1.7;color:#1f2638}
+.speak{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:10px;width:36px;height:36px;font-size:16px;line-height:1;display:inline-flex;align-items:center;justify-content:center;transition:.15s}
+.speak:hover{background:var(--acc-soft);border-color:#c9d0e6;transform:translateY(-1px)}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 18px}
+.search{flex:1 1 260px;min-width:220px;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;font-size:14px;outline:none;transition:.15s}
+.search:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(79,110,247,.12)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:7px 13px;font-size:12.5px;font-weight:800;color:var(--sub)}
+.seg button.active{background:var(--acc-dark);border-color:var(--acc-dark);color:#fff}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--shadow-sm)}
+table.data{border-collapse:collapse;width:100%;min-width:760px;font-size:13.5px}
+table.data th,table.data td{border-bottom:1px solid #eef0f6;padding:10px 12px;text-align:left;vertical-align:top}
+table.data th{position:sticky;top:0;background:#f1f4fb;color:#3f4862;font-size:12px;letter-spacing:.03em;z-index:2}
+table.data tr:last-child td{border-bottom:none}
+table.data tbody tr:hover{background:#fafbff}
+table.data .jp{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;font-size:14.5px}
+.matrix-wrap{overflow:auto;max-height:72vh;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--shadow-sm)}
+table.matrix{border-collapse:separate;border-spacing:0;min-width:1500px;font-size:12.5px}
+table.matrix th,table.matrix td{border-right:1px solid #eef0f6;border-bottom:1px solid #eef0f6;padding:8px 10px;vertical-align:top;line-height:1.55}
+table.matrix th{position:sticky;top:0;background:#eef2fb;z-index:3;text-align:left;font-size:11.5px;color:#3f4862}
+table.matrix td:first-child,table.matrix th:first-child{position:sticky;left:0;background:#f7f9fe;z-index:2}
+table.matrix th:first-child{z-index:4}
+table.matrix tr:nth-child(even) td{background:#fbfcff}
+table.matrix tr:nth-child(even) td:first-child{background:#f3f6fd}
+.quiz-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);max-width:820px;margin:18px auto}
+.quiz-top{display:flex;justify-content:space-between;gap:10px;color:var(--sub);font-size:13px;font-weight:800}
+.quiz-prompt{margin:16px 0 8px;color:var(--sub);font-size:14px}
+.quiz-sentence{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;font-size:clamp(20px,3vw,27px);line-height:1.8;margin:10px 0 20px;color:#1b2233}
+.quiz-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.quiz-opt{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;font-size:15px;font-weight:800;text-align:left;transition:.15s}
+.quiz-opt:hover{border-color:var(--acc);background:var(--acc-soft)}
+.quiz-opt.correct{border-color:#2f9e44;background:#e9f7ed;color:#1e6b32}
+.quiz-opt.wrong{border-color:#d64545;background:#ffecec;color:#a61b1b}
+.quiz-opt:disabled{cursor:default;opacity:.92}
+.quiz-feedback{margin-top:16px;border-radius:12px;padding:12px 14px;font-size:14px;display:none}
+.quiz-feedback.show{display:block}
+.quiz-feedback.ok{background:#e9f7ed;color:#1e6b32;border:1px solid #b7e4c7}
+.quiz-feedback.ng{background:#ffecec;color:#a61b1b;border:1px solid #ffc9c9}
+.quiz-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+.quiz-actions button{border:none;background:var(--acc-dark);color:#fff;border-radius:12px;padding:10px 18px;font-weight:800}
+.quiz-actions button:disabled{opacity:.35;cursor:not-allowed}
+.quiz-result{text-align:center;padding:10px 0 4px}
+.quiz-result b{font-size:40px;display:block;color:var(--acc-dark)}
+.footer{border-top:1px solid var(--line);color:var(--sub);font-size:12.5px;text-align:center;padding:26px 16px 40px;line-height:1.9}
+.footer a{font-weight:700}
+.kbd{display:inline-block;border:1px solid #d4d9e8;border-bottom-width:2px;border-radius:6px;padding:0 6px;font-size:12px;background:#fff}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 18px}
+.toc a{font-size:12px;font-weight:800;background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:var(--sub)}
+.toc a:hover{border-color:var(--acc);color:var(--acc);text-decoration:none}
+@media(max-width:860px){
+  .continuum{grid-template-columns:1fr}
+  .arrow{transform:rotate(90deg);padding:2px 0}
+  .hero{padding:48px 16px 70px}
+}
+@media(max-width:560px){
+  .case-card{padding:16px}
+  .point{padding:9px 10px}
+  .example{font-size:14.5px}
+  .stats > div{flex:1 1 40%;min-width:0}
+  .tabs{padding:8px 10px}
+}
+@media print{
+  .hero,.tabs,.toolbar,.speak,.quiz-actions,.footer{display:none!important}
+  .panel{display:block!important}
+  .case-card,.card,.table-wrap{box-shadow:none;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">CASE GRAMMAR · OBLIQUE CONTINUUM</div>
+    <h1>日语格位与命题斜格</h1>
+    <p class="lead">从「物与人的矩阵」到「命题的矩阵」，再到「认知的矩阵」</p>
+    <p class="intro">原《Cases》表把 34 个语义格与多文明的文字·数词锚点交叉；本课件把它扩展为一条「斜化连续体」：实体格 → 关系名词格 → 命题格 → 认知格。每个语法点配一句例句。</p>
+    <div class="stats">
+      <div><b>34</b><span>C 层实体格</span></div>
+      <div><b>24</b><span>P 层命题格</span></div>
+      <div><b>12</b><span>M 层认知格</span></div>
+      <div><b>255</b><span>一点一例句</span></div>
+    </div>
+    <div class="hero-actions">
+      <a class="btn primary" href="#p-layer" data-tab="p-layer">从 P 层开始</a>
+      <a class="btn ghost" href="#examples" data-tab="examples">浏览全部例句</a>
+      <a class="btn ghost" href="#quiz" data-tab="quiz">自测 20 题</a>
+      <a class="btn ghost" href="#matrix" data-tab="matrix">文明矩阵</a>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs" aria-label="课件章节">
+  <button class="tab active" data-target="overview">概览</button>
+  <button class="tab" data-target="theory">理论</button>
+  <button class="tab" data-target="c-layer">C 层 · 实体格</button>
+  <button class="tab" data-target="p-layer">P 层 · 命题斜格</button>
+  <button class="tab" data-target="m-layer">M 层 · 认知格</button>
+  <button class="tab" data-target="mapping">对应表</button>
+  <button class="tab" data-target="polysemy">多义性</button>
+  <button class="tab" data-target="examples">例句总览</button>
+  <button class="tab" data-target="quiz">自测</button>
+  <button class="tab" data-target="matrix">文明矩阵</button>
+</nav>
+
+<main>
+
+<section class="panel active" id="overview">
+  <div class="section-head">
+    <div>
+      <h2>一条斜化连续体</h2>
+      <p>同一份语法材料，三个存在论层次：物 → 命题 → 认知。</p>
+    </div>
+    <span class="count-pill">255 个语法点 · 一点一例句</span>
+  </div>
+
+  <div class="continuum">
+    <div class="cont-card c">
+      <div class="cont-kicker">S0–S1 · C 层</div>
+      <h3>实体格 · 物与人的矩阵</h3>
+      <p>人、物、场所、时间等实体参与者的格。拥有 0–33 的数词·文字锚点。</p>
+      <div class="cont-ex">太郎が花を母に贈った。</div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="cont-card p">
+      <div class="cont-kicker">S2 · P 层</div>
+      <h3>命题斜格 · 命题的矩阵</h3>
+      <p>斜格的再斜化。节与命题之间的关系，脱去物的维度。</p>
+      <div class="cont-ex">雨が降ったために中止になった。</div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="cont-card m">
+      <div class="cont-kicker">S3 · M 层</div>
+      <h3>认知格 · 认知的矩阵</h3>
+      <p>话者的认识、评价、义务。主观世界；不再是格，而是命题态度。</p>
+      <div class="cont-ex">明日は雨に違いない。</div>
+    </div>
+  </div>
+
+  <div class="grid three">
+    <div class="card">
+      <h3>原表：物与人的矩阵</h3>
+      <p>34 个语义格 × 多文明文字·数词锚点。C 层关心「谁对谁做了什么」，是实体参与者之间的格关系。</p>
+    </div>
+    <div class="card">
+      <h3>补充：命题斜格</h3>
+      <p>P 层把格从名词句扩展到节与命题。它不再数物，而是数「关系」：原因、目的、条件、让步、时间、领域……</p>
+    </div>
+    <div class="card">
+      <h3>极点：认知格</h3>
+      <p>M 层是斜化的极点。命题关系进一步主观化，变成话者的确信、推量、义务、评价。它是「命题态度」，不是格。</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <h3>为什么 P 层没有数词·文字锚点？</h3>
+    <p>C 层可以挂在 0–33 的数词·文字网格上，因为实体、身体、空间、时间可以被计数、被命名。P 层则与这个网格脱钩，改用 P01–P24 的独立轴。命题关系不直接对应数词·文字的库存——这正是「脱去物的维度」的结构性证据。</p>
+  </div>
+
+  <div class="grid two" style="margin-top:16px">
+    <div class="card">
+      <h3>怎么用这份课件</h3>
+      <p><b>1.</b> 先看「理论」，理解 S0–S3 四段与四个操作。<br>
+         <b>2.</b> 在「C 层」确认实体格的锚点。<br>
+         <b>3.</b> 在「P 层」逐卡学习 24 个命题格，每个形式读一句例句。<br>
+         <b>4.</b> 用「例句总览」检索 255 个点，用「自测」检查。<br>
+         <b>5.</b> 最后回到「文明矩阵」，看多文明锚点如何只属于 C 层。</p>
+    </div>
+    <div class="card">
+      <h3>标记说明</h3>
+      <p><span class="badge c">C 层</span> 实体格　<span class="badge p">P 层</span> 命题斜格　<span class="badge m">M 层</span> 认知格<br>
+         <span class="badge n1 n1-A">N1 A</span> 高频 N1 复合辞　<span class="badge n1 n1-B">N1 B</span> 次级 N1 复合辞<br>
+         🔊 = 浏览器语音朗读（Web Speech API）。</p>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="theory">
+  <div class="section-head">
+    <div>
+      <h2>理论：格的四段斜化</h2>
+      <p>从实体到关系名词，再到命题，最后到认知。</p>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>阶段</th><th>名称</th><th>被标记体</th><th>操作</th><th>典型形式</th><th>原表对应</th><th>锚点</th></tr></thead>
+      <tbody>
+        <tr><td><b>S0</b></td><td>实体格</td><td>人·物·场所·时间</td><td>格助词直接标记</td><td>が・を・に・で・と・から・まで・より</td><td>C00–C07, C10–C19, C24–C26</td><td>0–33 数词·文字</td></tr>
+        <tr><td><b>S1</b></td><td>关系名词格</td><td>抽象名词·关系名词</td><td>关系名词化</td><td>原因・目的・样态・立场・根据・限度</td><td>C08–C09, C20–C23, C27–C33</td><td>0–33 数词·文字</td></tr>
+        <tr><td><b>S2</b></td><td>命题格</td><td>节·命题</td><td>命题化·连接辞化</td><td>ために・のに・ものの・につれて・を契機に</td><td>P01–P24</td><td>无（P 轴）</td></tr>
+        <tr><td><b>S3</b></td><td>认知格</td><td>话者的认知内容</td><td>主观化·情态化</td><td>わけだ・はずだ・べきだ・かもしれない</td><td>M01–M12（不是格）</td><td>无（态度类型）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin:26px 0 10px">四个操作</h3>
+  <div class="grid two">
+    <div class="card"><h3>1. 名词化</h3><p>把命题变成名词句：雨が降った → 雨のため／雨のおかげ／雨のせい。</p></div>
+    <div class="card"><h3>2. 关系名词化</h3><p>把关系本身抽成名词：原因・目的・样态・立场・根据・限度。</p></div>
+    <div class="card"><h3>3. 命题化</h3><p>把关系名词变成连接辞·复合辞：ために・のに・ものの・につれて・を契機に。</p></div>
+    <div class="card"><h3>4. 认知化</h3><p>把命题关系变成话者的认识·评价：わけだ・はずだ・べきだ・かもしれない。</p></div>
+  </div>
+
+  <h3 style="margin:26px 0 10px">三个判定测试</h3>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>测试</th><th>问题</th><th>判定</th></tr></thead>
+      <tbody>
+        <tr><td>名词化测试</td><td>P 能否还原为「の／こと＋关系名词＋格助词」？</td><td>雨のために → 雨が原因で ✓</td></tr>
+        <tr><td>释义测试</td><td>能否改写为名词句格的表达？</td><td>学生として ↔ 学生の立場で ✓</td></tr>
+        <tr><td>情态测试</td><td>是否只表达话者的认识·义务·评价？</td><td>はずだ・べきだ → M 层</td></tr>
+        <tr><td>锚点测试</td><td>能否挂上 0–33 的数词·文字锚点？</td><td>C 层 ✓ ／ P 层 ✗</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <h3>边界不是二分，而是连续体</h3>
+    <p>原表并不是纯物的。C08 原因、C09 目的、C21 样格、C22 比况、C27 立场评价、C29 提题、C30 依据、C32 限度、C33 经验者—刺激源分裂，已经带有关系名词性（S1），是 P 层的桥头堡。因此，这份材料不是「物 vs 命题」的二元对立，而是「物 → 关系名词 → 命题 → 认知」的连续斜化。</p>
+  </div>
+</section>
+
+<section class="panel" id="c-layer">
+  <div class="section-head">
+    <div>
+      <h2>C 层 · 实体格</h2>
+      <p>34 个语义格，79 个核心标记。原表的多文明锚点保留在「文明矩阵」。</p>
+    </div>
+    <span class="count-pill" id="c-count">34 个格</span>
+  </div>
+  <div class="toolbar">
+    <input class="search" id="c-search" placeholder="搜索格位、标记、例句……">
+    <div class="seg" id="c-seg">
+      <button class="active" data-layer="all">全部</button>
+      <button data-layer="S0">S0 实体</button>
+      <button data-layer="S1">S1 关系名词</button>
+    </div>
+  </div>
+  <div id="c-list"></div>
+</section>
+
+<section class="panel" id="p-layer">
+  <div class="section-head">
+    <div>
+      <h2>P 层 · 命题斜格</h2>
+      <p>24 个命题格，132 个语法点。一点一例句；★ = N1 级复合辞。</p>
+    </div>
+    <span class="count-pill" id="p-count">24 个命题格</span>
+  </div>
+  <div class="toolbar">
+    <input class="search" id="p-search" placeholder="搜索命题格、形式、例句……">
+    <div class="seg" id="p-seg">
+      <button class="active" data-n1="all">全部</button>
+      <button data-n1="A">N1 A</button>
+      <button data-n1="B">N1 B</button>
+    </div>
+  </div>
+  <div class="toc" id="p-toc"></div>
+  <div id="p-list"></div>
+</section>
+
+<section class="panel" id="m-layer">
+  <div class="section-head">
+    <div>
+      <h2>M 层 · 认知格</h2>
+      <p>12 个认知功能，44 个语法点。它不是格，而是命题态度——斜化的极点。</p>
+    </div>
+    <span class="count-pill" id="m-count">12 个功能</span>
+  </div>
+  <div class="toolbar">
+    <input class="search" id="m-search" placeholder="搜索功能、形式、例句……">
+  </div>
+  <div id="m-list"></div>
+</section>
+
+<section class="panel" id="mapping">
+  <div class="section-head">
+    <div>
+      <h2>C ↔ P 对应表</h2>
+      <p>实体格与命题格不是一一对应，而是多对多。</p>
+    </div>
+  </div>
+  <h3 style="margin:10px 0">C 层 → P 层</h3>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>C-ID</th><th>C 名</th><th>层</th><th>斜化度</th><th>对应 P</th><th>关系</th><th>备注</th></tr></thead>
+      <tbody id="map-c-body"></tbody>
+    </table>
+  </div>
+  <h3 style="margin:26px 0 10px">P 层 → C 层</h3>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>P-ID</th><th>命题格</th><th>对应 C</th><th>N1</th><th>备注</th></tr></thead>
+      <tbody id="map-p-body"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel" id="polysemy">
+  <div class="section-head">
+    <div>
+      <h2>多义性地图</h2>
+      <p>同一个形式，可能横跨多个层、多个标签。意义由「后件」「前件」「句法位置」共同决定。</p>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>形式</th><th>可能层</th><th>可能标签</th><th>识别法</th><th>例句</th></tr></thead>
+      <tbody id="poly-body"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel" id="examples">
+  <div class="section-head">
+    <div>
+      <h2>例句总览</h2>
+      <p>255 个语法点，一点一例句。可按层筛选、搜索形式或例句。</p>
+    </div>
+    <span class="count-pill" id="ex-count">255 个点</span>
+  </div>
+  <div class="toolbar">
+    <input class="search" id="ex-search" placeholder="搜索形式、例句、分类……">
+    <div class="seg" id="ex-seg">
+      <button class="active" data-layer="all">全部</button>
+      <button data-layer="C">C 层</button>
+      <button data-layer="P">P 层</button>
+      <button data-layer="M">M 层</button>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>层</th><th>ID</th><th>分类</th><th>语法点</th><th>例句</th><th>朗读</th></tr></thead>
+      <tbody id="ex-body"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel" id="quiz">
+  <div class="section-head">
+    <div>
+      <h2>自测 · 20 题</h2>
+      <p>从 P/M 层随机抽题：看例句，选语法点。</p>
+    </div>
+  </div>
+  <div id="quiz-root"></div>
+</section>
+
+<section class="panel" id="matrix">
+  <div class="section-head">
+    <div>
+      <h2>文明矩阵 · 0–33 锚点</h2>
+      <p>原《Cases》表的多文明文字·数词交叉。这个锚点属于 C 层；P 层没有它。</p>
+    </div>
+  </div>
+  <div class="callout">
+    <h3>看什么</h3>
+    <p>同一行是一个语义格，同一列是一个文明系统。希伯来字母、阿拉伯字母、阿拉伯数字、梵语数词、希腊语数词、爱奥尼亚字母数字、拉丁语数词、罗马数字——它们给 C 层的 0–33 提供了「可计数、可命名」的锚点。</p>
+  </div>
+  <div class="matrix-wrap">
+    <table class="matrix" id="matrix-table"></table>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  基于《Cases.ods》与「命题斜格」补充整理 · 例句为自写学习用例 · 语音由浏览器 Web Speech API 朗读<br>
+  <a href="https://github.com/syu-toutousai/japanese-learning/tree/main/case-courseware" target="_blank" rel="noopener">GitHub 源码</a>
+  ·
+  <a href="https://syu-toutousai.github.io/japanese-learning/case-courseware/" target="_blank" rel="noopener">GitHub Pages</a>
+  ·
+  生成日期：__BUILD__
+</footer>
+
+<script>
+const DATA = __DATA__;
+
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const escAttr = esc;
+
+function speak(text) {
+  if (!('speechSynthesis' in window)) {
+    alert('当前浏览器不支持语音合成。');
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'ja-JP';
+  u.rate = 0.92;
+  u.pitch = 1.0;
+  const voices = window.speechSynthesis.getVoices();
+  const ja = voices.find(v => (v.lang || '').toLowerCase().startsWith('ja'));
+  if (ja) u.voice = ja;
+  window.speechSynthesis.speak(u);
+}
+
+function pointHTML(p) {
+  return `<div class="point">
+    <div class="point-main">
+      <span class="form">${esc(p.form)}</span>
+      <p class="example">${esc(p.example)}</p>
+    </div>
+    <button class="speak" data-speak="${escAttr(p.example)}" title="朗读例句" aria-label="朗读例句">🔊</button>
+  </div>`;
+}
+
+function layerClass(layer) {
+  if (String(layer).startsWith('S0')) return 'c';
+  if (String(layer).startsWith('S1')) return 'c';
+  return 'c';
+}
+
+function relationLabel(pmap) {
+  if (!pmap || pmap === '—') return '—';
+  if (pmap === 'M（認知層）') return '认知层之桥';
+  if (String(pmap).includes('/')) return '多分支';
+  return '桥接';
+}
+
+/* ---------- C layer ---------- */
+let cLayerFilter = 'all';
+function renderC() {
+  const q = ($('#c-search')?.value || '').trim().toLowerCase();
+  const list = $('#c-list');
+  if (!list) return;
+  const items = DATA.cCases.filter(c => {
+    if (cLayerFilter === 'S0' && !String(c.layer).includes('S0')) return false;
+    if (cLayerFilter === 'S1' && !String(c.layer).includes('S1')) return false;
+    if (!q) return true;
+    const hay = [c.id, c.name, c.layer, c.note, c.pMap, ...c.points.map(p => p.form + ' ' + p.example)].join(' ').toLowerCase();
+    return hay.includes(q);
+  });
+  $('#c-count').textContent = `${items.length} 个格`;
+  list.innerHTML = items.map(c => {
+    const points = c.points.map(pointHTML).join('');
+    const pBadge = c.pMap && c.pMap !== '—' ? `<span class="badge p">→ ${esc(c.pMap)}</span>` : '';
+    return `<article class="case-card c">
+      <div class="case-head">
+        <span class="case-id">${esc(c.id)}</span>
+        <h3>${esc(c.name)}</h3>
+        <span class="badge c">${esc(c.layer)}</span>
+        <span class="badge">斜化度 ${esc(c.oblique)}</span>
+        ${pBadge}
+      </div>
+      ${c.note ? `<p class="note">${esc(c.note)}</p>` : ''}
+      <div class="point-list">${points}</div>
+    </article>`;
+  }).join('') || `<div class="card"><p>没有匹配的格。</p></div>`;
+}
+
+/* ---------- P layer ---------- */
+let pN1 = 'all';
+function renderP() {
+  const q = ($('#p-search')?.value || '').trim().toLowerCase();
+  const list = $('#p-list');
+  if (!list) return;
+  const items = DATA.pCases.filter(p => {
+    if (pN1 !== 'all' && p.n1 !== pN1) return false;
+    if (!q) return true;
+    const hay = [p.id, p.name, p.cn, p.definition, p.connection, p.classical, p.note, p.c, ...p.points.map(x => x.form + ' ' + x.example)].join(' ').toLowerCase();
+    return hay.includes(q);
+  });
+  $('#p-count').textContent = `${items.length} 个命题格`;
+  $('#p-toc').innerHTML = items.map(p => `<a href="#p-${esc(p.id)}">${esc(p.id)} ${esc(p.cn || p.name)}</a>`).join('');
+  list.innerHTML = items.map(p => {
+    const points = p.points.map(pointHTML).join('');
+    return `<article class="case-card p" id="p-${esc(p.id)}">
+      <div class="case-head">
+        <span class="case-id">${esc(p.id)}</span>
+        <h3>${esc(p.name)} <small>${esc(p.cn || '')}</small></h3>
+        <span class="badge n1 n1-${esc(p.n1)}">N1 ${esc(p.n1)}</span>
+        <span class="badge p">↔ ${esc(p.c)}</span>
+        <span class="badge">斜化度 ${esc(p.oblique)}</span>
+      </div>
+      <p class="def">${esc(p.definition)}</p>
+      <div class="meta"><span>接续：${esc(p.connection)}</span><span>古典：${esc(p.classical)}</span></div>
+      ${p.note ? `<p class="note">${esc(p.note)}</p>` : ''}
+      <div class="point-list">${points}</div>
+    </article>`;
+  }).join('') || `<div class="card"><p>没有匹配的命题格。</p></div>`;
+}
+
+/* ---------- M layer ---------- */
+function renderM() {
+  const q = ($('#m-search')?.value || '').trim().toLowerCase();
+  const list = $('#m-list');
+  if (!list) return;
+  const items = DATA.mCases.filter(m => {
+    if (!q) return true;
+    const hay = [m.id, m.name, m.cn, m.note, ...m.points.map(x => x.form + ' ' + x.example)].join(' ').toLowerCase();
+    return hay.includes(q);
+  });
+  $('#m-count').textContent = `${items.length} 个功能`;
+  list.innerHTML = items.map(m => {
+    const points = m.points.map(pointHTML).join('');
+    return `<article class="case-card m">
+      <div class="case-head">
+        <span class="case-id">${esc(m.id)}</span>
+        <h3>${esc(m.name)} <small>${esc(m.cn || '')}</small></h3>
+        <span class="badge m">S3 认知格</span>
+        <span class="badge">主观度 1.0</span>
+      </div>
+      ${m.note ? `<p class="note">${esc(m.note)}</p>` : ''}
+      <div class="point-list">${points}</div>
+    </article>`;
+  }).join('') || `<div class="card"><p>没有匹配的功能。</p></div>`;
+}
+
+/* ---------- Mapping ---------- */
+function renderMapping() {
+  const cb = $('#map-c-body');
+  const pb = $('#map-p-body');
+  if (cb) {
+    cb.innerHTML = DATA.cCases.map(c => `<tr>
+      <td>${esc(c.id)}</td><td>${esc(c.name)}</td><td>${esc(c.layer)}</td><td>${esc(c.oblique)}</td>
+      <td>${esc(c.pMap)}</td><td>${esc(relationLabel(c.pMap))}</td><td>${esc(c.note)}</td>
+    </tr>`).join('');
+  }
+  if (pb) {
+    pb.innerHTML = DATA.pCases.map(p => `<tr>
+      <td>${esc(p.id)}</td><td>${esc(p.name)}</td><td>${esc(p.c)}</td><td>${esc(p.n1)}</td><td>${esc(p.note)}</td>
+    </tr>`).join('');
+  }
+}
+
+/* ---------- Polysemy ---------- */
+function renderPoly() {
+  const body = $('#poly-body');
+  if (!body) return;
+  body.innerHTML = DATA.poly.map(x => `<tr>
+    <td><b>${esc(x.form)}</b></td><td>${esc(x.layers)}</td><td>${esc(x.labels)}</td><td>${esc(x.test)}</td><td class="jp">${esc(x.examples)}</td>
+  </tr>`).join('');
+}
+
+/* ---------- Examples ---------- */
+let exLayer = 'all';
+function renderExamples() {
+  const q = ($('#ex-search')?.value || '').trim().toLowerCase();
+  const body = $('#ex-body');
+  if (!body) return;
+  const items = DATA.points.filter(p => {
+    if (exLayer !== 'all' && p.layer !== exLayer) return false;
+    if (!q) return true;
+    const hay = [p.layer, p.id, p.category, p.form, p.example].join(' ').toLowerCase();
+    return hay.includes(q);
+  });
+  $('#ex-count').textContent = `${items.length} 个点`;
+  body.innerHTML = items.map(p => `<tr>
+    <td><span class="badge ${p.layer === 'C' ? 'c' : p.layer === 'P' ? 'p' : 'm'}">${esc(p.layer)}</span></td>
+    <td>${esc(p.id)}</td><td>${esc(p.category)}</td>
+    <td><b>${esc(p.form)}</b></td>
+    <td class="jp">${esc(p.example)}</td>
+    <td><button class="speak" data-speak="${escAttr(p.example)}" title="朗读例句" aria-label="朗读例句">🔊</button></td>
+  </tr>`).join('');
+}
+
+/* ---------- Matrix ---------- */
+function renderMatrix() {
+  const table = $('#matrix-table');
+  if (!table) return;
+  const head = `<thead><tr>${DATA.matrixHeaders.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>`;
+  const rows = DATA.matrix.map(row => `<tr>${row.map(cell => `<td>${esc(cell).replace(/ \| /g, '<br>')}</td>`).join('')}</tr>`).join('');
+  table.innerHTML = head + `<tbody>${rows}</tbody>`;
+}
+
+/* ---------- Quiz ---------- */
+function shuffle(a) {
+  const arr = [...a];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function quizPool() {
+  return DATA.points
+    .filter(p => (p.layer === 'P' || p.layer === 'M'))
+    .map(p => {
+      const base = p.form.replace(/（.*?）/g, '');
+      return { ...p, quizForm: base };
+    })
+    .filter(p => p.quizForm && !/[…〜]/.test(p.quizForm) && p.example.includes(p.quizForm));
+}
+
+let quizState = null;
+
+function initQuiz() {
+  const pool = quizPool();
+  const picked = shuffle(pool).slice(0, 20);
+  const questions = picked.map(p => {
+    const sentence = p.example.replace(p.quizForm, '（　）');
+    const others = pool.filter(x => x.layer === p.layer && x.quizForm !== p.quizForm).map(x => x.quizForm);
+    const opts = shuffle([p.quizForm, ...shuffle([...new Set(others)]).slice(0, 3)]);
+    return { p, sentence, opts, answer: p.quizForm, picked: null };
+  });
+  quizState = { questions, index: 0, score: 0 };
+  renderQuiz();
+}
+
+function renderQuiz() {
+  const root = $('#quiz-root');
+  if (!root || !quizState) return;
+  const { questions, index, score } = quizState;
+  if (index >= questions.length) {
+    root.innerHTML = `<div class="quiz-card quiz-result">
+      <p class="quiz-prompt">完成</p>
+      <b>${score} / ${questions.length}</b>
+      <p class="quiz-prompt">${score >= 16 ? '很稳。回到例句总览，把错题对应的 P 卡再读一遍。' : '别急，先回到 P 层，按 P-ID 顺序读一遍例句，再来。'}</p>
+      <div class="quiz-actions"><button id="quiz-restart">再来一轮</button></div>
+    </div>`;
+    $('#quiz-restart').addEventListener('click', initQuiz);
+    return;
+  }
+  const q = questions[index];
+  root.innerHTML = `<div class="quiz-card">
+    <div class="quiz-top"><span>第 ${index + 1} / ${questions.length} 题</span><span>得分 ${score}</span></div>
+    <p class="quiz-prompt">次の例句の（　）に入る文法点はどれか。</p>
+    <p class="quiz-sentence">${esc(q.sentence)}</p>
+    <div class="quiz-options" id="quiz-options">
+      ${q.opts.map((o, i) => `<button class="quiz-opt" data-opt="${i}">${esc(o)}</button>`).join('')}
+    </div>
+    <div class="quiz-feedback" id="quiz-feedback"></div>
+    <div class="quiz-actions"><button id="quiz-next" disabled>下一题</button></div>
+  </div>`;
+
+  $$('#quiz-options .quiz-opt').forEach((btn, i) => {
+    btn.addEventListener('click', () => {
+      if (q.picked !== null) return;
+      q.picked = q.opts[i];
+      const ok = q.picked === q.answer;
+      if (ok) quizState.score++;
+      $$('#quiz-options .quiz-opt').forEach((b, j) => {
+        b.disabled = true;
+        if (q.opts[j] === q.answer) b.classList.add('correct');
+        if (j === i && !ok) b.classList.add('wrong');
+      });
+      const fb = $('#quiz-feedback');
+      fb.className = `quiz-feedback show ${ok ? 'ok' : 'ng'}`;
+      fb.innerHTML = `${ok ? '✓ 正确。' : `✗ 正确答案是「${esc(q.p.label || q.p.form)}」。`}<br>
+        完整例句：<span class="jp">${esc(q.p.example)}</span><br>
+        <span style="opacity:.8">${esc(q.p.id)} · ${esc(q.p.category)} · ${esc(q.p.form)}</span>`;
+      $('#quiz-next').disabled = false;
+      $('#quiz-next').focus();
+    });
+  });
+  $('#quiz-next').addEventListener('click', () => {
+    quizState.index++;
+    renderQuiz();
+  });
+}
+
+/* ---------- Tabs ---------- */
+function activateTab(id, push = true, scroll = true) {
+  const panel = document.getElementById(id);
+  if (!panel) return;
+  $$('.panel').forEach(p => p.classList.toggle('active', p.id === id));
+  $$('.tab').forEach(t => t.classList.toggle('active', t.dataset.target === id));
+  if (push) history.replaceState(null, '', '#' + id);
+  const tabs = document.getElementById('tabs');
+  if (scroll && tabs) window.scrollTo({ top: tabs.offsetTop, behavior: 'smooth' });
+}
+
+/* ---------- Events ---------- */
+document.addEventListener('click', (e) => {
+  const speakBtn = e.target.closest('.speak');
+  if (speakBtn) {
+    e.preventDefault();
+    speak(speakBtn.dataset.speak || '');
+    return;
+  }
+  const tabBtn = e.target.closest('[data-tab]');
+  if (tabBtn) {
+    e.preventDefault();
+    activateTab(tabBtn.dataset.tab);
+    return;
+  }
+  const tableTab = e.target.closest('.tab');
+  if (tableTab) {
+    activateTab(tableTab.dataset.target);
+  }
+});
+
+document.addEventListener('input', (e) => {
+  if (e.target.id === 'c-search') renderC();
+  if (e.target.id === 'p-search') renderP();
+  if (e.target.id === 'm-search') renderM();
+  if (e.target.id === 'ex-search') renderExamples();
+});
+
+document.addEventListener('click', (e) => {
+  const cBtn = e.target.closest('#c-seg button');
+  if (cBtn) {
+    cLayerFilter = cBtn.dataset.layer;
+    $$('#c-seg button').forEach(b => b.classList.toggle('active', b === cBtn));
+    renderC();
+    return;
+  }
+  const pBtn = e.target.closest('#p-seg button');
+  if (pBtn) {
+    pN1 = pBtn.dataset.n1;
+    $$('#p-seg button').forEach(b => b.classList.toggle('active', b === pBtn));
+    renderP();
+    return;
+  }
+  const exBtn = e.target.closest('#ex-seg button');
+  if (exBtn) {
+    exLayer = exBtn.dataset.layer;
+    $$('#ex-seg button').forEach(b => b.classList.toggle('active', b === exBtn));
+    renderExamples();
+  }
+});
+
+/* ---------- Init ---------- */
+renderC();
+renderP();
+renderM();
+renderMapping();
+renderPoly();
+renderExamples();
+renderMatrix();
+initQuiz();
+
+if ('speechSynthesis' in window) {
+  window.speechSynthesis.onvoiceschanged = () => {};
+}
+
+const initial = (location.hash || '').replace('#', '');
+if (initial) {
+  const el = document.getElementById(initial);
+  if (el && el.classList.contains('panel')) {
+    activateTab(initial, false, false);
+  } else if (initial.startsWith('p-')) {
+    activateTab('p-layer', false, false);
+    setTimeout(() => { const card = document.getElementById(initial); if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+  }
+}
+</script>
+</body>
+</html>

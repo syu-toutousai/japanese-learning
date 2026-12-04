@@ -1,0 +1,5288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日语格位与命题斜格 · 完整课件</title>
+<meta name="description" content="从物与人的实体格，到命题斜格，再到认知格的日语语法课件。34 个实体格、24 个命题格、12 个认知功能，255 个语法点，一点一例句。">
+<style>
+:root{
+  --bg:#f5f7fb; --card:#ffffff; --ink:#1c2333; --sub:#5b6478; --line:#e4e7f0;
+  --acc:#4f6ef7; --acc-dark:#33418f; --acc-soft:#eef1ff;
+  --c:#2f9e44; --c-bg:#e9f7ed; --c-line:#b7e4c7;
+  --p:#e8590c; --p-bg:#fff0e6; --p-line:#ffd8bf;
+  --m:#7048e8; --m-bg:#f0ebff; --m-line:#d8ccff;
+  --radius:18px;
+  --shadow:0 6px 24px rgba(30,40,90,.10);
+  --shadow-sm:0 2px 10px rgba(30,40,90,.07);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;
+  line-height:1.75;-webkit-font-smoothing:antialiased;
+}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit;cursor:pointer}
+code{background:#eceff7;border-radius:6px;padding:1px 6px;font-size:.92em}
+.hero{
+  position:relative;overflow:hidden;color:#fff;
+  background:linear-gradient(135deg,#232a5c 0%,#33418f 45%,#6b3fd4 100%);
+  padding:64px 20px 88px;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(700px 340px at 15% 0%,rgba(255,255,255,.18),transparent 60%),
+             radial-gradient(600px 300px at 90% 20%,rgba(255,180,120,.18),transparent 60%);
+}
+.hero-inner{position:relative;max-width:1080px;margin:0 auto}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;opacity:.72;font-weight:700}
+.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.15;margin:14px 0 10px;letter-spacing:.02em}
+.hero .lead{font-size:clamp(16px,2.2vw,21px);opacity:.95;margin:0 0 14px;font-weight:600}
+.hero .intro{max-width:820px;font-size:14.5px;line-height:1.9;opacity:.82;margin:0 0 22px}
+.stats{display:flex;flex-wrap:wrap;gap:14px;margin:26px 0 24px}
+.stats > div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 18px;min-width:120px;backdrop-filter:blur(6px)}
+.stats b{display:block;font-size:26px;line-height:1.2}
+.stats span{font-size:12px;opacity:.78}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;padding:11px 18px;font-size:14px;font-weight:700;border:1.5px solid transparent;transition:.18s}
+.btn.primary{background:#fff;color:#2b2f6b}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.btn.ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.28);color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.16)}
+.tabs{
+  position:sticky;top:0;z-index:40;display:flex;gap:6px;overflow-x:auto;
+  padding:10px 14px;background:rgba(245,247,251,.92);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+  scrollbar-width:thin;
+}
+.tabs::-webkit-scrollbar{height:6px}
+.tabs::-webkit-scrollbar-thumb{background:#cfd5e6;border-radius:99px}
+.tab{
+  white-space:nowrap;border:1.5px solid transparent;background:#fff;color:var(--sub);
+  border-radius:99px;padding:7px 14px;font-size:13px;font-weight:700;transition:.15s;
+}
+.tab:hover{border-color:#c9d0e6;color:var(--ink)}
+.tab.active{background:var(--acc-dark);border-color:var(--acc-dark);color:#fff;box-shadow:0 4px 14px rgba(51,65,143,.25)}
+main{max-width:1120px;margin:0 auto;padding:26px 16px 72px}
+.panel{display:none;animation:fade .22s ease}
+.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.section-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin:6px 0 18px}
+.section-head h2{font-size:clamp(24px,3.2vw,32px);margin:0;letter-spacing:.01em}
+.section-head p{margin:4px 0 0;color:var(--sub);font-size:14px}
+.count-pill{background:var(--acc-soft);color:var(--acc-dark);border-radius:99px;padding:5px 12px;font-size:12.5px;font-weight:800;white-space:nowrap}
+.callout{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:14px;padding:16px 18px;margin:16px 0;box-shadow:var(--shadow-sm)}
+.callout h3{margin:0 0 6px;font-size:16px}
+.callout p{margin:0;color:var(--sub);font-size:14px}
+.grid{display:grid;gap:16px}
+.grid.two{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.grid.three{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow-sm)}
+.card h3{margin:0 0 8px;font-size:17px}
+.card p{margin:0;color:var(--sub);font-size:14px}
+.continuum{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:stretch;margin:18px 0 22px}
+.cont-card{border-radius:var(--radius);padding:20px;border:1.5px solid;position:relative;overflow:hidden}
+.cont-card.c{background:var(--c-bg);border-color:var(--c-line)}
+.cont-card.p{background:var(--p-bg);border-color:var(--p-line)}
+.cont-card.m{background:var(--m-bg);border-color:var(--m-line)}
+.cont-kicker{font-size:11.5px;font-weight:900;letter-spacing:.12em;opacity:.65}
+.cont-card h3{margin:6px 0 6px;font-size:19px}
+.cont-card p{margin:0;color:var(--sub);font-size:13.5px}
+.cont-ex{margin-top:14px;background:rgba(255,255,255,.72);border-radius:10px;padding:10px 12px;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;font-size:14px}
+.arrow{display:flex;align-items:center;justify-content:center;font-size:26px;color:#a6afc8;font-weight:300}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.badge{display:inline-flex;align-items:center;gap:4px;border-radius:99px;padding:3px 10px;font-size:11.5px;font-weight:800;background:#eef1f7;color:#4a5368;white-space:nowrap}
+.badge.c{background:var(--c-bg);color:#1e6b32}
+.badge.p{background:var(--p-bg);color:#a33d05}
+.badge.m{background:var(--m-bg);color:#4d2fb0}
+.badge.n1{background:#fff4d6;color:#8a5a00}
+.badge.n1-A{background:#ffe3e3;color:#a61b1b}
+.badge.n1-B{background:#e7f0ff;color:#1f4fa3}
+.case-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:16px 0;box-shadow:var(--shadow-sm);border-top:5px solid var(--line)}
+.case-card.c{border-top-color:var(--c)}
+.case-card.p{border-top-color:var(--p)}
+.case-card.m{border-top-color:var(--m)}
+.case-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.case-id{display:inline-flex;align-items:center;justify-content:center;min-width:48px;height:28px;border-radius:8px;background:var(--acc-dark);color:#fff;font-size:12px;font-weight:900;letter-spacing:.04em;padding:0 8px}
+.case-card.c .case-id{background:var(--c)}
+.case-card.p .case-id{background:var(--p)}
+.case-card.m .case-id{background:var(--m)}
+.case-head h3{margin:0;font-size:20px;line-height:1.35}
+.case-head h3 small{font-size:13px;color:var(--sub);font-weight:600;margin-left:4px}
+.def{margin:12px 0 6px;font-size:14.5px;color:var(--ink)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--sub);font-size:12.5px;margin:6px 0}
+.meta span{background:#f4f6fb;border-radius:8px;padding:2px 8px}
+.note{color:var(--sub);font-size:13px;margin:8px 0 0}
+.point-list{margin-top:14px;display:grid;gap:8px}
+.point{display:flex;gap:10px;align-items:flex-start;background:#fafbfe;border:1px solid #edf0f7;border-radius:12px;padding:10px 12px}
+.point-main{min-width:0;flex:1}
+.form{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:8px;padding:1px 9px;font-size:13px;font-weight:900;color:var(--acc-dark);margin-bottom:3px}
+.case-card.c .form{color:#1e6b32;border-color:var(--c-line);background:var(--c-bg)}
+.case-card.p .form{color:#a33d05;border-color:var(--p-line);background:var(--p-bg)}
+.case-card.m .form{color:#4d2fb0;border-color:var(--m-line);background:var(--m-bg)}
+.example{margin:0;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;font-size:15.5px;line-height:1.7;color:#1f2638}
+.speak{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:10px;width:36px;height:36px;font-size:16px;line-height:1;display:inline-flex;align-items:center;justify-content:center;transition:.15s}
+.speak:hover{background:var(--acc-soft);border-color:#c9d0e6;transform:translateY(-1px)}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 18px}
+.search{flex:1 1 260px;min-width:220px;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;font-size:14px;outline:none;transition:.15s}
+.search:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(79,110,247,.12)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:7px 13px;font-size:12.5px;font-weight:800;color:var(--sub)}
+.seg button.active{background:var(--acc-dark);border-color:var(--acc-dark);color:#fff}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--shadow-sm)}
+table.data{border-collapse:collapse;width:100%;min-width:760px;font-size:13.5px}
+table.data th,table.data td{border-bottom:1px solid #eef0f6;padding:10px 12px;text-align:left;vertical-align:top}
+table.data th{position:sticky;top:0;background:#f1f4fb;color:#3f4862;font-size:12px;letter-spacing:.03em;z-index:2}
+table.data tr:last-child td{border-bottom:none}
+table.data tbody tr:hover{background:#fafbff}
+table.data .jp{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;font-size:14.5px}
+.matrix-wrap{overflow:auto;max-height:72vh;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--shadow-sm)}
+table.matrix{border-collapse:separate;border-spacing:0;min-width:1500px;font-size:12.5px}
+table.matrix th,table.matrix td{border-right:1px solid #eef0f6;border-bottom:1px solid #eef0f6;padding:8px 10px;vertical-align:top;line-height:1.55}
+table.matrix th{position:sticky;top:0;background:#eef2fb;z-index:3;text-align:left;font-size:11.5px;color:#3f4862}
+table.matrix td:first-child,table.matrix th:first-child{position:sticky;left:0;background:#f7f9fe;z-index:2}
+table.matrix th:first-child{z-index:4}
+table.matrix tr:nth-child(even) td{background:#fbfcff}
+table.matrix tr:nth-child(even) td:first-child{background:#f3f6fd}
+.quiz-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);max-width:820px;margin:18px auto}
+.quiz-top{display:flex;justify-content:space-between;gap:10px;color:var(--sub);font-size:13px;font-weight:800}
+.quiz-prompt{margin:16px 0 8px;color:var(--sub);font-size:14px}
+.quiz-sentence{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;font-size:clamp(20px,3vw,27px);line-height:1.8;margin:10px 0 20px;color:#1b2233}
+.quiz-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.quiz-opt{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;font-size:15px;font-weight:800;text-align:left;transition:.15s}
+.quiz-opt:hover{border-color:var(--acc);background:var(--acc-soft)}
+.quiz-opt.correct{border-color:#2f9e44;background:#e9f7ed;color:#1e6b32}
+.quiz-opt.wrong{border-color:#d64545;background:#ffecec;color:#a61b1b}
+.quiz-opt:disabled{cursor:default;opacity:.92}
+.quiz-feedback{margin-top:16px;border-radius:12px;padding:12px 14px;font-size:14px;display:none}
+.quiz-feedback.show{display:block}
+.quiz-feedback.ok{background:#e9f7ed;color:#1e6b32;border:1px solid #b7e4c7}
+.quiz-feedback.ng{background:#ffecec;color:#a61b1b;border:1px solid #ffc9c9}
+.quiz-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+.quiz-actions button{border:none;background:var(--acc-dark);color:#fff;border-radius:12px;padding:10px 18px;font-weight:800}
+.quiz-actions button:disabled{opacity:.35;cursor:not-allowed}
+.quiz-result{text-align:center;padding:10px 0 4px}
+.quiz-result b{font-size:40px;display:block;color:var(--acc-dark)}
+.footer{border-top:1px solid var(--line);color:var(--sub);font-size:12.5px;text-align:center;padding:26px 16px 40px;line-height:1.9}
+.footer a{font-weight:700}
+.kbd{display:inline-block;border:1px solid #d4d9e8;border-bottom-width:2px;border-radius:6px;padding:0 6px;font-size:12px;background:#fff}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 18px}
+.toc a{font-size:12px;font-weight:800;background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:var(--sub)}
+.toc a:hover{border-color:var(--acc);color:var(--acc);text-decoration:none}
+@media(max-width:860px){
+  .continuum{grid-template-columns:1fr}
+  .arrow{transform:rotate(90deg);padding:2px 0}
+  .hero{padding:48px 16px 70px}
+}
+@media(max-width:560px){
+  .case-card{padding:16px}
+  .point{padding:9px 10px}
+  .example{font-size:14.5px}
+  .stats > div{flex:1 1 40%;min-width:0}
+  .tabs{padding:8px 10px}
+}
+@media print{
+  .hero,.tabs,.toolbar,.speak,.quiz-actions,.footer{display:none!important}
+  .panel{display:block!important}
+  .case-card,.card,.table-wrap{box-shadow:none;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">CASE GRAMMAR · OBLIQUE CONTINUUM</div>
+    <h1>日语格位与命题斜格</h1>
+    <p class="lead">从「物与人的矩阵」到「命题的矩阵」，再到「认知的矩阵」</p>
+    <p class="intro">原《Cases》表把 34 个语义格与多文明的文字·数词锚点交叉；本课件把它扩展为一条「斜化连续体」：实体格 → 关系名词格 → 命题格 → 认知格。每个语法点配一句例句。</p>
+    <div class="stats">
+      <div><b>34</b><span>C 层实体格</span></div>
+      <div><b>24</b><span>P 层命题格</span></div>
+      <div><b>12</b><span>M 层认知格</span></div>
+      <div><b>255</b><span>一点一例句</span></div>
+    </div>
+    <div class="hero-actions">
+      <a class="btn primary" href="#p-layer" data-tab="p-layer">从 P 层开始</a>
+      <a class="btn ghost" href="#examples" data-tab="examples">浏览全部例句</a>
+      <a class="btn ghost" href="#quiz" data-tab="quiz">自测 20 题</a>
+      <a class="btn ghost" href="#matrix" data-tab="matrix">文明矩阵</a>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs" aria-label="课件章节">
+  <button class="tab active" data-target="overview">概览</button>
+  <button class="tab" data-target="theory">理论</button>
+  <button class="tab" data-target="c-layer">C 层 · 实体格</button>
+  <button class="tab" data-target="p-layer">P 层 · 命题斜格</button>
+  <button class="tab" data-target="m-layer">M 层 · 认知格</button>
+  <button class="tab" data-target="mapping">对应表</button>
+  <button class="tab" data-target="polysemy">多义性</button>
+  <button class="tab" data-target="examples">例句总览</button>
+  <button class="tab" data-target="quiz">自测</button>
+  <button class="tab" data-target="matrix">文明矩阵</button>
+</nav>
+
+<main>
+
+<section class="panel active" id="overview">
+  <div class="section-head">
+    <div>
+      <h2>一条斜化连续体</h2>
+      <p>同一份语法材料，三个存在论层次：物 → 命题 → 认知。</p>
+    </div>
+    <span class="count-pill">255 个语法点 · 一点一例句</span>
+  </div>
+
+  <div class="continuum">
+    <div class="cont-card c">
+      <div class="cont-kicker">S0–S1 · C 层</div>
+      <h3>实体格 · 物与人的矩阵</h3>
+      <p>人、物、场所、时间等实体参与者的格。拥有 0–33 的数词·文字锚点。</p>
+      <div class="cont-ex">太郎が花を母に贈った。</div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="cont-card p">
+      <div class="cont-kicker">S2 · P 层</div>
+      <h3>命题斜格 · 命题的矩阵</h3>
+      <p>斜格的再斜化。节与命题之间的关系，脱去物的维度。</p>
+      <div class="cont-ex">雨が降ったために中止になった。</div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="cont-card m">
+      <div class="cont-kicker">S3 · M 层</div>
+      <h3>认知格 · 认知的矩阵</h3>
+      <p>话者的认识、评价、义务。主观世界；不再是格，而是命题态度。</p>
+      <div class="cont-ex">明日は雨に違いない。</div>
+    </div>
+  </div>
+
+  <div class="grid three">
+    <div class="card">
+      <h3>原表：物与人的矩阵</h3>
+      <p>34 个语义格 × 多文明文字·数词锚点。C 层关心「谁对谁做了什么」，是实体参与者之间的格关系。</p>
+    </div>
+    <div class="card">
+      <h3>补充：命题斜格</h3>
+      <p>P 层把格从名词句扩展到节与命题。它不再数物，而是数「关系」：原因、目的、条件、让步、时间、领域……</p>
+    </div>
+    <div class="card">
+      <h3>极点：认知格</h3>
+      <p>M 层是斜化的极点。命题关系进一步主观化，变成话者的确信、推量、义务、评价。它是「命题态度」，不是格。</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <h3>为什么 P 层没有数词·文字锚点？</h3>
+    <p>C 层可以挂在 0–33 的数词·文字网格上，因为实体、身体、空间、时间可以被计数、被命名。P 层则与这个网格脱钩，改用 P01–P24 的独立轴。命题关系不直接对应数词·文字的库存——这正是「脱去物的维度」的结构性证据。</p>
+  </div>
+
+  <div class="grid two" style="margin-top:16px">
+    <div class="card">
+      <h3>怎么用这份课件</h3>
+      <p><b>1.</b> 先看「理论」，理解 S0–S3 四段与四个操作。<br>
+         <b>2.</b> 在「C 层」确认实体格的锚点。<br>
+         <b>3.</b> 在「P 层」逐卡学习 24 个命题格，每个形式读一句例句。<br>
+         <b>4.</b> 用「例句总览」检索 255 个点，用「自测」检查。<br>
+         <b>5.</b> 最后回到「文明矩阵」，看多文明锚点如何只属于 C 层。</p>
+    </div>
+    <div class="card">
+      <h3>标记说明</h3>
+      <p><span class="badge c">C 层</span> 实体格　<span class="badge p">P 层</span> 命题斜格　<span class="badge m">M 层</span> 认知格<br>
+         <span class="badge n1 n1-A">N1 A</span> 高频 N1 复合辞　<span class="badge n1 n1-B">N1 B</span> 次级 N1 复合辞<br>
+         🔊 = 浏览器语音朗读（Web Speech API）。</p>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="theory">
+  <div class="section-head">
+    <div>
+      <h2>理论：格的四段斜化</h2>
+      <p>从实体到关系名词，再到命题，最后到认知。</p>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>阶段</th><th>名称</th><th>被标记体</th><th>操作</th><th>典型形式</th><th>原表对应</th><th>锚点</th></tr></thead>
+      <tbody>
+        <tr><td><b>S0</b></td><td>实体格</td><td>人·物·场所·时间</td><td>格助词直接标记</td><td>が・を・に・で・と・から・まで・より</td><td>C00–C07, C10–C19, C24–C26</td><td>0–33 数词·文字</td></tr>
+        <tr><td><b>S1</b></td><td>关系名词格</td><td>抽象名词·关系名词</td><td>关系名词化</td><td>原因・目的・样态・立场・根据・限度</td><td>C08–C09, C20–C23, C27–C33</td><td>0–33 数词·文字</td></tr>
+        <tr><td><b>S2</b></td><td>命题格</td><td>节·命题</td><td>命题化·连接辞化</td><td>ために・のに・ものの・につれて・を契機に</td><td>P01–P24</td><td>无（P 轴）</td></tr>
+        <tr><td><b>S3</b></td><td>认知格</td><td>话者的认知内容</td><td>主观化·情态化</td><td>わけだ・はずだ・べきだ・かもしれない</td><td>M01–M12（不是格）</td><td>无（态度类型）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin:26px 0 10px">四个操作</h3>
+  <div class="grid two">
+    <div class="card"><h3>1. 名词化</h3><p>把命题变成名词句：雨が降った → 雨のため／雨のおかげ／雨のせい。</p></div>
+    <div class="card"><h3>2. 关系名词化</h3><p>把关系本身抽成名词：原因・目的・样态・立场・根据・限度。</p></div>
+    <div class="card"><h3>3. 命题化</h3><p>把关系名词变成连接辞·复合辞：ために・のに・ものの・につれて・を契機に。</p></div>
+    <div class="card"><h3>4. 认知化</h3><p>把命题关系变成话者的认识·评价：わけだ・はずだ・べきだ・かもしれない。</p></div>
+  </div>
+
+  <h3 style="margin:26px 0 10px">三个判定测试</h3>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>测试</th><th>问题</th><th>判定</th></tr></thead>
+      <tbody>
+        <tr><td>名词化测试</td><td>P 能否还原为「の／こと＋关系名词＋格助词」？</td><td>雨のために → 雨が原因で ✓</td></tr>
+        <tr><td>释义测试</td><td>能否改写为名词句格的表达？</td><td>学生として ↔ 学生の立場で ✓</td></tr>
+        <tr><td>情态测试</td><td>是否只表达话者的认识·义务·评价？</td><td>はずだ・べきだ → M 层</td></tr>
+        <tr><td>锚点测试</td><td>能否挂上 0–33 的数词·文字锚点？</td><td>C 层 ✓ ／ P 层 ✗</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <h3>边界不是二分，而是连续体</h3>
+    <p>原表并不是纯物的。C08 原因、C09 目的、C21 样格、C22 比况、C27 立场评价、C29 提题、C30 依据、C32 限度、C33 经验者—刺激源分裂，已经带有关系名词性（S1），是 P 层的桥头堡。因此，这份材料不是「物 vs 命题」的二元对立，而是「物 → 关系名词 → 命题 → 认知」的连续斜化。</p>
+  </div>
+</section>
+
+<section class="panel" id="c-layer">
+  <div class="section-head">
+    <div>
+      <h2>C 层 · 实体格</h2>
+      <p>34 个语义格，79 个核心标记。原表的多文明锚点保留在「文明矩阵」。</p>
+    </div>
+    <span class="count-pill" id="c-count">34 个格</span>
+  </div>
+  <div class="toolbar">
+    <input class="search" id="c-search" placeholder="搜索格位、标记、例句……">
+    <div class="seg" id="c-seg">
+      <button class="active" data-layer="all">全部</button>
+      <button data-layer="S0">S0 实体</button>
+      <button data-layer="S1">S1 关系名词</button>
+    </div>
+  </div>
+  <div id="c-list"></div>
+</section>
+
+<section class="panel" id="p-layer">
+  <div class="section-head">
+    <div>
+      <h2>P 层 · 命题斜格</h2>
+      <p>24 个命题格，132 个语法点。一点一例句；★ = N1 级复合辞。</p>
+    </div>
+    <span class="count-pill" id="p-count">24 个命题格</span>
+  </div>
+  <div class="toolbar">
+    <input class="search" id="p-search" placeholder="搜索命题格、形式、例句……">
+    <div class="seg" id="p-seg">
+      <button class="active" data-n1="all">全部</button>
+      <button data-n1="A">N1 A</button>
+      <button data-n1="B">N1 B</button>
+    </div>
+  </div>
+  <div class="toc" id="p-toc"></div>
+  <div id="p-list"></div>
+</section>
+
+<section class="panel" id="m-layer">
+  <div class="section-head">
+    <div>
+      <h2>M 层 · 认知格</h2>
+      <p>12 个认知功能，44 个语法点。它不是格，而是命题态度——斜化的极点。</p>
+    </div>
+    <span class="count-pill" id="m-count">12 个功能</span>
+  </div>
+  <div class="toolbar">
+    <input class="search" id="m-search" placeholder="搜索功能、形式、例句……">
+  </div>
+  <div id="m-list"></div>
+</section>
+
+<section class="panel" id="mapping">
+  <div class="section-head">
+    <div>
+      <h2>C ↔ P 对应表</h2>
+      <p>实体格与命题格不是一一对应，而是多对多。</p>
+    </div>
+  </div>
+  <h3 style="margin:10px 0">C 层 → P 层</h3>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>C-ID</th><th>C 名</th><th>层</th><th>斜化度</th><th>对应 P</th><th>关系</th><th>备注</th></tr></thead>
+      <tbody id="map-c-body"></tbody>
+    </table>
+  </div>
+  <h3 style="margin:26px 0 10px">P 层 → C 层</h3>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>P-ID</th><th>命题格</th><th>对应 C</th><th>N1</th><th>备注</th></tr></thead>
+      <tbody id="map-p-body"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel" id="polysemy">
+  <div class="section-head">
+    <div>
+      <h2>多义性地图</h2>
+      <p>同一个形式，可能横跨多个层、多个标签。意义由「后件」「前件」「句法位置」共同决定。</p>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>形式</th><th>可能层</th><th>可能标签</th><th>识别法</th><th>例句</th></tr></thead>
+      <tbody id="poly-body"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel" id="examples">
+  <div class="section-head">
+    <div>
+      <h2>例句总览</h2>
+      <p>255 个语法点，一点一例句。可按层筛选、搜索形式或例句。</p>
+    </div>
+    <span class="count-pill" id="ex-count">255 个点</span>
+  </div>
+  <div class="toolbar">
+    <input class="search" id="ex-search" placeholder="搜索形式、例句、分类……">
+    <div class="seg" id="ex-seg">
+      <button class="active" data-layer="all">全部</button>
+      <button data-layer="C">C 层</button>
+      <button data-layer="P">P 层</button>
+      <button data-layer="M">M 层</button>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>层</th><th>ID</th><th>分类</th><th>语法点</th><th>例句</th><th>朗读</th></tr></thead>
+      <tbody id="ex-body"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel" id="quiz">
+  <div class="section-head">
+    <div>
+      <h2>自测 · 20 题</h2>
+      <p>从 P/M 层随机抽题：看例句，选语法点。</p>
+    </div>
+  </div>
+  <div id="quiz-root"></div>
+</section>
+
+<section class="panel" id="matrix">
+  <div class="section-head">
+    <div>
+      <h2>文明矩阵 · 0–33 锚点</h2>
+      <p>原《Cases》表的多文明文字·数词交叉。这个锚点属于 C 层；P 层没有它。</p>
+    </div>
+  </div>
+  <div class="callout">
+    <h3>看什么</h3>
+    <p>同一行是一个语义格，同一列是一个文明系统。希伯来字母、阿拉伯字母、阿拉伯数字、梵语数词、希腊语数词、爱奥尼亚字母数字、拉丁语数词、罗马数字——它们给 C 层的 0–33 提供了「可计数、可命名」的锚点。</p>
+  </div>
+  <div class="matrix-wrap">
+    <table class="matrix" id="matrix-table"></table>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  基于《Cases.ods》与「命题斜格」补充整理 · 例句为自写学习用例 · 语音由浏览器 Web Speech API 朗读<br>
+  <a href="https://github.com/syu-toutousai/japanese-learning/tree/main/case-courseware" target="_blank" rel="noopener">GitHub 源码</a>
+  ·
+  <a href="https://syu-toutousai.github.io/japanese-learning/case-courseware/" target="_blank" rel="noopener">GitHub Pages</a>
+  ·
+  生成日期：2026-12-04
+</footer>
+
+<script>
+const DATA = {
+ "cCases": [
+  {
+   "id": "C00",
+   "num": 0,
+   "name": "呼格 (Vocative)",
+   "layer": "S0 実体格",
+   "oblique": 0.0,
+   "pMap": "—",
+   "note": "発話行為層（呼びかけ）。格ではないがC層の起点。",
+   "points": [
+    {
+     "form": "零助词",
+     "example": "太郎、早く来い。"
+    },
+    {
+     "form": "〜よ",
+     "example": "神よ、我々を導きたまえ。"
+    },
+    {
+     "form": "〜や",
+     "example": "友や、よく聞け。"
+    }
+   ]
+  },
+  {
+   "id": "C01",
+   "num": 1,
+   "name": "主格 (Nominative)",
+   "layer": "S0 実体格",
+   "oblique": 0.0,
+   "pMap": "—",
+   "note": "述語の主体。命題のSubject。",
+   "points": [
+    {
+     "form": "が",
+     "example": "激しい雨が降っている。"
+    }
+   ]
+  },
+  {
+   "id": "C02",
+   "num": 2,
+   "name": "宾格 / 受格 (Accusative)",
+   "layer": "S0 実体格",
+   "oblique": 0.0,
+   "pMap": "—",
+   "note": "直接対象。",
+   "points": [
+    {
+     "form": "を",
+     "example": "職人が熱い鉄を打つ。"
+    }
+   ]
+  },
+  {
+   "id": "C03",
+   "num": 3,
+   "name": "属格 / 领格 (Genitive)",
+   "layer": "S0 実体格",
+   "oblique": 0.5,
+   "pMap": "—",
+   "note": "所属。名詞化の「の」はP層への橋。",
+   "points": [
+    {
+     "form": "の",
+     "example": "これは私の古い辞書だ。"
+    }
+   ]
+  },
+  {
+   "id": "C04",
+   "num": 4,
+   "name": "与格 / 予格 (Dative)",
+   "layer": "S0 実体格",
+   "oblique": 0.0,
+   "pMap": "P14",
+   "note": "受け手・対象。",
+   "points": [
+    {
+     "form": "に",
+     "example": "友だちに手紙を送った。"
+    }
+   ]
+  },
+  {
+   "id": "C05",
+   "num": 5,
+   "name": "受益 / 受损格 (Benefactive / Malefactive)",
+   "layer": "S0 実体格",
+   "oblique": 0.5,
+   "pMap": "P23",
+   "note": "利益・不利益。評価的因果へ。",
+   "points": [
+    {
+     "form": "に",
+     "example": "母に花を買った。"
+    },
+    {
+     "form": "〜てあげる",
+     "example": "母に花を買ってあげた。"
+    },
+    {
+     "form": "〜てくれる",
+     "example": "友だちが荷物を運んでくれた。"
+    },
+    {
+     "form": "受身",
+     "example": "雨に降られた。"
+    }
+   ]
+  },
+  {
+   "id": "C06",
+   "num": 6,
+   "name": "工具格 / 具格 (Instrumental)",
+   "layer": "S0 実体格",
+   "oblique": 0.0,
+   "pMap": "P17",
+   "note": "手段。",
+   "points": [
+    {
+     "form": "で",
+     "example": "万年筆で名前を書く。"
+    },
+    {
+     "form": "〜をもって",
+     "example": "書面をもって通知する。"
+    }
+   ]
+  },
+  {
+   "id": "C07",
+   "num": 7,
+   "name": "协同格 / 伴随格 (Comitative)",
+   "layer": "S0 実体格",
+   "oblique": 0.0,
+   "pMap": "P07",
+   "note": "随伴。",
+   "points": [
+    {
+     "form": "と",
+     "example": "同僚と一緒に帰る。"
+    },
+    {
+     "form": "〜とともに",
+     "example": "家族とともに新年を迎えた。"
+    }
+   ]
+  },
+  {
+   "id": "C08",
+   "num": 8,
+   "name": "原因格 / 缘由格 (Causal)",
+   "layer": "S1 関係名詞格",
+   "oblique": 1.0,
+   "pMap": "P01/P24",
+   "note": "原因の命題化。",
+   "points": [
+    {
+     "form": "で",
+     "example": "台風で古い木が倒れた。"
+    },
+    {
+     "form": "〜によって",
+     "example": "不注意によって事故が起きた。"
+    },
+    {
+     "form": "〜のせいで",
+     "example": "彼のせいで計画が台無しになった。"
+    }
+   ]
+  },
+  {
+   "id": "C09",
+   "num": 9,
+   "name": "目的格 / 意图格 (Purposive)",
+   "layer": "S1 関係名詞格",
+   "oblique": 1.0,
+   "pMap": "P02",
+   "note": "目的の命題化。",
+   "points": [
+    {
+     "form": "に",
+     "example": "映画を見に街へ行く。"
+    },
+    {
+     "form": "〜のために",
+     "example": "成功のために努力する。"
+    }
+   ]
+  },
+  {
+   "id": "C10",
+   "num": 10,
+   "name": "施事格 / 役格 (Agentive)",
+   "layer": "S0 実体格",
+   "oblique": 0.0,
+   "pMap": "—",
+   "note": "使役・受身の主体。",
+   "points": [
+    {
+     "form": "に",
+     "example": "先生に褒められた。"
+    },
+    {
+     "form": "〜によって",
+     "example": "この絵はピカソによって描かれた。"
+    },
+    {
+     "form": "〜させる",
+     "example": "部下に報告させる。"
+    }
+   ]
+  },
+  {
+   "id": "C11",
+   "num": 11,
+   "name": "静态方位格 / 处格 (Locative)",
+   "layer": "S0 実体格",
+   "oblique": 0.0,
+   "pMap": "P10",
+   "note": "空間→時間の範囲へ。",
+   "points": [
+    {
+     "form": "に",
+     "example": "東京に住んでいる。"
+    },
+    {
+     "form": "〜において",
+     "example": "会議は東京において開催される。"
+    }
+   ]
+  },
+  {
+   "id": "C12",
+   "num": 12,
+   "name": "事件发生方位格 (Eventive Locative)",
+   "layer": "S0 実体格",
+   "oblique": 0.5,
+   "pMap": "P10",
+   "note": "出来事の場。",
+   "points": [
+    {
+     "form": "で",
+     "example": "図書館で歴史を勉強する。"
+    },
+    {
+     "form": "〜にて",
+     "example": "会場にて受付を行います。"
+    }
+   ]
+  },
+  {
+   "id": "C13",
+   "num": 13,
+   "name": "夺格 / 离格 / 源格 (Ablative)",
+   "layer": "S0 実体格",
+   "oblique": 0.0,
+   "pMap": "P08/P24",
+   "note": "起点・由来。",
+   "points": [
+    {
+     "form": "から",
+     "example": "日本から来た。"
+    },
+    {
+     "form": "を",
+     "example": "朝早く家を出る。"
+    }
+   ]
+  },
+  {
+   "id": "C14",
+   "num": 14,
+   "name": "向格 / 趋格 (Allative)",
+   "layer": "S0 実体格",
+   "oblique": 0.0,
+   "pMap": "P14",
+   "note": "方向・対象。",
+   "points": [
+    {
+     "form": "へ",
+     "example": "船は東へ進んだ。"
+    },
+    {
+     "form": "〜に向かって",
+     "example": "彼は駅に向かって走った。"
+    }
+   ]
+  },
+  {
+   "id": "C15",
+   "num": 15,
+   "name": "内格 / 入格 / 出格 (Inessive / Illative / Elative)",
+   "layer": "S0 実体格",
+   "oblique": 0.0,
+   "pMap": "P10",
+   "note": "容器・領域。",
+   "points": [
+    {
+     "form": "に",
+     "example": "静かに部屋に入る。"
+    },
+    {
+     "form": "から",
+     "example": "箱から取り出す。"
+    },
+    {
+     "form": "の中に",
+     "example": "箱の中に本がある。"
+    }
+   ]
+  },
+  {
+   "id": "C16",
+   "num": 16,
+   "name": "接格 / 附格 (Adessive)",
+   "layer": "S0 実体格",
+   "oblique": 0.0,
+   "pMap": "P14",
+   "note": "接触・付着。",
+   "points": [
+    {
+     "form": "に",
+     "example": "白い壁にポスターを貼る。"
+    },
+    {
+     "form": "のそばに",
+     "example": "駅のそばに店がある。"
+    }
+   ]
+  },
+  {
+   "id": "C17",
+   "num": 17,
+   "name": "上格 / 下格矩阵 (Superessive / Subessive)",
+   "layer": "S0 実体格",
+   "oblique": 0.0,
+   "pMap": "P10",
+   "note": "上下の位置。",
+   "points": [
+    {
+     "form": "の上に",
+     "example": "机の上に本がある。"
+    },
+    {
+     "form": "の下に",
+     "example": "橋の下に川が流れている。"
+    }
+   ]
+  },
+  {
+   "id": "C18",
+   "num": 18,
+   "name": "经格 / 穿格 / 沿格 (Perlative / Prolative)",
+   "layer": "S0 実体格",
+   "oblique": 0.0,
+   "pMap": "P10",
+   "note": "経路。",
+   "points": [
+    {
+     "form": "を",
+     "example": "鳥が空を飛ぶ。"
+    },
+    {
+     "form": "〜に沿って",
+     "example": "川に沿って歩く。"
+    },
+    {
+     "form": "〜を通じて",
+     "example": "この経験を通じて成長した。"
+    }
+   ]
+  },
+  {
+   "id": "C19",
+   "num": 19,
+   "name": "终格 / 界格 (Terminative)",
+   "layer": "S0 実体格",
+   "oblique": 0.0,
+   "pMap": "P09",
+   "note": "到達点・期限。",
+   "points": [
+    {
+     "form": "まで",
+     "example": "駅まで走る。"
+    },
+    {
+     "form": "で",
+     "example": "仕事は今日で終わる。"
+    }
+   ]
+  },
+  {
+   "id": "C20",
+   "num": 20,
+   "name": "变格 / 转化格 (Translative)",
+   "layer": "S1 関係名詞格",
+   "oblique": 1.0,
+   "pMap": "P15",
+   "note": "変化・役割。",
+   "points": [
+    {
+     "form": "に",
+     "example": "氷が溶けて水になる。"
+    },
+    {
+     "form": "と",
+     "example": "塵と消える。"
+    }
+   ]
+  },
+  {
+   "id": "C21",
+   "num": 21,
+   "name": "样格 / 职能格 (Essive)",
+   "layer": "S1 関係名詞格",
+   "oblique": 1.0,
+   "pMap": "P15",
+   "note": "資格・役割。",
+   "points": [
+    {
+     "form": "として",
+     "example": "代表として会議に出席する。"
+    },
+    {
+     "form": "に",
+     "example": "彼を師に仰ぐ。"
+    }
+   ]
+  },
+  {
+   "id": "C22",
+   "num": 22,
+   "name": "形格 / 模拟格 (Modal / Equative)",
+   "layer": "S1 関係名詞格",
+   "oblique": 1.0,
+   "pMap": "P22",
+   "note": "比況。",
+   "points": [
+    {
+     "form": "と",
+     "example": "彼を師と仰ぐ。"
+    },
+    {
+     "form": "のように",
+     "example": "雪のように白い。"
+    }
+   ]
+  },
+  {
+   "id": "C23",
+   "num": 23,
+   "name": "比较格 (Comparative)",
+   "layer": "S1 関係名詞格",
+   "oblique": 1.0,
+   "pMap": "P16/P21",
+   "note": "基準・程度。",
+   "points": [
+    {
+     "form": "より",
+     "example": "今日は昨日より暑い。"
+    },
+    {
+     "form": "に比べて",
+     "example": "今年は去年に比べて雨が多い。"
+    }
+   ]
+  },
+  {
+   "id": "C24",
+   "num": 24,
+   "name": "部分格 / 分格 (Partitive)",
+   "layer": "S0 実体格",
+   "oblique": 0.5,
+   "pMap": "—",
+   "note": "部分・全体。",
+   "points": [
+    {
+     "form": "の",
+     "example": "ケーキの半分を食べた。"
+    },
+    {
+     "form": "のうち",
+     "example": "三人のうち二人が賛成した。"
+    }
+   ]
+  },
+  {
+   "id": "C25",
+   "num": 25,
+   "name": "欠缺格 / 排除格 (Abessive / Exessive)",
+   "layer": "S0/S1 混合",
+   "oblique": 0.5,
+   "pMap": "P18",
+   "note": "欠如・除外。",
+   "points": [
+    {
+     "form": "を除いて",
+     "example": "日曜日を除いて毎日働く。"
+    },
+    {
+     "form": "なしで",
+     "example": "朝食なしで出かけた。"
+    },
+    {
+     "form": "を問わず",
+     "example": "経験の有無を問わず応募できる。"
+    }
+   ]
+  },
+  {
+   "id": "C26",
+   "num": 26,
+   "name": "分配格 (Distributive)",
+   "layer": "S0/S1 混合",
+   "oblique": 0.5,
+   "pMap": "P12",
+   "note": "分配・頻度。",
+   "points": [
+    {
+     "form": "に",
+     "example": "一人にリンゴを二つ配る。"
+    },
+    {
+     "form": "ずつ",
+     "example": "一人ずつ順番に話す。"
+    },
+    {
+     "form": "ごとに",
+     "example": "一時間ごとに休憩する。"
+    }
+   ]
+  },
+  {
+   "id": "C27",
+   "num": 27,
+   "name": "立场评估格 / 论题格 (Standpoint / Topic-Oblique)",
+   "layer": "S1 関係名詞格",
+   "oblique": 1.5,
+   "pMap": "P13/P14/P16",
+   "note": "立場・評価。",
+   "points": [
+    {
+     "form": "にとって",
+     "example": "私にとって時間は命だ。"
+    },
+    {
+     "form": "について",
+     "example": "歴史について語る。"
+    }
+   ]
+  },
+  {
+   "id": "C28",
+   "num": 28,
+   "name": "靶向对格 / 相互格 / 替代格 (Adversive / Reciprocal / Substitutive)",
+   "layer": "S1 関係名詞格",
+   "oblique": 1.0,
+   "pMap": "P14/P19",
+   "note": "対向・代替。",
+   "points": [
+    {
+     "form": "に対して",
+     "example": "客に対して丁寧に話す。"
+    },
+    {
+     "form": "と",
+     "example": "友人と協力する。"
+    },
+    {
+     "form": "に代わって",
+     "example": "部長に代わって挨拶する。"
+    }
+   ]
+  },
+  {
+   "id": "C29",
+   "num": 29,
+   "name": "提题格 / 主题格 (Topic / Theme)",
+   "layer": "S1 関係名詞格",
+   "oblique": 1.5,
+   "pMap": "P13",
+   "note": "題目・談話。",
+   "points": [
+    {
+     "form": "は",
+     "example": "象は鼻が長い。"
+    },
+    {
+     "form": "って",
+     "example": "彼って、本当に優しいね。"
+    },
+    {
+     "form": "なら",
+     "example": "彼ならもう帰ったよ。"
+    }
+   ]
+  },
+  {
+   "id": "C30",
+   "num": 30,
+   "name": "依据格 / 遵从格 (Evidential / Accordance)",
+   "layer": "S1 関係名詞格",
+   "oblique": 1.5,
+   "pMap": "P06",
+   "note": "根拠・伝聞。",
+   "points": [
+    {
+     "form": "によると",
+     "example": "天気予報によると明日は雨だ。"
+    },
+    {
+     "form": "に従って",
+     "example": "規則に従って行動する。"
+    },
+    {
+     "form": "に基づいて",
+     "example": "事実に基づいて報告する。"
+    }
+   ]
+  },
+  {
+   "id": "C31",
+   "num": 31,
+   "name": "随伴状态格 (Concomitant State)",
+   "layer": "S1 関係名詞格",
+   "oblique": 1.0,
+   "pMap": "P07",
+   "note": "付帯状態。",
+   "points": [
+    {
+     "form": "たまま",
+     "example": "靴を履いたまま部屋に入る。"
+    },
+    {
+     "form": "ながら",
+     "example": "音楽を聴きながら勉強する。"
+    },
+    {
+     "form": "つつ",
+     "example": "未来を見つつ進む。"
+    }
+   ]
+  },
+  {
+   "id": "C32",
+   "num": 32,
+   "name": "限度格 / 排他量化格 (Limitative / Exclusive)",
+   "layer": "S1 関係名詞格",
+   "oblique": 1.0,
+   "pMap": "P18/P21",
+   "note": "限界・程度。",
+   "points": [
+    {
+     "form": "だけ",
+     "example": "水だけ飲む。"
+    },
+    {
+     "form": "しか",
+     "example": "水しか飲まない。"
+    },
+    {
+     "form": "ばかり",
+     "example": "文句ばかり言う。"
+    },
+    {
+     "form": "ほど",
+     "example": "死ぬほど疲れた。"
+    }
+   ]
+  },
+  {
+   "id": "C33",
+   "num": 33,
+   "name": "体验者—刺激源分裂格 (Experiencer-Stimulus Split)",
+   "layer": "S1 関係名詞格",
+   "oblique": 1.5,
+   "pMap": "M（認知層）",
+   "note": "経験者—刺激源。認知層への橋。",
+   "points": [
+    {
+     "form": "には〜がわかる",
+     "example": "私には彼の気持ちがよくわかる。"
+    },
+    {
+     "form": "ができる",
+     "example": "彼には中国語ができる。"
+    }
+   ]
+  }
+ ],
+ "pCases": [
+  {
+   "id": "P01",
+   "name": "原因・理由",
+   "cn": "原因·理由",
+   "definition": "P が Q の原因・理由・動機。中立的因果。",
+   "connection": "節型＋名詞化型",
+   "c": "C08",
+   "classical": "希 διά+acc.／羅 propter+acc.",
+   "n1": "A",
+   "oblique": 2.0,
+   "subjectivity": 0.0,
+   "note": "ために は P02/P23 にも分岐。おかげで/せいで は評価的（P23）。",
+   "points": [
+    {
+     "form": "ために",
+     "example": "台風のために、多くの便が欠航した。"
+    },
+    {
+     "form": "おかげで",
+     "example": "先生のおかげで、合格できた。"
+    },
+    {
+     "form": "せいで",
+     "example": "寝坊したせいで、電車に乗り遅れた。"
+    },
+    {
+     "form": "ばかりに",
+     "example": "油断したばかりに、大切なデータを失った。"
+    },
+    {
+     "form": "だけに",
+     "example": "期待が大きかっただけに、失望も大きかった。"
+    },
+    {
+     "form": "とあって",
+     "example": "有名なとあって、会場は満員だった。"
+    },
+    {
+     "form": "ゆえに",
+     "example": "証拠が不十分であるゆえに、起訴できなかった。"
+    },
+    {
+     "form": "につき",
+     "example": "本日は祭日につき、休業いたします。"
+    }
+   ]
+  },
+  {
+   "id": "P02",
+   "name": "目的・意図",
+   "cn": "目的·意图",
+   "definition": "P が Q の目的・意図・目標。",
+   "connection": "節型＋名詞化型",
+   "c": "C09",
+   "classical": "希 ἵνα／ἕνεκα+gen.／羅 ut／ad+acc.",
+   "n1": "A",
+   "oblique": 2.0,
+   "subjectivity": 0.0,
+   "note": "ために は原因（P01）と目的（P02）の二重格。のに は目的（P02）と譲歩（P04）の二重格。",
+   "points": [
+    {
+     "form": "ために",
+     "example": "合格するために、毎日勉強している。"
+    },
+    {
+     "form": "には",
+     "example": "駅へ行くには、この道が一番近い。"
+    },
+    {
+     "form": "ように",
+     "example": "風邪をひかないように、手洗いを徹底する。"
+    },
+    {
+     "form": "べく",
+     "example": "真実を明らかにすべく、調査を開始した。"
+    },
+    {
+     "form": "べくして",
+     "example": "彼は勝つべくして勝った。"
+    },
+    {
+     "form": "んがため",
+     "example": "一日も早く復帰せんがため、リハビリを続ける。"
+    }
+   ]
+  },
+  {
+   "id": "P03",
+   "name": "条件・前提",
+   "cn": "条件·前提",
+   "definition": "P が Q 成立の条件・前提・必要条件。",
+   "connection": "節型",
+   "c": "—",
+   "classical": "希 εἰ／ἐάν／羅 sī／nisi",
+   "n1": "A",
+   "oblique": 2.0,
+   "subjectivity": 0.0,
+   "note": "からには/以上は/うえは は「前提＋覚悟」、ないことには は「必須条件」、ものなら は「仮定」。",
+   "points": [
+    {
+     "form": "からには",
+     "example": "やるからには、最後までやり抜け。"
+    },
+    {
+     "form": "以上は",
+     "example": "学生である以上は、勉強を怠るな。"
+    },
+    {
+     "form": "ないことには",
+     "example": "実際に会わないことには、決められない。"
+    },
+    {
+     "form": "うえは",
+     "example": "引き受けたうえは、責任を持ってやり遂げる。"
+    },
+    {
+     "form": "ものなら",
+     "example": "できるものなら、一度でいいから宇宙へ行ってみたい。"
+    },
+    {
+     "form": "とあれば",
+     "example": "彼が来るとあれば、準備を整えなければならない。"
+    },
+    {
+     "form": "いかんでは",
+     "example": "検査の結果いかんでは、手術が必要になる。"
+    }
+   ]
+  },
+  {
+   "id": "P04",
+   "name": "譲歩",
+   "cn": "让步",
+   "definition": "P という予想・前提に反して Q が成立する。",
+   "connection": "節型",
+   "c": "C28",
+   "classical": "希 καίπερ／ὅμως／羅 quamquam／tamen",
+   "n1": "A",
+   "oblique": 2.0,
+   "subjectivity": 0.0,
+   "note": "のに は P02 にも。くせに は評価的譲歩。たところで は「無駄」のニュアンス。",
+   "points": [
+    {
+     "form": "のに",
+     "example": "知っているのに、何も言わない。"
+    },
+    {
+     "form": "ものの",
+     "example": "努力したものの、結果は振るわなかった。"
+    },
+    {
+     "form": "とはいえ",
+     "example": "春とはいえ、まだ肌寒い日が続く。"
+    },
+    {
+     "form": "といえども",
+     "example": "子供といえども、油断はできない。"
+    },
+    {
+     "form": "にもかかわらず",
+     "example": "雨にもかかわらず、試合は行われた。"
+    },
+    {
+     "form": "としたところで",
+     "example": "今更謝ったとしたところで、遅い。"
+    }
+   ]
+  },
+  {
+   "id": "P05",
+   "name": "対比・逆接",
+   "cn": "对比·逆接",
+   "definition": "P と Q の対照・相反・予想外。",
+   "connection": "節型＋名詞化型",
+   "c": "C28",
+   "classical": "希 μέν…δέ／羅 autem／vērō",
+   "n1": "B",
+   "oblique": 2.0,
+   "subjectivity": 0.0,
+   "note": "にひきかえ は対比、に反して は期待違反、どころか は極端な否定。",
+   "points": [
+    {
+     "form": "にひきかえ",
+     "example": "兄にひきかえ、弟はとても慎重だ。"
+    },
+    {
+     "form": "に反して",
+     "example": "予想に反して、試験は易しかった。"
+    },
+    {
+     "form": "反面",
+     "example": "この薬はよく効く反面、副作用も強い。"
+    },
+    {
+     "form": "かと思いきや",
+     "example": "来るかと思いきや、彼は結局現れなかった。"
+    },
+    {
+     "form": "どころか",
+     "example": "感謝どころか、文句ばかり言っている。"
+    }
+   ]
+  },
+  {
+   "id": "P06",
+   "name": "根拠・証拠",
+   "cn": "根据·证据",
+   "definition": "P が Q の判断・推論の根拠・材料・出所。",
+   "connection": "名詞化型＋節型",
+   "c": "C30",
+   "classical": "希 ἐκ／κατά／羅 ex／secundum",
+   "n1": "A",
+   "oblique": 2.0,
+   "subjectivity": 0.0,
+   "note": "からして は「極端な例からの判断」、によれば は伝聞の証拠。",
+   "points": [
+    {
+     "form": "に基づいて",
+     "example": "事実に基づいて、報告書を作成した。"
+    },
+    {
+     "form": "に照らして",
+     "example": "法律に照らして、判断する。"
+    },
+    {
+     "form": "に即して",
+     "example": "現実に即して、計画を立て直す。"
+    },
+    {
+     "form": "を踏まえて",
+     "example": "調査結果を踏まえて、方針を決定した。"
+    },
+    {
+     "form": "からして",
+     "example": "彼の態度からして、許しがたい。"
+    }
+   ]
+  },
+  {
+   "id": "P07",
+   "name": "同時・随伴",
+   "cn": "同时·伴随",
+   "definition": "P と Q が同時・並行・付帯状態。",
+   "connection": "節型＋名詞化型",
+   "c": "C07/C31",
+   "classical": "希 ἅμα／ἐν+dat.／羅 cum+abl.／dum",
+   "n1": "B",
+   "oblique": 2.0,
+   "subjectivity": 0.0,
+   "note": "ながら は同時、つつ は同時＋継続、かたわら は本業＋副業、がてら は「ついで」。",
+   "points": [
+    {
+     "form": "ながら",
+     "example": "音楽を聴きながら、勉強する。"
+    },
+    {
+     "form": "つつ",
+     "example": "未来を見つつ、一歩ずつ進む。"
+    },
+    {
+     "form": "かたわら",
+     "example": "彼は会社勤めのかたわら、小説を書いている。"
+    },
+    {
+     "form": "がてら",
+     "example": "散歩がてら、買い物をしてきた。"
+    },
+    {
+     "form": "とともに",
+     "example": "家族とともに、新年を迎えた。"
+    },
+    {
+     "form": "に伴って",
+     "example": "人口の増加に伴って、住宅問題が深刻になった。"
+    }
+   ]
+  },
+  {
+   "id": "P08",
+   "name": "先行・起点",
+   "cn": "先行·起点",
+   "definition": "P が Q に先行する起点・時間的始点。",
+   "connection": "節型＋名詞化型",
+   "c": "C13",
+   "classical": "希 ἐπεί／ἀφ' οὗ／羅 postquam",
+   "n1": "B",
+   "oblique": 2.0,
+   "subjectivity": 0.0,
+   "note": "を皮切りに は「一連の開始」、を契機に は P24 にも。",
+   "points": [
+    {
+     "form": "てから",
+     "example": "卒業してから、一度も会っていない。"
+    },
+    {
+     "form": "て以来",
+     "example": "入院して以来、タバコを吸っていない。"
+    },
+    {
+     "form": "を皮切りに",
+     "example": "今年を皮切りに、全国で公演を行う。"
+    },
+    {
+     "form": "に先立って",
+     "example": "会議に先立って、資料を配布した。"
+    },
+    {
+     "form": "てからというもの",
+     "example": "子供が生まれてからというもの、生活が一変した。"
+    }
+   ]
+  },
+  {
+   "id": "P09",
+   "name": "後行・期限",
+   "cn": "后续·期限",
+   "definition": "P が Q の期限・終点、または Q が P より後。",
+   "connection": "節型＋名詞化型",
+   "c": "C19",
+   "classical": "希 ἕως／μέχρι+gen.／羅 dum／antequam",
+   "n1": "B",
+   "oblique": 2.0,
+   "subjectivity": 0.0,
+   "note": "までに は期限、まで は到達点、を限りに は「これを最後に」。",
+   "points": [
+    {
+     "form": "までに",
+     "example": "会議は五時までに終わらせる。"
+    },
+    {
+     "form": "まで",
+     "example": "駅まで歩く。"
+    },
+    {
+     "form": "を限りに",
+     "example": "今夜を限りに、この店は閉店する。"
+    },
+    {
+     "form": "を最後に",
+     "example": "先月を最後に、彼とは連絡を取っていない。"
+    },
+    {
+     "form": "に至るまで",
+     "example": "深夜に至るまで、議論は続いた。"
+    }
+   ]
+  },
+  {
+   "id": "P10",
+   "name": "期間・範囲",
+   "cn": "期间·范围",
+   "definition": "P が Q の時間的範囲・期間・継続幅。",
+   "connection": "節型＋名詞化型",
+   "c": "C11/C12/C18/C32",
+   "classical": "希 διά+gen.／ἐπί+acc.／羅 per+acc.",
+   "n1": "B",
+   "oblique": 2.0,
+   "subjectivity": 0.0,
+   "note": "うちに は「機会の窓」、にわたって は「広がり」、にかけて は「およその範囲」。",
+   "points": [
+    {
+     "form": "うちに",
+     "example": "若いうちに、世界を旅したい。"
+    },
+    {
+     "form": "あいだ",
+     "example": "夏休みのあいだ、ずっと研究していた。"
+    },
+    {
+     "form": "最中に",
+     "example": "会議の最中に、電話が鳴った。"
+    },
+    {
+     "form": "にわたって",
+     "example": "十年にわたって、この研究を続けた。"
+    },
+    {
+     "form": "にかけて",
+     "example": "年末にかけて、忙しくなる。"
+    }
+   ]
+  },
+  {
+   "id": "P11",
+   "name": "即時・直後",
+   "cn": "即时·直后",
+   "definition": "P の直後に Q が起こる。即時性・意外性。",
+   "connection": "節型",
+   "c": "—",
+   "classical": "希 ὡς τάχιστα／ἅμα／羅 simul ac／vix…cum",
+   "n1": "A",
+   "oblique": 2.0,
+   "subjectivity": 0.0,
+   "note": "や否や/が早いか は「ほとんど同時」、そばから は「繰り返しの即時」。",
+   "points": [
+    {
+     "form": "が早いか",
+     "example": "開店するが早いか、客が殺到した。"
+    },
+    {
+     "form": "や否や",
+     "example": "ベルが鳴るや否や、生徒たちは立ち上がった。"
+    },
+    {
+     "form": "なり",
+     "example": "彼は帰宅するなり、寝てしまった。"
+    },
+    {
+     "form": "とたんに",
+     "example": "家を出たとたんに、雨が降り出した。"
+    },
+    {
+     "form": "そばから",
+     "example": "注意したそばから、同じミスを繰り返す。"
+    }
+   ]
+  },
+  {
+   "id": "P12",
+   "name": "頻度・反復",
+   "cn": "频率·反复",
+   "definition": "P が Q の反復・頻度・分配の単位。",
+   "connection": "節型＋名詞化型",
+   "c": "C26",
+   "classical": "希 ὁσάκις／ἑκάστοτε／羅 quotiēns",
+   "n1": "B",
+   "oblique": 2.0,
+   "subjectivity": 0.0,
+   "note": "たびに は「その都度」、おきに は「間隔」、につけ は「何かにつけて」。",
+   "points": [
+    {
+     "form": "たびに",
+     "example": "会うたびに、彼は成長している。"
+    },
+    {
+     "form": "ごとに",
+     "example": "一時間ごとに、薬を飲む。"
+    },
+    {
+     "form": "おきに",
+     "example": "一日おきに、運動する。"
+    },
+    {
+     "form": "につけ",
+     "example": "何かにつけ、文句を言う。"
+    }
+   ]
+  },
+  {
+   "id": "P13",
+   "name": "話題・領域",
+   "cn": "话题·领域",
+   "definition": "P が Q の話題・領域・考察の範囲。",
+   "connection": "名詞化型",
+   "c": "C27/C29",
+   "classical": "希 περί／ὑπέρ+gen.／羅 dē+abl.",
+   "n1": "A",
+   "oblique": 2.0,
+   "subjectivity": 0.0,
+   "note": "をめぐって は「争点」、について は「テーマ」、にかけては は「得意分野」。",
+   "points": [
+    {
+     "form": "について",
+     "example": "環境問題について、議論した。"
+    },
+    {
+     "form": "に関して",
+     "example": "この件に関して、コメントを控える。"
+    },
+    {
+     "form": "をめぐって",
+     "example": "遺産をめぐって、親族が争っている。"
+    },
+    {
+     "form": "にまつわる",
+     "example": "この地にまつわる伝説を調べる。"
+    },
+    {
+     "form": "において",
+     "example": "会議は東京において開催される。"
+    },
+    {
+     "form": "にかけては",
+     "example": "数学にかけては、彼の右に出る者はいない。"
+    }
+   ]
+  },
+  {
+   "id": "P14",
+   "name": "対象・対向",
+   "cn": "对象·对向",
+   "definition": "P が Q の対象・相手・立場。",
+   "connection": "名詞化型",
+   "c": "C04/C28",
+   "classical": "希 πρός+acc.／ὡς πρός／羅 ad+acc.／apud",
+   "n1": "A",
+   "oblique": 2.0,
+   "subjectivity": 0.0,
+   "note": "に対して は「向けて」、にとって は「評価の立場」、をよそに は「無視」。",
+   "points": [
+    {
+     "form": "に対して",
+     "example": "先生に対して、失礼な態度を取った。"
+    },
+    {
+     "form": "にとって",
+     "example": "私にとって、家族が最も大切だ。"
+    },
+    {
+     "form": "として",
+     "example": "代表として、会議に出席した。"
+    },
+    {
+     "form": "に代わって",
+     "example": "部長に代わって、私が説明する。"
+    },
+    {
+     "form": "をよそに",
+     "example": "世間の予想をよそに、彼は優勝した。"
+    },
+    {
+     "form": "をものともせず",
+     "example": "嵐をものともせず、彼らは出発した。"
+    }
+   ]
+  },
+  {
+   "id": "P15",
+   "name": "役割・資格",
+   "cn": "角色·资格",
+   "definition": "P が Q における資格・地位・役割。",
+   "connection": "名詞化型",
+   "c": "C21",
+   "classical": "希 ὡς／ἐν+dat.／羅 ut／prō+abl.",
+   "n1": "B",
+   "oblique": 2.0,
+   "subjectivity": 0.0,
+   "note": "として は「資格」、ともあろう は「それほどの地位の人が」、ならでは は「唯一の役割」。",
+   "points": [
+    {
+     "form": "として",
+     "example": "学生として、当然の義務だ。"
+    },
+    {
+     "form": "ともあろう",
+     "example": "彼ともあろう人が、そんなミスをするとは。"
+    },
+    {
+     "form": "たる",
+     "example": "責任者たる者、逃げてはならない。"
+    },
+    {
+     "form": "たるもの",
+     "example": "教師たるもの、生徒の模範であるべきだ。"
+    },
+    {
+     "form": "ならでは",
+     "example": "プロならではの技だ。"
+    },
+    {
+     "form": "にして",
+     "example": "専門家にして解けない問題だ。"
+    }
+   ]
+  },
+  {
+   "id": "P16",
+   "name": "基準・評価",
+   "cn": "基准·评价",
+   "definition": "P が Q の評価・判断の基準・期待水準。",
+   "connection": "節型＋名詞化型",
+   "c": "C23/C27",
+   "classical": "希 κατά／πρός+acc.／羅 ad+acc.／quam",
+   "n1": "A",
+   "oblique": 2.0,
+   "subjectivity": 0.0,
+   "note": "にしては は「期待とのズレ」、だけあって は「期待どおり」、わりに は「比例のズレ」。",
+   "points": [
+    {
+     "form": "にしては",
+     "example": "初めてにしては、上手にできた。"
+    },
+    {
+     "form": "わりに",
+     "example": "値段が高いわりに、品質は良くない。"
+    },
+    {
+     "form": "だけあって",
+     "example": "一流ホテルだけあって、サービスが行き届いている。"
+    },
+    {
+     "form": "に値する",
+     "example": "この作品は、賞に値する。"
+    },
+    {
+     "form": "に足る",
+     "example": "彼は信頼に足る人物だ。"
+    },
+    {
+     "form": "にふさわしい",
+     "example": "この役にふさわしい人物だ。"
+    }
+   ]
+  },
+  {
+   "id": "P17",
+   "name": "手段・媒介",
+   "cn": "手段·媒介",
+   "definition": "P が Q の手段・媒介・経路。",
+   "connection": "名詞化型",
+   "c": "C06",
+   "classical": "希 διά+gen.／ἐν+dat.／羅 per+acc.／abl.",
+   "n1": "B",
+   "oblique": 2.0,
+   "subjectivity": 0.0,
+   "note": "によって は手段＋施事、を通じて は媒介、を経て は経路。",
+   "points": [
+    {
+     "form": "によって",
+     "example": "話し合いによって、問題を解決した。"
+    },
+    {
+     "form": "を通じて",
+     "example": "インターネットを通じて、情報を集めた。"
+    },
+    {
+     "form": "を介して",
+     "example": "友人を介して、彼と知り合った。"
+    },
+    {
+     "form": "をもって",
+     "example": "書面をもって、通知する。"
+    },
+    {
+     "form": "を経て",
+     "example": "この道を経て、駅へ向かう。"
+    }
+   ]
+  },
+  {
+   "id": "P18",
+   "name": "範囲・限界・例外",
+   "cn": "范围·界限·例外",
+   "definition": "P が Q の適用範囲・限界・例外・追加。",
+   "connection": "名詞化型＋節型",
+   "c": "C25/C32",
+   "classical": "希 μέχρι／πλήν／ἄνευ+gen.／羅 praeter／sine",
+   "n1": "A",
+   "oblique": 2.0,
+   "subjectivity": 0.0,
+   "note": "を問わず は「不問」、はおろか は「極端な追加」、もさることながら は「さらに」。",
+   "points": [
+    {
+     "form": "に限って",
+     "example": "日曜日に限って、雨が降る。"
+    },
+    {
+     "form": "を問わず",
+     "example": "経験の有無を問わず、応募できる。"
+    },
+    {
+     "form": "にかかわらず",
+     "example": "天候にかかわらず、決行する。"
+    },
+    {
+     "form": "はさておき",
+     "example": "その話はさておき、本題に入ろう。"
+    },
+    {
+     "form": "はおろか",
+     "example": "漢字はおろか、ひらがなも書けない。"
+    },
+    {
+     "form": "もさることながら",
+     "example": "味もさることながら、盛り付けも見事だ。"
+    }
+   ]
+  },
+  {
+   "id": "P19",
+   "name": "代替・交換",
+   "cn": "代替·交换",
+   "definition": "P が Q の代替・交換・代理。",
+   "connection": "名詞化型",
+   "c": "C28",
+   "classical": "希 ἀντί+gen.／羅 prō+abl.",
+   "n1": "B",
+   "oblique": 2.0,
+   "subjectivity": 0.0,
+   "note": "かわりに は「代用」、に代わって は「代理」、と引き換えに は「交換条件」。",
+   "points": [
+    {
+     "form": "かわりに",
+     "example": "現金のかわりに、カードで支払った。"
+    },
+    {
+     "form": "に代わって",
+     "example": "亡くなった父に代わって、挨拶する。"
+    },
+    {
+     "form": "と引き換えに",
+     "example": "土地と引き換えに、多額の補償金を受け取った。"
+    },
+    {
+     "form": "に取って代わって",
+     "example": "メールは手紙に取って代わって、主要な連絡手段になった。"
+    }
+   ]
+  },
+  {
+   "id": "P20",
+   "name": "付加・列挙・代表",
+   "cn": "附加·列举·代表",
+   "definition": "P が Q への追加・列挙・代表例。",
+   "connection": "名詞化型＋節型",
+   "c": "—",
+   "classical": "希 καί／τε…καί／羅 et／cum…tum",
+   "n1": "B",
+   "oblique": 2.0,
+   "subjectivity": 0.0,
+   "note": "をはじめ は代表、やら/だの は列挙、であれ…であれ は「どちらでも」。",
+   "points": [
+    {
+     "form": "をはじめ",
+     "example": "社長をはじめ、全社員が参加した。"
+    },
+    {
+     "form": "やら",
+     "example": "りんごやらみかんやら、果物を買い込んだ。"
+    },
+    {
+     "form": "だの",
+     "example": "映画だの音楽だの、趣味が多くて忙しい。"
+    },
+    {
+     "form": "であれ…であれ",
+     "example": "雨であれ雪であれ、決行する。"
+    },
+    {
+     "form": "といい…といい",
+     "example": "歌といい、踊りといい、見事だった。"
+    }
+   ]
+  },
+  {
+   "id": "P21",
+   "name": "程度・比例",
+   "cn": "程度·比例",
+   "definition": "P が Q の程度・比例・相関の尺度。",
+   "connection": "節型＋名詞化型",
+   "c": "C23/C32",
+   "classical": "希 ὅσῳ…τοσούτῳ／羅 quantō…tantō",
+   "n1": "A",
+   "oblique": 2.0,
+   "subjectivity": 0.0,
+   "note": "ほど は程度、につれて は相関、に応じて は「対応」。",
+   "points": [
+    {
+     "form": "ほど",
+     "example": "死ぬほど疲れた。"
+    },
+    {
+     "form": "くらい",
+     "example": "涙が出るくらい、笑った。"
+    },
+    {
+     "form": "につれて",
+     "example": "年を取るにつれて、忘れっぽくなる。"
+    },
+    {
+     "form": "に応じて",
+     "example": "収入に応じて、税金が変わる。"
+    },
+    {
+     "form": "に比例して",
+     "example": "収入に比例して、税金も増える。"
+    },
+    {
+     "form": "ば…ほど",
+     "example": "見れば見るほど、好きになる。"
+    }
+   ]
+  },
+  {
+   "id": "P22",
+   "name": "比況・様態",
+   "cn": "比况·样态",
+   "definition": "P が Q の比況・様態・外観。",
+   "connection": "節型＋名詞化型",
+   "c": "C22",
+   "classical": "希 ὡς／ὥσπερ／羅 ut／sīcut／tamquam",
+   "n1": "A",
+   "oblique": 2.0,
+   "subjectivity": 0.0,
+   "note": "ように は比況＋目的、んばかりに は「今にも」。",
+   "points": [
+    {
+     "form": "ように",
+     "example": "雪のように白い。"
+    },
+    {
+     "form": "かのように",
+     "example": "彼は何も知らないかのように振る舞う。"
+    },
+    {
+     "form": "ごとく",
+     "example": "光のごとく、速く走る。"
+    },
+    {
+     "form": "とばかりに",
+     "example": "彼は勝ち誇るとばかりに、笑った。"
+    },
+    {
+     "form": "んばかりに",
+     "example": "泣かんばかりに顔を歪めた。"
+    }
+   ]
+  },
+  {
+   "id": "P23",
+   "name": "受益・受害",
+   "cn": "受益·受害",
+   "definition": "P が Q の利益・不利益の原因。評価的因果。",
+   "connection": "名詞化型＋節型",
+   "c": "C05",
+   "classical": "希 ὑπέρ／κατά+gen.／羅 prō／ob+acc.",
+   "n1": "B",
+   "oblique": 2.0,
+   "subjectivity": 0.5,
+   "note": "おかげで は「利益」、せいで は「不利益」、ために は中立（P01）。",
+   "points": [
+    {
+     "form": "おかげで",
+     "example": "先生のおかげで、合格できた。"
+    },
+    {
+     "form": "せいで",
+     "example": "彼のせいで、計画が台無しになった。"
+    },
+    {
+     "form": "ために",
+     "example": "家族のために、毎日働いている。"
+    },
+    {
+     "form": "のおかげで",
+     "example": "皆の協力のおかげで、無事に終わった。"
+    },
+    {
+     "form": "のせいで",
+     "example": "雨のせいで、試合が中止になった。"
+    }
+   ]
+  },
+  {
+   "id": "P24",
+   "name": "契機・動機",
+   "cn": "契机·动机",
+   "definition": "P が Q の開始・変化の契機・動機。",
+   "connection": "名詞化型＋節型",
+   "c": "C08/C13",
+   "classical": "希 ἐκ／διά+acc.／羅 ex／ob+acc.",
+   "n1": "A",
+   "oblique": 2.0,
+   "subjectivity": 0.0,
+   "note": "を契機に は「重要な転機」、をきっかけに は「軽い動機」、を境に は「境界」。",
+   "points": [
+    {
+     "form": "を契機に",
+     "example": "入院したことを契機に、禁煙した。"
+    },
+    {
+     "form": "をきっかけに",
+     "example": "彼の一言をきっかけに、議論が始まった。"
+    },
+    {
+     "form": "を機に",
+     "example": "転職を機に、上京した。"
+    },
+    {
+     "form": "を境に",
+     "example": "その事件を境に、町の風景は一変した。"
+    },
+    {
+     "form": "がきっかけで",
+     "example": "友人の紹介がきっかけで、この仕事を始めた。"
+    }
+   ]
+  }
+ ],
+ "mCases": [
+  {
+   "id": "M01",
+   "name": "確信",
+   "cn": "确信",
+   "note": "証拠からの強い確信。",
+   "points": [
+    {
+     "form": "に違いない",
+     "example": "彼が犯人に違いない。"
+    },
+    {
+     "form": "はずだ",
+     "example": "彼はもう駅に着いているはずだ。"
+    },
+    {
+     "form": "に決まっている",
+     "example": "そんな無責任なことをするのは彼に決まっている。"
+    }
+   ]
+  },
+  {
+   "id": "M02",
+   "name": "推量",
+   "cn": "推量",
+   "note": "不確実な推量。",
+   "points": [
+    {
+     "form": "だろう",
+     "example": "明日は雨だろう。"
+    },
+    {
+     "form": "かもしれない",
+     "example": "明日は雨かもしれない。"
+    },
+    {
+     "form": "おそれがある",
+     "example": "台風が上陸するおそれがある。"
+    }
+   ]
+  },
+  {
+   "id": "M03",
+   "name": "説明・納得",
+   "cn": "说明·纳得",
+   "note": "事情の説明・納得。",
+   "points": [
+    {
+     "form": "わけだ",
+     "example": "だから失敗したわけだ。"
+    },
+    {
+     "form": "のだ",
+     "example": "彼が怒るのも無理はないのだ。"
+    },
+    {
+     "form": "ものだ",
+     "example": "年を取ると、忘れっぽくなるものだ。"
+    }
+   ]
+  },
+  {
+   "id": "M04",
+   "name": "義務・当為",
+   "cn": "义务·当为",
+   "note": "社会的・道義的義務。",
+   "points": [
+    {
+     "form": "べきだ",
+     "example": "学生は勉強すべきだ。"
+    },
+    {
+     "form": "ものだ",
+     "example": "目上の人には敬語を使うものだ。"
+    },
+    {
+     "form": "ことだ",
+     "example": "健康のためには、早寝早起きすることだ。"
+    },
+    {
+     "form": "てしかるべきだ",
+     "example": "彼の功績はもっと評価されてしかるべきだ。"
+    }
+   ]
+  },
+  {
+   "id": "M05",
+   "name": "禁止・不必要",
+   "cn": "禁止·不必要",
+   "note": "禁止・不要。",
+   "points": [
+    {
+     "form": "べからず",
+     "example": "ここに入るべからず。"
+    },
+    {
+     "form": "まじき",
+     "example": "教師にあるまじき行為だ。"
+    },
+    {
+     "form": "ことはない",
+     "example": "心配することはない。"
+    },
+    {
+     "form": "までもない",
+     "example": "わざわざ説明するまでもない。"
+    }
+   ]
+  },
+  {
+   "id": "M06",
+   "name": "可能・困難",
+   "cn": "可能·困难",
+   "note": "不可能・困難。",
+   "points": [
+    {
+     "form": "ようがない",
+     "example": "彼の気持ちは理解しようがない。"
+    },
+    {
+     "form": "っこない",
+     "example": "そんなことはできっこない。"
+    },
+    {
+     "form": "かねる",
+     "example": "その提案には賛成しかねる。"
+    },
+    {
+     "form": "がたい",
+     "example": "彼の行為は許しがたい。"
+    },
+    {
+     "form": "づらい",
+     "example": "この字はとても読みづらい。"
+    }
+   ]
+  },
+  {
+   "id": "M07",
+   "name": "願望・期待",
+   "cn": "愿望·期待",
+   "note": "話者の願望。",
+   "points": [
+    {
+     "form": "てほしい",
+     "example": "早く来てほしい。"
+    },
+    {
+     "form": "てもらいたい",
+     "example": "もう少し静かにしてもらいたい。"
+    },
+    {
+     "form": "ばよかった",
+     "example": "早く連絡すればよかった。"
+    }
+   ]
+  },
+  {
+   "id": "M08",
+   "name": "後悔・残念",
+   "cn": "后悔·遗憾",
+   "note": "後悔・残念。",
+   "points": [
+    {
+     "form": "てしまった",
+     "example": "大切なファイルを削除してしまった。"
+    },
+    {
+     "form": "ばよかった",
+     "example": "もっと勉強すればよかった。"
+    },
+    {
+     "form": "ておくべきだった",
+     "example": "事前に確認しておくべきだった。"
+    }
+   ]
+  },
+  {
+   "id": "M09",
+   "name": "評価・感嘆",
+   "cn": "评价·感叹",
+   "note": "感嘆・評価。",
+   "points": [
+    {
+     "form": "ものだ",
+     "example": "よく頑張ったものだ。"
+    },
+    {
+     "form": "ことか",
+     "example": "どんなに心配したことか。"
+    },
+    {
+     "form": "なんと",
+     "example": "なんと美しい景色だろう。"
+    },
+    {
+     "form": "とは",
+     "example": "彼がそんなことをするとは。"
+    }
+   ]
+  },
+  {
+   "id": "M10",
+   "name": "証拠性",
+   "cn": "证据性",
+   "note": "証拠・伝聞・推定。",
+   "points": [
+    {
+     "form": "ようだ",
+     "example": "彼は疲れているようだ。"
+    },
+    {
+     "form": "らしい",
+     "example": "明日は雨らしい。"
+    },
+    {
+     "form": "そうだ（様態）",
+     "example": "このケーキは美味しそうだ。"
+    },
+    {
+     "form": "そうだ（伝聞）",
+     "example": "明日は雨が降るそうだ。"
+    },
+    {
+     "form": "みたいだ",
+     "example": "彼は泣いているみたいだ。"
+    },
+    {
+     "form": "とみえる",
+     "example": "彼は相当疲れているとみえる。"
+    }
+   ]
+  },
+  {
+   "id": "M11",
+   "name": "意志・決意",
+   "cn": "意志·决心",
+   "note": "話者の意志。",
+   "points": [
+    {
+     "form": "ようと思う",
+     "example": "今年こそ合格しようと思う。"
+    },
+    {
+     "form": "つもりだ",
+     "example": "来年、日本へ留学するつもりだ。"
+    },
+    {
+     "form": "まい",
+     "example": "もう彼には頼るまい。"
+    }
+   ]
+  },
+  {
+   "id": "M12",
+   "name": "必然・不可避",
+   "cn": "必然·不可避",
+   "note": "状況による必然。",
+   "points": [
+    {
+     "form": "ざるを得ない",
+     "example": "行かざるを得ない。"
+    },
+    {
+     "form": "ずにはすまない",
+     "example": "謝らずにはすまない。"
+    },
+    {
+     "form": "ないわけにはいかない",
+     "example": "上司の命令なので、従わないわけにはいかない。"
+    }
+   ]
+  }
+ ],
+ "poly": [
+  {
+   "form": "ために",
+   "layers": "P01/P02/P23",
+   "labels": "原因／目的／受益",
+   "test": "後件が意志動詞→目的、結果→原因、評価→受益",
+   "examples": "雨のために中止／合格するために勉強／家族のために働く"
+  },
+  {
+   "form": "のに",
+   "layers": "P02/P04",
+   "labels": "目的／譲歩",
+   "test": "後件が「必要・有用」→目的、後件が「予想外」→譲歩",
+   "examples": "合格するのに必要／知っているのに言わない"
+  },
+  {
+   "form": "ように",
+   "layers": "P02/P22",
+   "labels": "目的／比況",
+   "test": "後件が意志動詞→目的、比喩→比況",
+   "examples": "忘れないようにメモ／雪のように白い"
+  },
+  {
+   "form": "だけに",
+   "layers": "P01/P16/P21",
+   "labels": "原因／基準／程度",
+   "test": "前件が原因→P01、評価→P16、比例→P21",
+   "examples": "期待が大きいだけに失望も大きい／一流だけにサービスがいい／努力しただけに報われた"
+  },
+  {
+   "form": "とあって",
+   "layers": "P01/P15",
+   "labels": "原因／地位",
+   "test": "特殊な地位・状況→P15、原因→P01",
+   "examples": "有名なとあって人が多い／彼ともあろう人が"
+  },
+  {
+   "form": "を契機に",
+   "layers": "P08/P24",
+   "labels": "起点／契機",
+   "test": "時間的起点→P08、変化の動機→P24",
+   "examples": "今年を契機に／入院を契機に"
+  },
+  {
+   "form": "にしては",
+   "layers": "P16/P05",
+   "labels": "基準／対比",
+   "test": "期待とのズレ→P16、対比→P05",
+   "examples": "初めてにしては上手／兄にしては珍しい"
+  },
+  {
+   "form": "ものの",
+   "layers": "P04",
+   "labels": "譲歩",
+   "test": "逆接",
+   "examples": "努力したものの失敗した"
+  },
+  {
+   "form": "ながら",
+   "layers": "P07/P04",
+   "labels": "同時／譲歩",
+   "test": "同時→P07、逆接→P04（ながらも）",
+   "examples": "歩きながら考える／知りながら言わない"
+  },
+  {
+   "form": "つつ",
+   "layers": "P07/P04",
+   "labels": "同時／譲歩",
+   "test": "同時・継続→P07、逆接→P04（つつも）",
+   "examples": "未来を見つつ進む／悪いと知りつつ行う"
+  },
+  {
+   "form": "ほど",
+   "layers": "P21/P18",
+   "labels": "程度／限度",
+   "test": "程度→P21、限度→P18",
+   "examples": "死ぬほど疲れた／死ぬほどではない"
+  },
+  {
+   "form": "くらい",
+   "layers": "P21/P18",
+   "labels": "程度／限度",
+   "test": "程度→P21、軽視→P18",
+   "examples": "涙が出るくらい笑った／挨拶くらいしろ"
+  },
+  {
+   "form": "ばかり",
+   "layers": "P21/P18/P12",
+   "labels": "程度／限定／反復",
+   "test": "程度→P21、限定→P18、反復→P12",
+   "examples": "泣かんばかり／こればかり／会うばかり"
+  },
+  {
+   "form": "ところ",
+   "layers": "P09/P10/P18/P22",
+   "labels": "時間／範囲／逆接／比況",
+   "test": "文脈依存",
+   "examples": "帰宅したところに電話／忙しいところを来てくれた／どころか"
+  },
+  {
+   "form": "もの",
+   "layers": "P04/P22/P20",
+   "labels": "譲歩／比況／列挙",
+   "test": "形式名詞の用法",
+   "examples": "ものの／ものなら／ものか"
+  },
+  {
+   "form": "こと",
+   "layers": "P01/P06/P20",
+   "labels": "原因／根拠／列挙",
+   "test": "ことから/ことに/ことなく",
+   "examples": "来たことから／ことのほか"
+  },
+  {
+   "form": "わけ",
+   "layers": "M03/M12",
+   "labels": "説明／必然",
+   "test": "命題態度",
+   "examples": "失敗したわけだ／行かないわけにはいかない"
+  },
+  {
+   "form": "はず",
+   "layers": "M01/M12",
+   "labels": "確信／当然",
+   "test": "命題態度",
+   "examples": "来るはずだ／来るはずがない"
+  },
+  {
+   "form": "べき",
+   "layers": "M04/M12",
+   "labels": "義務／当為",
+   "test": "命題態度",
+   "examples": "行くべきだ／行くべきか"
+  },
+  {
+   "form": "そうだ",
+   "layers": "M10",
+   "labels": "証拠性／伝聞",
+   "test": "様態・伝聞",
+   "examples": "美味しそうだ／雨が降るそうだ"
+  },
+  {
+   "form": "ようだ",
+   "layers": "M10/M03",
+   "labels": "証拠性／比況",
+   "test": "推定・比況",
+   "examples": "疲れているようだ／雪のような"
+  },
+  {
+   "form": "らしい",
+   "layers": "M10",
+   "labels": "伝聞・推定",
+   "test": "証拠性",
+   "examples": "雨らしい"
+  },
+  {
+   "form": "だろう",
+   "layers": "M02/M01",
+   "labels": "推量／確認",
+   "test": "命題態度",
+   "examples": "雨だろう／君も行くだろう"
+  },
+  {
+   "form": "かもしれない",
+   "layers": "M02",
+   "labels": "推量",
+   "test": "命題態度",
+   "examples": "雨かもしれない"
+  },
+  {
+   "form": "に違いない",
+   "layers": "M01",
+   "labels": "確信",
+   "test": "命題態度",
+   "examples": "犯人に違いない"
+  },
+  {
+   "form": "てしまった",
+   "layers": "M08",
+   "labels": "後悔",
+   "test": "命題態度",
+   "examples": "忘れてしまった"
+  },
+  {
+   "form": "てほしい",
+   "layers": "M07",
+   "labels": "願望",
+   "test": "命題態度",
+   "examples": "来てほしい"
+  },
+  {
+   "form": "ばよかった",
+   "layers": "M08",
+   "labels": "後悔",
+   "test": "命題態度",
+   "examples": "行けばよかった"
+  },
+  {
+   "form": "ざるを得ない",
+   "layers": "M12",
+   "labels": "必然",
+   "test": "命題態度",
+   "examples": "行かざるを得ない"
+  },
+  {
+   "form": "まい",
+   "layers": "M11",
+   "labels": "否定意志",
+   "test": "命題態度",
+   "examples": "行くまい"
+  }
+ ],
+ "points": [
+  {
+   "layer": "C",
+   "id": "C00",
+   "category": "呼格 (Vocative)",
+   "form": "零助词",
+   "example": "太郎、早く来い。"
+  },
+  {
+   "layer": "C",
+   "id": "C00",
+   "category": "呼格 (Vocative)",
+   "form": "〜よ",
+   "example": "神よ、我々を導きたまえ。"
+  },
+  {
+   "layer": "C",
+   "id": "C00",
+   "category": "呼格 (Vocative)",
+   "form": "〜や",
+   "example": "友や、よく聞け。"
+  },
+  {
+   "layer": "C",
+   "id": "C01",
+   "category": "主格 (Nominative)",
+   "form": "が",
+   "example": "激しい雨が降っている。"
+  },
+  {
+   "layer": "C",
+   "id": "C02",
+   "category": "宾格 / 受格 (Accusative)",
+   "form": "を",
+   "example": "職人が熱い鉄を打つ。"
+  },
+  {
+   "layer": "C",
+   "id": "C03",
+   "category": "属格 / 领格 (Genitive)",
+   "form": "の",
+   "example": "これは私の古い辞書だ。"
+  },
+  {
+   "layer": "C",
+   "id": "C04",
+   "category": "与格 / 予格 (Dative)",
+   "form": "に",
+   "example": "友だちに手紙を送った。"
+  },
+  {
+   "layer": "C",
+   "id": "C05",
+   "category": "受益 / 受损格 (Benefactive / Malefactive)",
+   "form": "に",
+   "example": "母に花を買った。"
+  },
+  {
+   "layer": "C",
+   "id": "C05",
+   "category": "受益 / 受损格 (Benefactive / Malefactive)",
+   "form": "〜てあげる",
+   "example": "母に花を買ってあげた。"
+  },
+  {
+   "layer": "C",
+   "id": "C05",
+   "category": "受益 / 受损格 (Benefactive / Malefactive)",
+   "form": "〜てくれる",
+   "example": "友だちが荷物を運んでくれた。"
+  },
+  {
+   "layer": "C",
+   "id": "C05",
+   "category": "受益 / 受损格 (Benefactive / Malefactive)",
+   "form": "受身",
+   "example": "雨に降られた。"
+  },
+  {
+   "layer": "C",
+   "id": "C06",
+   "category": "工具格 / 具格 (Instrumental)",
+   "form": "で",
+   "example": "万年筆で名前を書く。"
+  },
+  {
+   "layer": "C",
+   "id": "C06",
+   "category": "工具格 / 具格 (Instrumental)",
+   "form": "〜をもって",
+   "example": "書面をもって通知する。"
+  },
+  {
+   "layer": "C",
+   "id": "C07",
+   "category": "协同格 / 伴随格 (Comitative)",
+   "form": "と",
+   "example": "同僚と一緒に帰る。"
+  },
+  {
+   "layer": "C",
+   "id": "C07",
+   "category": "协同格 / 伴随格 (Comitative)",
+   "form": "〜とともに",
+   "example": "家族とともに新年を迎えた。"
+  },
+  {
+   "layer": "C",
+   "id": "C08",
+   "category": "原因格 / 缘由格 (Causal)",
+   "form": "で",
+   "example": "台風で古い木が倒れた。"
+  },
+  {
+   "layer": "C",
+   "id": "C08",
+   "category": "原因格 / 缘由格 (Causal)",
+   "form": "〜によって",
+   "example": "不注意によって事故が起きた。"
+  },
+  {
+   "layer": "C",
+   "id": "C08",
+   "category": "原因格 / 缘由格 (Causal)",
+   "form": "〜のせいで",
+   "example": "彼のせいで計画が台無しになった。"
+  },
+  {
+   "layer": "C",
+   "id": "C09",
+   "category": "目的格 / 意图格 (Purposive)",
+   "form": "に",
+   "example": "映画を見に街へ行く。"
+  },
+  {
+   "layer": "C",
+   "id": "C09",
+   "category": "目的格 / 意图格 (Purposive)",
+   "form": "〜のために",
+   "example": "成功のために努力する。"
+  },
+  {
+   "layer": "C",
+   "id": "C10",
+   "category": "施事格 / 役格 (Agentive)",
+   "form": "に",
+   "example": "先生に褒められた。"
+  },
+  {
+   "layer": "C",
+   "id": "C10",
+   "category": "施事格 / 役格 (Agentive)",
+   "form": "〜によって",
+   "example": "この絵はピカソによって描かれた。"
+  },
+  {
+   "layer": "C",
+   "id": "C10",
+   "category": "施事格 / 役格 (Agentive)",
+   "form": "〜させる",
+   "example": "部下に報告させる。"
+  },
+  {
+   "layer": "C",
+   "id": "C11",
+   "category": "静态方位格 / 处格 (Locative)",
+   "form": "に",
+   "example": "東京に住んでいる。"
+  },
+  {
+   "layer": "C",
+   "id": "C11",
+   "category": "静态方位格 / 处格 (Locative)",
+   "form": "〜において",
+   "example": "会議は東京において開催される。"
+  },
+  {
+   "layer": "C",
+   "id": "C12",
+   "category": "事件发生方位格 (Eventive Locative)",
+   "form": "で",
+   "example": "図書館で歴史を勉強する。"
+  },
+  {
+   "layer": "C",
+   "id": "C12",
+   "category": "事件发生方位格 (Eventive Locative)",
+   "form": "〜にて",
+   "example": "会場にて受付を行います。"
+  },
+  {
+   "layer": "C",
+   "id": "C13",
+   "category": "夺格 / 离格 / 源格 (Ablative)",
+   "form": "から",
+   "example": "日本から来た。"
+  },
+  {
+   "layer": "C",
+   "id": "C13",
+   "category": "夺格 / 离格 / 源格 (Ablative)",
+   "form": "を",
+   "example": "朝早く家を出る。"
+  },
+  {
+   "layer": "C",
+   "id": "C14",
+   "category": "向格 / 趋格 (Allative)",
+   "form": "へ",
+   "example": "船は東へ進んだ。"
+  },
+  {
+   "layer": "C",
+   "id": "C14",
+   "category": "向格 / 趋格 (Allative)",
+   "form": "〜に向かって",
+   "example": "彼は駅に向かって走った。"
+  },
+  {
+   "layer": "C",
+   "id": "C15",
+   "category": "内格 / 入格 / 出格 (Inessive / Illative / Elative)",
+   "form": "に",
+   "example": "静かに部屋に入る。"
+  },
+  {
+   "layer": "C",
+   "id": "C15",
+   "category": "内格 / 入格 / 出格 (Inessive / Illative / Elative)",
+   "form": "から",
+   "example": "箱から取り出す。"
+  },
+  {
+   "layer": "C",
+   "id": "C15",
+   "category": "内格 / 入格 / 出格 (Inessive / Illative / Elative)",
+   "form": "の中に",
+   "example": "箱の中に本がある。"
+  },
+  {
+   "layer": "C",
+   "id": "C16",
+   "category": "接格 / 附格 (Adessive)",
+   "form": "に",
+   "example": "白い壁にポスターを貼る。"
+  },
+  {
+   "layer": "C",
+   "id": "C16",
+   "category": "接格 / 附格 (Adessive)",
+   "form": "のそばに",
+   "example": "駅のそばに店がある。"
+  },
+  {
+   "layer": "C",
+   "id": "C17",
+   "category": "上格 / 下格矩阵 (Superessive / Subessive)",
+   "form": "の上に",
+   "example": "机の上に本がある。"
+  },
+  {
+   "layer": "C",
+   "id": "C17",
+   "category": "上格 / 下格矩阵 (Superessive / Subessive)",
+   "form": "の下に",
+   "example": "橋の下に川が流れている。"
+  },
+  {
+   "layer": "C",
+   "id": "C18",
+   "category": "经格 / 穿格 / 沿格 (Perlative / Prolative)",
+   "form": "を",
+   "example": "鳥が空を飛ぶ。"
+  },
+  {
+   "layer": "C",
+   "id": "C18",
+   "category": "经格 / 穿格 / 沿格 (Perlative / Prolative)",
+   "form": "〜に沿って",
+   "example": "川に沿って歩く。"
+  },
+  {
+   "layer": "C",
+   "id": "C18",
+   "category": "经格 / 穿格 / 沿格 (Perlative / Prolative)",
+   "form": "〜を通じて",
+   "example": "この経験を通じて成長した。"
+  },
+  {
+   "layer": "C",
+   "id": "C19",
+   "category": "终格 / 界格 (Terminative)",
+   "form": "まで",
+   "example": "駅まで走る。"
+  },
+  {
+   "layer": "C",
+   "id": "C19",
+   "category": "终格 / 界格 (Terminative)",
+   "form": "で",
+   "example": "仕事は今日で終わる。"
+  },
+  {
+   "layer": "C",
+   "id": "C20",
+   "category": "变格 / 转化格 (Translative)",
+   "form": "に",
+   "example": "氷が溶けて水になる。"
+  },
+  {
+   "layer": "C",
+   "id": "C20",
+   "category": "变格 / 转化格 (Translative)",
+   "form": "と",
+   "example": "塵と消える。"
+  },
+  {
+   "layer": "C",
+   "id": "C21",
+   "category": "样格 / 职能格 (Essive)",
+   "form": "として",
+   "example": "代表として会議に出席する。"
+  },
+  {
+   "layer": "C",
+   "id": "C21",
+   "category": "样格 / 职能格 (Essive)",
+   "form": "に",
+   "example": "彼を師に仰ぐ。"
+  },
+  {
+   "layer": "C",
+   "id": "C22",
+   "category": "形格 / 模拟格 (Modal / Equative)",
+   "form": "と",
+   "example": "彼を師と仰ぐ。"
+  },
+  {
+   "layer": "C",
+   "id": "C22",
+   "category": "形格 / 模拟格 (Modal / Equative)",
+   "form": "のように",
+   "example": "雪のように白い。"
+  },
+  {
+   "layer": "C",
+   "id": "C23",
+   "category": "比较格 (Comparative)",
+   "form": "より",
+   "example": "今日は昨日より暑い。"
+  },
+  {
+   "layer": "C",
+   "id": "C23",
+   "category": "比较格 (Comparative)",
+   "form": "に比べて",
+   "example": "今年は去年に比べて雨が多い。"
+  },
+  {
+   "layer": "C",
+   "id": "C24",
+   "category": "部分格 / 分格 (Partitive)",
+   "form": "の",
+   "example": "ケーキの半分を食べた。"
+  },
+  {
+   "layer": "C",
+   "id": "C24",
+   "category": "部分格 / 分格 (Partitive)",
+   "form": "のうち",
+   "example": "三人のうち二人が賛成した。"
+  },
+  {
+   "layer": "C",
+   "id": "C25",
+   "category": "欠缺格 / 排除格 (Abessive / Exessive)",
+   "form": "を除いて",
+   "example": "日曜日を除いて毎日働く。"
+  },
+  {
+   "layer": "C",
+   "id": "C25",
+   "category": "欠缺格 / 排除格 (Abessive / Exessive)",
+   "form": "なしで",
+   "example": "朝食なしで出かけた。"
+  },
+  {
+   "layer": "C",
+   "id": "C25",
+   "category": "欠缺格 / 排除格 (Abessive / Exessive)",
+   "form": "を問わず",
+   "example": "経験の有無を問わず応募できる。"
+  },
+  {
+   "layer": "C",
+   "id": "C26",
+   "category": "分配格 (Distributive)",
+   "form": "に",
+   "example": "一人にリンゴを二つ配る。"
+  },
+  {
+   "layer": "C",
+   "id": "C26",
+   "category": "分配格 (Distributive)",
+   "form": "ずつ",
+   "example": "一人ずつ順番に話す。"
+  },
+  {
+   "layer": "C",
+   "id": "C26",
+   "category": "分配格 (Distributive)",
+   "form": "ごとに",
+   "example": "一時間ごとに休憩する。"
+  },
+  {
+   "layer": "C",
+   "id": "C27",
+   "category": "立场评估格 / 论题格 (Standpoint / Topic-Oblique)",
+   "form": "にとって",
+   "example": "私にとって時間は命だ。"
+  },
+  {
+   "layer": "C",
+   "id": "C27",
+   "category": "立场评估格 / 论题格 (Standpoint / Topic-Oblique)",
+   "form": "について",
+   "example": "歴史について語る。"
+  },
+  {
+   "layer": "C",
+   "id": "C28",
+   "category": "靶向对格 / 相互格 / 替代格 (Adversive / Reciprocal / Substitutive)",
+   "form": "に対して",
+   "example": "客に対して丁寧に話す。"
+  },
+  {
+   "layer": "C",
+   "id": "C28",
+   "category": "靶向对格 / 相互格 / 替代格 (Adversive / Reciprocal / Substitutive)",
+   "form": "と",
+   "example": "友人と協力する。"
+  },
+  {
+   "layer": "C",
+   "id": "C28",
+   "category": "靶向对格 / 相互格 / 替代格 (Adversive / Reciprocal / Substitutive)",
+   "form": "に代わって",
+   "example": "部長に代わって挨拶する。"
+  },
+  {
+   "layer": "C",
+   "id": "C29",
+   "category": "提题格 / 主题格 (Topic / Theme)",
+   "form": "は",
+   "example": "象は鼻が長い。"
+  },
+  {
+   "layer": "C",
+   "id": "C29",
+   "category": "提题格 / 主题格 (Topic / Theme)",
+   "form": "って",
+   "example": "彼って、本当に優しいね。"
+  },
+  {
+   "layer": "C",
+   "id": "C29",
+   "category": "提题格 / 主题格 (Topic / Theme)",
+   "form": "なら",
+   "example": "彼ならもう帰ったよ。"
+  },
+  {
+   "layer": "C",
+   "id": "C30",
+   "category": "依据格 / 遵从格 (Evidential / Accordance)",
+   "form": "によると",
+   "example": "天気予報によると明日は雨だ。"
+  },
+  {
+   "layer": "C",
+   "id": "C30",
+   "category": "依据格 / 遵从格 (Evidential / Accordance)",
+   "form": "に従って",
+   "example": "規則に従って行動する。"
+  },
+  {
+   "layer": "C",
+   "id": "C30",
+   "category": "依据格 / 遵从格 (Evidential / Accordance)",
+   "form": "に基づいて",
+   "example": "事実に基づいて報告する。"
+  },
+  {
+   "layer": "C",
+   "id": "C31",
+   "category": "随伴状态格 (Concomitant State)",
+   "form": "たまま",
+   "example": "靴を履いたまま部屋に入る。"
+  },
+  {
+   "layer": "C",
+   "id": "C31",
+   "category": "随伴状态格 (Concomitant State)",
+   "form": "ながら",
+   "example": "音楽を聴きながら勉強する。"
+  },
+  {
+   "layer": "C",
+   "id": "C31",
+   "category": "随伴状态格 (Concomitant State)",
+   "form": "つつ",
+   "example": "未来を見つつ進む。"
+  },
+  {
+   "layer": "C",
+   "id": "C32",
+   "category": "限度格 / 排他量化格 (Limitative / Exclusive)",
+   "form": "だけ",
+   "example": "水だけ飲む。"
+  },
+  {
+   "layer": "C",
+   "id": "C32",
+   "category": "限度格 / 排他量化格 (Limitative / Exclusive)",
+   "form": "しか",
+   "example": "水しか飲まない。"
+  },
+  {
+   "layer": "C",
+   "id": "C32",
+   "category": "限度格 / 排他量化格 (Limitative / Exclusive)",
+   "form": "ばかり",
+   "example": "文句ばかり言う。"
+  },
+  {
+   "layer": "C",
+   "id": "C32",
+   "category": "限度格 / 排他量化格 (Limitative / Exclusive)",
+   "form": "ほど",
+   "example": "死ぬほど疲れた。"
+  },
+  {
+   "layer": "C",
+   "id": "C33",
+   "category": "体验者—刺激源分裂格 (Experiencer-Stimulus Split)",
+   "form": "には〜がわかる",
+   "example": "私には彼の気持ちがよくわかる。"
+  },
+  {
+   "layer": "C",
+   "id": "C33",
+   "category": "体验者—刺激源分裂格 (Experiencer-Stimulus Split)",
+   "form": "ができる",
+   "example": "彼には中国語ができる。"
+  },
+  {
+   "layer": "P",
+   "id": "P01",
+   "category": "原因・理由",
+   "form": "ために",
+   "example": "台風のために、多くの便が欠航した。"
+  },
+  {
+   "layer": "P",
+   "id": "P01",
+   "category": "原因・理由",
+   "form": "おかげで",
+   "example": "先生のおかげで、合格できた。"
+  },
+  {
+   "layer": "P",
+   "id": "P01",
+   "category": "原因・理由",
+   "form": "せいで",
+   "example": "寝坊したせいで、電車に乗り遅れた。"
+  },
+  {
+   "layer": "P",
+   "id": "P01",
+   "category": "原因・理由",
+   "form": "ばかりに",
+   "example": "油断したばかりに、大切なデータを失った。"
+  },
+  {
+   "layer": "P",
+   "id": "P01",
+   "category": "原因・理由",
+   "form": "だけに",
+   "example": "期待が大きかっただけに、失望も大きかった。"
+  },
+  {
+   "layer": "P",
+   "id": "P01",
+   "category": "原因・理由",
+   "form": "とあって",
+   "example": "有名なとあって、会場は満員だった。"
+  },
+  {
+   "layer": "P",
+   "id": "P01",
+   "category": "原因・理由",
+   "form": "ゆえに",
+   "example": "証拠が不十分であるゆえに、起訴できなかった。"
+  },
+  {
+   "layer": "P",
+   "id": "P01",
+   "category": "原因・理由",
+   "form": "につき",
+   "example": "本日は祭日につき、休業いたします。"
+  },
+  {
+   "layer": "P",
+   "id": "P02",
+   "category": "目的・意図",
+   "form": "ために",
+   "example": "合格するために、毎日勉強している。"
+  },
+  {
+   "layer": "P",
+   "id": "P02",
+   "category": "目的・意図",
+   "form": "には",
+   "example": "駅へ行くには、この道が一番近い。"
+  },
+  {
+   "layer": "P",
+   "id": "P02",
+   "category": "目的・意図",
+   "form": "ように",
+   "example": "風邪をひかないように、手洗いを徹底する。"
+  },
+  {
+   "layer": "P",
+   "id": "P02",
+   "category": "目的・意図",
+   "form": "べく",
+   "example": "真実を明らかにすべく、調査を開始した。"
+  },
+  {
+   "layer": "P",
+   "id": "P02",
+   "category": "目的・意図",
+   "form": "べくして",
+   "example": "彼は勝つべくして勝った。"
+  },
+  {
+   "layer": "P",
+   "id": "P02",
+   "category": "目的・意図",
+   "form": "んがため",
+   "example": "一日も早く復帰せんがため、リハビリを続ける。"
+  },
+  {
+   "layer": "P",
+   "id": "P03",
+   "category": "条件・前提",
+   "form": "からには",
+   "example": "やるからには、最後までやり抜け。"
+  },
+  {
+   "layer": "P",
+   "id": "P03",
+   "category": "条件・前提",
+   "form": "以上は",
+   "example": "学生である以上は、勉強を怠るな。"
+  },
+  {
+   "layer": "P",
+   "id": "P03",
+   "category": "条件・前提",
+   "form": "ないことには",
+   "example": "実際に会わないことには、決められない。"
+  },
+  {
+   "layer": "P",
+   "id": "P03",
+   "category": "条件・前提",
+   "form": "うえは",
+   "example": "引き受けたうえは、責任を持ってやり遂げる。"
+  },
+  {
+   "layer": "P",
+   "id": "P03",
+   "category": "条件・前提",
+   "form": "ものなら",
+   "example": "できるものなら、一度でいいから宇宙へ行ってみたい。"
+  },
+  {
+   "layer": "P",
+   "id": "P03",
+   "category": "条件・前提",
+   "form": "とあれば",
+   "example": "彼が来るとあれば、準備を整えなければならない。"
+  },
+  {
+   "layer": "P",
+   "id": "P03",
+   "category": "条件・前提",
+   "form": "いかんでは",
+   "example": "検査の結果いかんでは、手術が必要になる。"
+  },
+  {
+   "layer": "P",
+   "id": "P04",
+   "category": "譲歩",
+   "form": "のに",
+   "example": "知っているのに、何も言わない。"
+  },
+  {
+   "layer": "P",
+   "id": "P04",
+   "category": "譲歩",
+   "form": "ものの",
+   "example": "努力したものの、結果は振るわなかった。"
+  },
+  {
+   "layer": "P",
+   "id": "P04",
+   "category": "譲歩",
+   "form": "とはいえ",
+   "example": "春とはいえ、まだ肌寒い日が続く。"
+  },
+  {
+   "layer": "P",
+   "id": "P04",
+   "category": "譲歩",
+   "form": "といえども",
+   "example": "子供といえども、油断はできない。"
+  },
+  {
+   "layer": "P",
+   "id": "P04",
+   "category": "譲歩",
+   "form": "にもかかわらず",
+   "example": "雨にもかかわらず、試合は行われた。"
+  },
+  {
+   "layer": "P",
+   "id": "P04",
+   "category": "譲歩",
+   "form": "としたところで",
+   "example": "今更謝ったとしたところで、遅い。"
+  },
+  {
+   "layer": "P",
+   "id": "P05",
+   "category": "対比・逆接",
+   "form": "にひきかえ",
+   "example": "兄にひきかえ、弟はとても慎重だ。"
+  },
+  {
+   "layer": "P",
+   "id": "P05",
+   "category": "対比・逆接",
+   "form": "に反して",
+   "example": "予想に反して、試験は易しかった。"
+  },
+  {
+   "layer": "P",
+   "id": "P05",
+   "category": "対比・逆接",
+   "form": "反面",
+   "example": "この薬はよく効く反面、副作用も強い。"
+  },
+  {
+   "layer": "P",
+   "id": "P05",
+   "category": "対比・逆接",
+   "form": "かと思いきや",
+   "example": "来るかと思いきや、彼は結局現れなかった。"
+  },
+  {
+   "layer": "P",
+   "id": "P05",
+   "category": "対比・逆接",
+   "form": "どころか",
+   "example": "感謝どころか、文句ばかり言っている。"
+  },
+  {
+   "layer": "P",
+   "id": "P06",
+   "category": "根拠・証拠",
+   "form": "に基づいて",
+   "example": "事実に基づいて、報告書を作成した。"
+  },
+  {
+   "layer": "P",
+   "id": "P06",
+   "category": "根拠・証拠",
+   "form": "に照らして",
+   "example": "法律に照らして、判断する。"
+  },
+  {
+   "layer": "P",
+   "id": "P06",
+   "category": "根拠・証拠",
+   "form": "に即して",
+   "example": "現実に即して、計画を立て直す。"
+  },
+  {
+   "layer": "P",
+   "id": "P06",
+   "category": "根拠・証拠",
+   "form": "を踏まえて",
+   "example": "調査結果を踏まえて、方針を決定した。"
+  },
+  {
+   "layer": "P",
+   "id": "P06",
+   "category": "根拠・証拠",
+   "form": "からして",
+   "example": "彼の態度からして、許しがたい。"
+  },
+  {
+   "layer": "P",
+   "id": "P07",
+   "category": "同時・随伴",
+   "form": "ながら",
+   "example": "音楽を聴きながら、勉強する。"
+  },
+  {
+   "layer": "P",
+   "id": "P07",
+   "category": "同時・随伴",
+   "form": "つつ",
+   "example": "未来を見つつ、一歩ずつ進む。"
+  },
+  {
+   "layer": "P",
+   "id": "P07",
+   "category": "同時・随伴",
+   "form": "かたわら",
+   "example": "彼は会社勤めのかたわら、小説を書いている。"
+  },
+  {
+   "layer": "P",
+   "id": "P07",
+   "category": "同時・随伴",
+   "form": "がてら",
+   "example": "散歩がてら、買い物をしてきた。"
+  },
+  {
+   "layer": "P",
+   "id": "P07",
+   "category": "同時・随伴",
+   "form": "とともに",
+   "example": "家族とともに、新年を迎えた。"
+  },
+  {
+   "layer": "P",
+   "id": "P07",
+   "category": "同時・随伴",
+   "form": "に伴って",
+   "example": "人口の増加に伴って、住宅問題が深刻になった。"
+  },
+  {
+   "layer": "P",
+   "id": "P08",
+   "category": "先行・起点",
+   "form": "てから",
+   "example": "卒業してから、一度も会っていない。"
+  },
+  {
+   "layer": "P",
+   "id": "P08",
+   "category": "先行・起点",
+   "form": "て以来",
+   "example": "入院して以来、タバコを吸っていない。"
+  },
+  {
+   "layer": "P",
+   "id": "P08",
+   "category": "先行・起点",
+   "form": "を皮切りに",
+   "example": "今年を皮切りに、全国で公演を行う。"
+  },
+  {
+   "layer": "P",
+   "id": "P08",
+   "category": "先行・起点",
+   "form": "に先立って",
+   "example": "会議に先立って、資料を配布した。"
+  },
+  {
+   "layer": "P",
+   "id": "P08",
+   "category": "先行・起点",
+   "form": "てからというもの",
+   "example": "子供が生まれてからというもの、生活が一変した。"
+  },
+  {
+   "layer": "P",
+   "id": "P09",
+   "category": "後行・期限",
+   "form": "までに",
+   "example": "会議は五時までに終わらせる。"
+  },
+  {
+   "layer": "P",
+   "id": "P09",
+   "category": "後行・期限",
+   "form": "まで",
+   "example": "駅まで歩く。"
+  },
+  {
+   "layer": "P",
+   "id": "P09",
+   "category": "後行・期限",
+   "form": "を限りに",
+   "example": "今夜を限りに、この店は閉店する。"
+  },
+  {
+   "layer": "P",
+   "id": "P09",
+   "category": "後行・期限",
+   "form": "を最後に",
+   "example": "先月を最後に、彼とは連絡を取っていない。"
+  },
+  {
+   "layer": "P",
+   "id": "P09",
+   "category": "後行・期限",
+   "form": "に至るまで",
+   "example": "深夜に至るまで、議論は続いた。"
+  },
+  {
+   "layer": "P",
+   "id": "P10",
+   "category": "期間・範囲",
+   "form": "うちに",
+   "example": "若いうちに、世界を旅したい。"
+  },
+  {
+   "layer": "P",
+   "id": "P10",
+   "category": "期間・範囲",
+   "form": "あいだ",
+   "example": "夏休みのあいだ、ずっと研究していた。"
+  },
+  {
+   "layer": "P",
+   "id": "P10",
+   "category": "期間・範囲",
+   "form": "最中に",
+   "example": "会議の最中に、電話が鳴った。"
+  },
+  {
+   "layer": "P",
+   "id": "P10",
+   "category": "期間・範囲",
+   "form": "にわたって",
+   "example": "十年にわたって、この研究を続けた。"
+  },
+  {
+   "layer": "P",
+   "id": "P10",
+   "category": "期間・範囲",
+   "form": "にかけて",
+   "example": "年末にかけて、忙しくなる。"
+  },
+  {
+   "layer": "P",
+   "id": "P11",
+   "category": "即時・直後",
+   "form": "が早いか",
+   "example": "開店するが早いか、客が殺到した。"
+  },
+  {
+   "layer": "P",
+   "id": "P11",
+   "category": "即時・直後",
+   "form": "や否や",
+   "example": "ベルが鳴るや否や、生徒たちは立ち上がった。"
+  },
+  {
+   "layer": "P",
+   "id": "P11",
+   "category": "即時・直後",
+   "form": "なり",
+   "example": "彼は帰宅するなり、寝てしまった。"
+  },
+  {
+   "layer": "P",
+   "id": "P11",
+   "category": "即時・直後",
+   "form": "とたんに",
+   "example": "家を出たとたんに、雨が降り出した。"
+  },
+  {
+   "layer": "P",
+   "id": "P11",
+   "category": "即時・直後",
+   "form": "そばから",
+   "example": "注意したそばから、同じミスを繰り返す。"
+  },
+  {
+   "layer": "P",
+   "id": "P12",
+   "category": "頻度・反復",
+   "form": "たびに",
+   "example": "会うたびに、彼は成長している。"
+  },
+  {
+   "layer": "P",
+   "id": "P12",
+   "category": "頻度・反復",
+   "form": "ごとに",
+   "example": "一時間ごとに、薬を飲む。"
+  },
+  {
+   "layer": "P",
+   "id": "P12",
+   "category": "頻度・反復",
+   "form": "おきに",
+   "example": "一日おきに、運動する。"
+  },
+  {
+   "layer": "P",
+   "id": "P12",
+   "category": "頻度・反復",
+   "form": "につけ",
+   "example": "何かにつけ、文句を言う。"
+  },
+  {
+   "layer": "P",
+   "id": "P13",
+   "category": "話題・領域",
+   "form": "について",
+   "example": "環境問題について、議論した。"
+  },
+  {
+   "layer": "P",
+   "id": "P13",
+   "category": "話題・領域",
+   "form": "に関して",
+   "example": "この件に関して、コメントを控える。"
+  },
+  {
+   "layer": "P",
+   "id": "P13",
+   "category": "話題・領域",
+   "form": "をめぐって",
+   "example": "遺産をめぐって、親族が争っている。"
+  },
+  {
+   "layer": "P",
+   "id": "P13",
+   "category": "話題・領域",
+   "form": "にまつわる",
+   "example": "この地にまつわる伝説を調べる。"
+  },
+  {
+   "layer": "P",
+   "id": "P13",
+   "category": "話題・領域",
+   "form": "において",
+   "example": "会議は東京において開催される。"
+  },
+  {
+   "layer": "P",
+   "id": "P13",
+   "category": "話題・領域",
+   "form": "にかけては",
+   "example": "数学にかけては、彼の右に出る者はいない。"
+  },
+  {
+   "layer": "P",
+   "id": "P14",
+   "category": "対象・対向",
+   "form": "に対して",
+   "example": "先生に対して、失礼な態度を取った。"
+  },
+  {
+   "layer": "P",
+   "id": "P14",
+   "category": "対象・対向",
+   "form": "にとって",
+   "example": "私にとって、家族が最も大切だ。"
+  },
+  {
+   "layer": "P",
+   "id": "P14",
+   "category": "対象・対向",
+   "form": "として",
+   "example": "代表として、会議に出席した。"
+  },
+  {
+   "layer": "P",
+   "id": "P14",
+   "category": "対象・対向",
+   "form": "に代わって",
+   "example": "部長に代わって、私が説明する。"
+  },
+  {
+   "layer": "P",
+   "id": "P14",
+   "category": "対象・対向",
+   "form": "をよそに",
+   "example": "世間の予想をよそに、彼は優勝した。"
+  },
+  {
+   "layer": "P",
+   "id": "P14",
+   "category": "対象・対向",
+   "form": "をものともせず",
+   "example": "嵐をものともせず、彼らは出発した。"
+  },
+  {
+   "layer": "P",
+   "id": "P15",
+   "category": "役割・資格",
+   "form": "として",
+   "example": "学生として、当然の義務だ。"
+  },
+  {
+   "layer": "P",
+   "id": "P15",
+   "category": "役割・資格",
+   "form": "ともあろう",
+   "example": "彼ともあろう人が、そんなミスをするとは。"
+  },
+  {
+   "layer": "P",
+   "id": "P15",
+   "category": "役割・資格",
+   "form": "たる",
+   "example": "責任者たる者、逃げてはならない。"
+  },
+  {
+   "layer": "P",
+   "id": "P15",
+   "category": "役割・資格",
+   "form": "たるもの",
+   "example": "教師たるもの、生徒の模範であるべきだ。"
+  },
+  {
+   "layer": "P",
+   "id": "P15",
+   "category": "役割・資格",
+   "form": "ならでは",
+   "example": "プロならではの技だ。"
+  },
+  {
+   "layer": "P",
+   "id": "P15",
+   "category": "役割・資格",
+   "form": "にして",
+   "example": "専門家にして解けない問題だ。"
+  },
+  {
+   "layer": "P",
+   "id": "P16",
+   "category": "基準・評価",
+   "form": "にしては",
+   "example": "初めてにしては、上手にできた。"
+  },
+  {
+   "layer": "P",
+   "id": "P16",
+   "category": "基準・評価",
+   "form": "わりに",
+   "example": "値段が高いわりに、品質は良くない。"
+  },
+  {
+   "layer": "P",
+   "id": "P16",
+   "category": "基準・評価",
+   "form": "だけあって",
+   "example": "一流ホテルだけあって、サービスが行き届いている。"
+  },
+  {
+   "layer": "P",
+   "id": "P16",
+   "category": "基準・評価",
+   "form": "に値する",
+   "example": "この作品は、賞に値する。"
+  },
+  {
+   "layer": "P",
+   "id": "P16",
+   "category": "基準・評価",
+   "form": "に足る",
+   "example": "彼は信頼に足る人物だ。"
+  },
+  {
+   "layer": "P",
+   "id": "P16",
+   "category": "基準・評価",
+   "form": "にふさわしい",
+   "example": "この役にふさわしい人物だ。"
+  },
+  {
+   "layer": "P",
+   "id": "P17",
+   "category": "手段・媒介",
+   "form": "によって",
+   "example": "話し合いによって、問題を解決した。"
+  },
+  {
+   "layer": "P",
+   "id": "P17",
+   "category": "手段・媒介",
+   "form": "を通じて",
+   "example": "インターネットを通じて、情報を集めた。"
+  },
+  {
+   "layer": "P",
+   "id": "P17",
+   "category": "手段・媒介",
+   "form": "を介して",
+   "example": "友人を介して、彼と知り合った。"
+  },
+  {
+   "layer": "P",
+   "id": "P17",
+   "category": "手段・媒介",
+   "form": "をもって",
+   "example": "書面をもって、通知する。"
+  },
+  {
+   "layer": "P",
+   "id": "P17",
+   "category": "手段・媒介",
+   "form": "を経て",
+   "example": "この道を経て、駅へ向かう。"
+  },
+  {
+   "layer": "P",
+   "id": "P18",
+   "category": "範囲・限界・例外",
+   "form": "に限って",
+   "example": "日曜日に限って、雨が降る。"
+  },
+  {
+   "layer": "P",
+   "id": "P18",
+   "category": "範囲・限界・例外",
+   "form": "を問わず",
+   "example": "経験の有無を問わず、応募できる。"
+  },
+  {
+   "layer": "P",
+   "id": "P18",
+   "category": "範囲・限界・例外",
+   "form": "にかかわらず",
+   "example": "天候にかかわらず、決行する。"
+  },
+  {
+   "layer": "P",
+   "id": "P18",
+   "category": "範囲・限界・例外",
+   "form": "はさておき",
+   "example": "その話はさておき、本題に入ろう。"
+  },
+  {
+   "layer": "P",
+   "id": "P18",
+   "category": "範囲・限界・例外",
+   "form": "はおろか",
+   "example": "漢字はおろか、ひらがなも書けない。"
+  },
+  {
+   "layer": "P",
+   "id": "P18",
+   "category": "範囲・限界・例外",
+   "form": "もさることながら",
+   "example": "味もさることながら、盛り付けも見事だ。"
+  },
+  {
+   "layer": "P",
+   "id": "P19",
+   "category": "代替・交換",
+   "form": "かわりに",
+   "example": "現金のかわりに、カードで支払った。"
+  },
+  {
+   "layer": "P",
+   "id": "P19",
+   "category": "代替・交換",
+   "form": "に代わって",
+   "example": "亡くなった父に代わって、挨拶する。"
+  },
+  {
+   "layer": "P",
+   "id": "P19",
+   "category": "代替・交換",
+   "form": "と引き換えに",
+   "example": "土地と引き換えに、多額の補償金を受け取った。"
+  },
+  {
+   "layer": "P",
+   "id": "P19",
+   "category": "代替・交換",
+   "form": "に取って代わって",
+   "example": "メールは手紙に取って代わって、主要な連絡手段になった。"
+  },
+  {
+   "layer": "P",
+   "id": "P20",
+   "category": "付加・列挙・代表",
+   "form": "をはじめ",
+   "example": "社長をはじめ、全社員が参加した。"
+  },
+  {
+   "layer": "P",
+   "id": "P20",
+   "category": "付加・列挙・代表",
+   "form": "やら",
+   "example": "りんごやらみかんやら、果物を買い込んだ。"
+  },
+  {
+   "layer": "P",
+   "id": "P20",
+   "category": "付加・列挙・代表",
+   "form": "だの",
+   "example": "映画だの音楽だの、趣味が多くて忙しい。"
+  },
+  {
+   "layer": "P",
+   "id": "P20",
+   "category": "付加・列挙・代表",
+   "form": "であれ…であれ",
+   "example": "雨であれ雪であれ、決行する。"
+  },
+  {
+   "layer": "P",
+   "id": "P20",
+   "category": "付加・列挙・代表",
+   "form": "といい…といい",
+   "example": "歌といい、踊りといい、見事だった。"
+  },
+  {
+   "layer": "P",
+   "id": "P21",
+   "category": "程度・比例",
+   "form": "ほど",
+   "example": "死ぬほど疲れた。"
+  },
+  {
+   "layer": "P",
+   "id": "P21",
+   "category": "程度・比例",
+   "form": "くらい",
+   "example": "涙が出るくらい、笑った。"
+  },
+  {
+   "layer": "P",
+   "id": "P21",
+   "category": "程度・比例",
+   "form": "につれて",
+   "example": "年を取るにつれて、忘れっぽくなる。"
+  },
+  {
+   "layer": "P",
+   "id": "P21",
+   "category": "程度・比例",
+   "form": "に応じて",
+   "example": "収入に応じて、税金が変わる。"
+  },
+  {
+   "layer": "P",
+   "id": "P21",
+   "category": "程度・比例",
+   "form": "に比例して",
+   "example": "収入に比例して、税金も増える。"
+  },
+  {
+   "layer": "P",
+   "id": "P21",
+   "category": "程度・比例",
+   "form": "ば…ほど",
+   "example": "見れば見るほど、好きになる。"
+  },
+  {
+   "layer": "P",
+   "id": "P22",
+   "category": "比況・様態",
+   "form": "ように",
+   "example": "雪のように白い。"
+  },
+  {
+   "layer": "P",
+   "id": "P22",
+   "category": "比況・様態",
+   "form": "かのように",
+   "example": "彼は何も知らないかのように振る舞う。"
+  },
+  {
+   "layer": "P",
+   "id": "P22",
+   "category": "比況・様態",
+   "form": "ごとく",
+   "example": "光のごとく、速く走る。"
+  },
+  {
+   "layer": "P",
+   "id": "P22",
+   "category": "比況・様態",
+   "form": "とばかりに",
+   "example": "彼は勝ち誇るとばかりに、笑った。"
+  },
+  {
+   "layer": "P",
+   "id": "P22",
+   "category": "比況・様態",
+   "form": "んばかりに",
+   "example": "泣かんばかりに顔を歪めた。"
+  },
+  {
+   "layer": "P",
+   "id": "P23",
+   "category": "受益・受害",
+   "form": "おかげで",
+   "example": "先生のおかげで、合格できた。"
+  },
+  {
+   "layer": "P",
+   "id": "P23",
+   "category": "受益・受害",
+   "form": "せいで",
+   "example": "彼のせいで、計画が台無しになった。"
+  },
+  {
+   "layer": "P",
+   "id": "P23",
+   "category": "受益・受害",
+   "form": "ために",
+   "example": "家族のために、毎日働いている。"
+  },
+  {
+   "layer": "P",
+   "id": "P23",
+   "category": "受益・受害",
+   "form": "のおかげで",
+   "example": "皆の協力のおかげで、無事に終わった。"
+  },
+  {
+   "layer": "P",
+   "id": "P23",
+   "category": "受益・受害",
+   "form": "のせいで",
+   "example": "雨のせいで、試合が中止になった。"
+  },
+  {
+   "layer": "P",
+   "id": "P24",
+   "category": "契機・動機",
+   "form": "を契機に",
+   "example": "入院したことを契機に、禁煙した。"
+  },
+  {
+   "layer": "P",
+   "id": "P24",
+   "category": "契機・動機",
+   "form": "をきっかけに",
+   "example": "彼の一言をきっかけに、議論が始まった。"
+  },
+  {
+   "layer": "P",
+   "id": "P24",
+   "category": "契機・動機",
+   "form": "を機に",
+   "example": "転職を機に、上京した。"
+  },
+  {
+   "layer": "P",
+   "id": "P24",
+   "category": "契機・動機",
+   "form": "を境に",
+   "example": "その事件を境に、町の風景は一変した。"
+  },
+  {
+   "layer": "P",
+   "id": "P24",
+   "category": "契機・動機",
+   "form": "がきっかけで",
+   "example": "友人の紹介がきっかけで、この仕事を始めた。"
+  },
+  {
+   "layer": "M",
+   "id": "M01",
+   "category": "確信",
+   "form": "に違いない",
+   "example": "彼が犯人に違いない。"
+  },
+  {
+   "layer": "M",
+   "id": "M01",
+   "category": "確信",
+   "form": "はずだ",
+   "example": "彼はもう駅に着いているはずだ。"
+  },
+  {
+   "layer": "M",
+   "id": "M01",
+   "category": "確信",
+   "form": "に決まっている",
+   "example": "そんな無責任なことをするのは彼に決まっている。"
+  },
+  {
+   "layer": "M",
+   "id": "M02",
+   "category": "推量",
+   "form": "だろう",
+   "example": "明日は雨だろう。"
+  },
+  {
+   "layer": "M",
+   "id": "M02",
+   "category": "推量",
+   "form": "かもしれない",
+   "example": "明日は雨かもしれない。"
+  },
+  {
+   "layer": "M",
+   "id": "M02",
+   "category": "推量",
+   "form": "おそれがある",
+   "example": "台風が上陸するおそれがある。"
+  },
+  {
+   "layer": "M",
+   "id": "M03",
+   "category": "説明・納得",
+   "form": "わけだ",
+   "example": "だから失敗したわけだ。"
+  },
+  {
+   "layer": "M",
+   "id": "M03",
+   "category": "説明・納得",
+   "form": "のだ",
+   "example": "彼が怒るのも無理はないのだ。"
+  },
+  {
+   "layer": "M",
+   "id": "M03",
+   "category": "説明・納得",
+   "form": "ものだ",
+   "example": "年を取ると、忘れっぽくなるものだ。"
+  },
+  {
+   "layer": "M",
+   "id": "M04",
+   "category": "義務・当為",
+   "form": "べきだ",
+   "example": "学生は勉強すべきだ。"
+  },
+  {
+   "layer": "M",
+   "id": "M04",
+   "category": "義務・当為",
+   "form": "ものだ",
+   "example": "目上の人には敬語を使うものだ。"
+  },
+  {
+   "layer": "M",
+   "id": "M04",
+   "category": "義務・当為",
+   "form": "ことだ",
+   "example": "健康のためには、早寝早起きすることだ。"
+  },
+  {
+   "layer": "M",
+   "id": "M04",
+   "category": "義務・当為",
+   "form": "てしかるべきだ",
+   "example": "彼の功績はもっと評価されてしかるべきだ。"
+  },
+  {
+   "layer": "M",
+   "id": "M05",
+   "category": "禁止・不必要",
+   "form": "べからず",
+   "example": "ここに入るべからず。"
+  },
+  {
+   "layer": "M",
+   "id": "M05",
+   "category": "禁止・不必要",
+   "form": "まじき",
+   "example": "教師にあるまじき行為だ。"
+  },
+  {
+   "layer": "M",
+   "id": "M05",
+   "category": "禁止・不必要",
+   "form": "ことはない",
+   "example": "心配することはない。"
+  },
+  {
+   "layer": "M",
+   "id": "M05",
+   "category": "禁止・不必要",
+   "form": "までもない",
+   "example": "わざわざ説明するまでもない。"
+  },
+  {
+   "layer": "M",
+   "id": "M06",
+   "category": "可能・困難",
+   "form": "ようがない",
+   "example": "彼の気持ちは理解しようがない。"
+  },
+  {
+   "layer": "M",
+   "id": "M06",
+   "category": "可能・困難",
+   "form": "っこない",
+   "example": "そんなことはできっこない。"
+  },
+  {
+   "layer": "M",
+   "id": "M06",
+   "category": "可能・困難",
+   "form": "かねる",
+   "example": "その提案には賛成しかねる。"
+  },
+  {
+   "layer": "M",
+   "id": "M06",
+   "category": "可能・困難",
+   "form": "がたい",
+   "example": "彼の行為は許しがたい。"
+  },
+  {
+   "layer": "M",
+   "id": "M06",
+   "category": "可能・困難",
+   "form": "づらい",
+   "example": "この字はとても読みづらい。"
+  },
+  {
+   "layer": "M",
+   "id": "M07",
+   "category": "願望・期待",
+   "form": "てほしい",
+   "example": "早く来てほしい。"
+  },
+  {
+   "layer": "M",
+   "id": "M07",
+   "category": "願望・期待",
+   "form": "てもらいたい",
+   "example": "もう少し静かにしてもらいたい。"
+  },
+  {
+   "layer": "M",
+   "id": "M07",
+   "category": "願望・期待",
+   "form": "ばよかった",
+   "example": "早く連絡すればよかった。"
+  },
+  {
+   "layer": "M",
+   "id": "M08",
+   "category": "後悔・残念",
+   "form": "てしまった",
+   "example": "大切なファイルを削除してしまった。"
+  },
+  {
+   "layer": "M",
+   "id": "M08",
+   "category": "後悔・残念",
+   "form": "ばよかった",
+   "example": "もっと勉強すればよかった。"
+  },
+  {
+   "layer": "M",
+   "id": "M08",
+   "category": "後悔・残念",
+   "form": "ておくべきだった",
+   "example": "事前に確認しておくべきだった。"
+  },
+  {
+   "layer": "M",
+   "id": "M09",
+   "category": "評価・感嘆",
+   "form": "ものだ",
+   "example": "よく頑張ったものだ。"
+  },
+  {
+   "layer": "M",
+   "id": "M09",
+   "category": "評価・感嘆",
+   "form": "ことか",
+   "example": "どんなに心配したことか。"
+  },
+  {
+   "layer": "M",
+   "id": "M09",
+   "category": "評価・感嘆",
+   "form": "なんと",
+   "example": "なんと美しい景色だろう。"
+  },
+  {
+   "layer": "M",
+   "id": "M09",
+   "category": "評価・感嘆",
+   "form": "とは",
+   "example": "彼がそんなことをするとは。"
+  },
+  {
+   "layer": "M",
+   "id": "M10",
+   "category": "証拠性",
+   "form": "ようだ",
+   "example": "彼は疲れているようだ。"
+  },
+  {
+   "layer": "M",
+   "id": "M10",
+   "category": "証拠性",
+   "form": "らしい",
+   "example": "明日は雨らしい。"
+  },
+  {
+   "layer": "M",
+   "id": "M10",
+   "category": "証拠性",
+   "form": "そうだ（様態）",
+   "example": "このケーキは美味しそうだ。"
+  },
+  {
+   "layer": "M",
+   "id": "M10",
+   "category": "証拠性",
+   "form": "そうだ（伝聞）",
+   "example": "明日は雨が降るそうだ。"
+  },
+  {
+   "layer": "M",
+   "id": "M10",
+   "category": "証拠性",
+   "form": "みたいだ",
+   "example": "彼は泣いているみたいだ。"
+  },
+  {
+   "layer": "M",
+   "id": "M10",
+   "category": "証拠性",
+   "form": "とみえる",
+   "example": "彼は相当疲れているとみえる。"
+  },
+  {
+   "layer": "M",
+   "id": "M11",
+   "category": "意志・決意",
+   "form": "ようと思う",
+   "example": "今年こそ合格しようと思う。"
+  },
+  {
+   "layer": "M",
+   "id": "M11",
+   "category": "意志・決意",
+   "form": "つもりだ",
+   "example": "来年、日本へ留学するつもりだ。"
+  },
+  {
+   "layer": "M",
+   "id": "M11",
+   "category": "意志・決意",
+   "form": "まい",
+   "example": "もう彼には頼るまい。"
+  },
+  {
+   "layer": "M",
+   "id": "M12",
+   "category": "必然・不可避",
+   "form": "ざるを得ない",
+   "example": "行かざるを得ない。"
+  },
+  {
+   "layer": "M",
+   "id": "M12",
+   "category": "必然・不可避",
+   "form": "ずにはすまない",
+   "example": "謝らずにはすまない。"
+  },
+  {
+   "layer": "M",
+   "id": "M12",
+   "category": "必然・不可避",
+   "form": "ないわけにはいかない",
+   "example": "上司の命令なので、従わないわけにはいかない。"
+  }
+ ],
+ "matrix": [
+  [
+   0,
+   "呼格 (Vocative)",
+   "零助词 / 〜よ / 〜や",
+   "神よ、我々を導きたまえ。 / 太郎！早く来い。",
+   "(无对应字母) | אֶפֶס (Efes) / הָאֶפֶס (ha-Efes)",
+   "(无对应字母)",
+   "٠ / صِفْر (Ṣifr) / الصِّفْرِيّ (al-Ṣifrī)",
+   "० / शून्य (śūnya) / शून्यतम (śūnyatama)",
+   "μηδέν (mēdén) / μηδενικός (mēdenikós)",
+   "(无独立符号 / 托勒密天文学用 ο̄ 记零)",
+   "nihil / nūllus",
+   "(无独立符号 / 中世纪用 N 记 nulla)",
+   "Ὦ Θεέ, ὁδήγησον ἡμᾶς. (Ō Theé, hodḗgēson hēmâs.)",
+   "Ō Deus, dūc nōs."
+  ],
+  [
+   1,
+   "主格 (Nominative)",
+   "が",
+   "激しい雨が降っている。",
+   "א (Alef) | אֶחָד (Eḥad) / רִאשׁוֹן (Rishon)",
+   "ا (Alif)",
+   "١ / وَاحِد (Wāḥid) / الأَوَّل (al-Awwal)",
+   "१ / एक (eka) / प्रथम (prathama)",
+   "εἷς (heîs) / πρῶτος (prôtos)",
+   "αʹ",
+   "ūnus / prīmus",
+   "I",
+   "Πολὺς ὄμβρος καταφέρεται. (Polùs ómbros kataphéretai.)",
+   "Gravis imber cadit."
+  ],
+  [
+   2,
+   "宾格 / 受格 (Accusative)",
+   "を（核心受事）",
+   "職人が熱い鉄を打つ。",
+   "ב (Bet) | שְׁנַיִם (Shnayim) / שֵׁנִי (Sheni)",
+   "ب (Bā')",
+   "٢ / اِثْنَان (Ithnān) / الثَّانِي (ath-Thānī)",
+   "२ / द्वि (dvi) / द्वितीय (dvitīya)",
+   "δύο (dúo) / δεύτερος (deúteros)",
+   "βʹ",
+   "duo / secundus",
+   "II",
+   "Ὁ χαλκεὺς θερμὸν σίδηρον τύπτει. (Ho chalkeùs thermòn sídēron túptei.)",
+   "Faber ferrum calidum cudit."
+  ],
+  [
+   3,
+   "属格 / 领格 (Genitive)",
+   "の",
+   "これは私の古い辞書だ。",
+   "ג (Gimel) | שְׁלוֹשָׁה (Shloshah) / שְׁלִישִׁי (Shlishi)",
+   "ج (Jīm)",
+   "٣ / ثَلَاثَة (Thalāthah) / الثَّالِث (ath-Thālith)",
+   "३ / त्रि (tri) / तृतीय (tṛtīya)",
+   "τρεῖς (treîs) / τρίτος (trítos)",
+   "γʹ",
+   "trēs / tertius",
+   "III",
+   "Τοῦτό ἐστι τὸ παλαιὸν λεξικόν μου. (Toûtó esti tò palaiòn lexikón mou.)",
+   "Hoc est antīquum lexīcon meum."
+  ],
+  [
+   4,
+   "与格 / 予格 (Dative)",
+   "に（接受对象）",
+   "友だちに手紙を送った。",
+   "ד (Dalet) | אַרְבָּעָה (Arbaʿah) / רְבִיעִי (Reviʿi)",
+   "د (Dāl)",
+   "٤ / أَرْبَعَة (Arbaʿah) / الرَّابِع (ar-Rābiʿ)",
+   "४ / चतुर् (catur) / चतुर्थ (caturtha)",
+   "τέτταρες (téttares) / τέταρτος (tétartos)",
+   "δʹ",
+   "quattuor / quārtus",
+   "IV",
+   "Τῷ φίλῳ ἐπιστολὴν ἔπεμψα. (Tôi phílōi epistolḕn épempsa.)",
+   "Amīcō epistulam mīsī."
+  ],
+  [
+   5,
+   "受益 / 受损格 (Benefactive / Malefactive)",
+   "に / 〜てあげる・くれる / 受身",
+   "母に花を買ってあげた。 / 雨に降られた。",
+   "ה (He) | חֲמִשָּׁה (Ḥamishah) / חֲמִישִׁי (Ḥamishi)",
+   "هـ (Hā')",
+   "٥ / خَمْسَة (Khamsah) / الْخَامِس (al-Khāmis)",
+   "५ / पञ्चन् (pañcan) / पञ्चम (pañcama)",
+   "πέντε (pénte) / πέμπτος (pémptos)",
+   "εʹ",
+   "quīnque / quīntus",
+   "V",
+   "Τῇ μητρὶ ἄνθη ἐπριάμην. (Têi mētrì ánthē epriámēn.)",
+   "Mātrī flōrēs ēmī."
+  ],
+  [
+   6,
+   "工具格 / 具格 (Instrumental)",
+   "で / 〜をもって",
+   "万年筆で名前を書く。 / 書面をもって通知する。",
+   "ו (Vav) | שִׁשָּׁה (Shishah) / שִׁשִּׁי (Shishi)",
+   "و (Wāw)",
+   "٦ / سِتَّة (Sittah) / السَّادِس (as-Sādis)",
+   "६ / षष् (ṣaṣ) / षष्ठ (ṣaṣṭha)",
+   "ἕξ (héx) / ἕκτος (héktos)",
+   "ϛʹ (或 στʹ)",
+   "sex / sextus",
+   "VI",
+   "Καλάμῳ τὸ ὄνομα γράφω. (Kalámōi tò ónoma gráphō.)",
+   "Calamō nōmen scrībō."
+  ],
+  [
+   7,
+   "协同格 / 伴随格 (Comitative)",
+   "と / 〜とともに",
+   "同僚と一緒に帰る。",
+   "ז (Zayin) | שִׁבְעָה (Shivʿah) / שְׁבִיעִי (Sheviʿi)",
+   "ز (Zāy)",
+   "٧ / سَبْعَة (Sabʿah) / السَّابِع (as-Sābiʿ)",
+   "७ / सप्तन् (saptan) / सप्तम (saptama)",
+   "ἑπτά (heptá) / ἕβδομος (hébdomos)",
+   "ζʹ",
+   "septem / septimus",
+   "VII",
+   "Σὺν τῷ συνεργῷ ἐπανέρχομαι. (Sùn tôi sunergôi epanérchomai.)",
+   "Cum collēgā redeō."
+  ],
+  [
+   8,
+   "原因格 / 缘由格 (Causal)",
+   "で / 〜によって / 〜のせいで",
+   "台風で古い木が倒れた。",
+   "ח (Chet) | שְׁמוֹנָה (Shmonah) / שְׁמִינִי (Shmini)",
+   "ح (Ḥā')",
+   "٨ / ثَمَانِيَة (Thamāniyah) / الثَّامِن (ath-Thāmin)",
+   "८ / अष्टन् (aṣṭan) / अष्टम (aṣṭama)",
+   "ὀκτώ (oktṓ) / ὄγδοος (ógdoos)",
+   "ηʹ",
+   "octō / octāvus",
+   "VIII",
+   "Ὑπὸ τῆς θυέλλης τὸ παλαιὸν δένδρον ἔπεσεν. (Hupò tês thuéllēs tò palaiòn déndron épesen.)",
+   "Turbinis vī antīqua arbor cecidit."
+  ],
+  [
+   9,
+   "目的格 / 意图格 (Purposive)",
+   "に / 〜のために",
+   "映画を見に街へ行く。 / 成功のために努力する。",
+   "ט (Tet) | תִּשְׁעָה (Tishʿah) / תְּשִׁיעִי (Tshiʿi)",
+   "ط (Ṭā')",
+   "٩ / تِسْعَة (Tisʿah) / التَّاسِع (at-Tāsiʿ)",
+   "९ / नवन् (navan) / नवम (navama)",
+   "ἐννέα (ennéa) / ἔνατος (énatos)",
+   "θʹ",
+   "novem / nōnus",
+   "IX",
+   "Ἕνεκα τῆς εὐτυχίας σπουδάζω. (Héneka tês eutuchías spoudázō.)",
+   "Successūs causā labōrō."
+  ],
+  [
+   10,
+   "施事格 / 役格 (Agentive)",
+   "に / 〜によって / 〜させる",
+   "先生に褒められた。 / 部下に報告させる。",
+   "י (Yod) | עֲשָׂרָה (ʿAsarah) / עֲשִׂירִי (ʿAsiri)",
+   "ي (Yā')",
+   "١٠ / عَشَرَة (ʿAsharah) / الْعَاشِر (al-ʿĀshir)",
+   "१० / दशन् (daśan) / दशम (daśama)",
+   "δέκα (déka) / δέκατος (dékatos)",
+   "ιʹ",
+   "decem / decimus",
+   "X",
+   "Ὑπὸ τοῦ διδασκάλου ἐπῃνέθην. (Hupò toû didaskálou epēinéthēn.)",
+   "Ā magistrō laudātus sum."
+  ],
+  [
+   11,
+   "静态方位格 / 处格 (Locative)",
+   "に / 〜において",
+   "東京に住んでいる。 / 机の上に本がある。",
+   "כ (Kaf) | אַחַד עָשָׂר (Aḥad ʿAsar) / הָאַחַד עָשָׂר",
+   "ك (Kāf)",
+   "١١ / أَحَدَ عَشَرَ (Aḥada ʿashara) / الْحَادِيَ عَشَرَ (al-Ḥādiya ʿashara)",
+   "११ / एकादशन् (ekādaśan) / एकादश (ekādaśa)",
+   "ἕνδεκα (héndeka) / ἑνδέκατος (hendékatos)",
+   "ιαʹ",
+   "ūndecim / ūndecimus",
+   "XI",
+   "Ἐπὶ τῆς τραπέζης βιβλίον ἐστίν. (Epì tês trapézēs biblíon estín.)",
+   "In mēnsā liber est."
+  ],
+  [
+   12,
+   "事件发生方位格 (Eventive Locative)",
+   "で / 〜にて",
+   "図書館で歴史を勉強する。",
+   "ל (Lamed) | שְׁנֵים עָשָׂר (Shneim ʿAsar) / הַשְּׁנֵים עָשָׂר",
+   "ل (Lām)",
+   "١٢ / اِثْنَا عَشَرَ (Ithnā ʿashara) / الثَّانِيَ عَشَرَ (ath-Thāniya ʿashara)",
+   "१२ / द्वादशन् (dvādaśan) / द्वादश (dvādaśa)",
+   "δώδεκα (dṓdeka) / δωδέκατος (dōdékatos)",
+   "ιβʹ",
+   "duodecim / duodecimus",
+   "XII",
+   "Ἐν τῇ βιβλιοθήκῃ ἱστορίαν μανθάνω. (En têi bibliothḗkēi historían manthánō.)",
+   "In bibliothēcā historiam discō."
+  ],
+  [
+   13,
+   "夺格 / 离格 / 源格 (Ablative)",
+   "から / を（离开）",
+   "日本から来た。 / 朝早く家を出る。",
+   "מ (Mem) | שְׁלוֹשָׁה עָשָׂר (Shloshah ʿAsar) / הַשְּׁלוֹשָׁה עָשָׂר",
+   "م (Mīm)",
+   "١٣ / ثَلَاثَةَ عَشَرَ (Thalāthata ʿashara) / الثَّالِثَ عَشَرَ (ath-Thālitha ʿashara)",
+   "१३ / त्रयोदशन् (trayodaśan) / त्रयोदश (trayodaśa)",
+   "τρεῖς καὶ δέκα (treîs kaì déka) / τρίτος καὶ δέκατος",
+   "ιγʹ",
+   "tredecim / tertius decimus",
+   "XIII",
+   "Πρωῒ ἐκ τῆς οἰκίας ἐξέρχομαι. (Prōῒ ek tês oikías exérchomai.)",
+   "Māne domō exeō."
+  ],
+  [
+   14,
+   "向格 / 趋格 (Allative)",
+   "へ / 〜に向かって",
+   "船は東へ進んだ。",
+   "נ (Nun) | אַרְבָּעָה עָשָׂר (Arbaʿah ʿAsar) / הָאַרְבָּעָה עָשָׂר",
+   "ن (Nūn)",
+   "١٤ / أَرْبَعَةَ عَشَرَ (Arbaʿata ʿashara) / الرَّابِعَ عَشَرَ (ar-Rābiʿa ʿashara)",
+   "१४ / चतुर्दशन् (caturdaśan) / चतुर्दश (caturdaśa)",
+   "τέτταρες καὶ δέκα (téttares kaì déka) / τέταρτος καὶ δέκατος",
+   "ιδʹ",
+   "quattuordecim / quārtus decimus",
+   "XIV",
+   "Ἡ ναῦς πρὸς ἕω ἔπλευσεν. (Hē naûs pròs héō épleusen.)",
+   "Nāvis ad orientem nāvigāvit."
+  ],
+  [
+   15,
+   "内格 / 入格 / 出格 (Inessive / Illative / Elative)",
+   "に（进入）/ から（出来）/ の中に",
+   "静かに部屋に入る。 / 箱から取り出す。",
+   "ס (Samekh) | חֲמִשָּׁה עָשָׂר (Ḥamishah ʿAsar) / הַחֲמִשָּׁה עָשָׂר",
+   "س (Sīn)",
+   "١٥ / خَمْسَةَ عَشَرَ (Khamsata ʿashara) / الْخَامِسَ عَشَرَ (al-Khāmis ʿashara)",
+   "१५ / पञ्चदशन् (pañcadaśan) / पञ्चदश (pañcadaśa)",
+   "πεντεκαίδεκα (pentekaídeka) / πέμπτος καὶ δέκατος",
+   "ιεʹ",
+   "quīndecim / quīntus decimus",
+   "XV",
+   "Ἡσυχῇ εἰς τὸ δωμάτιον εἰσέρχομαι. (Hēsuchêi eis tò dōmátion eisérchomai.)",
+   "Quietē in cubiculum intrō."
+  ],
+  [
+   16,
+   "接格 / 附格 (Adessive)",
+   "に（表面附着）/ のそばに",
+   "白い壁にポスターを貼る。",
+   "ע (Ayin) | שִׁשָּׁה עָשָׂר (Shishah ʿAsar) / הַשִּׁשָּׁה עָשָׂר",
+   "ع (ʿAyn)",
+   "١٦ / سِتَّةَ عَشَرَ (Sittata ʿashara) / السَّادِسَ عَشَرَ (as-Sādis ʿashara)",
+   "१६ / षोडशन् (ṣoḍaśan) / षोडश (ṣoḍaśa)",
+   "ἑκκαίδεκα (hekkaídeka) / ἕκτος καὶ δέκατος",
+   "ιϛʹ (或 ιστʹ)",
+   "sēdecim / sextus decimus",
+   "XVI",
+   "Πρὸς τῷ λευκῷ τοίχῳ πρόγραμμα κολλῶ. (Pròs tôi leukôi toíchōi prógramma kollô.)",
+   "Ad album parietem tabellam affīgō."
+  ],
+  [
+   17,
+   "上格 / 下格矩阵 (Superessive / Subessive)",
+   "〜の上に / 〜の下に",
+   "橋の下に川が流れている。",
+   "פ (Pe) | שִׁבְעָה עָשָׂר (Shivʿah ʿAsar) / הַשִּׁבְעָה עָשָׂר",
+   "ف (Fā')",
+   "١٧ / سَبْعَةَ عَشَرَ (Sabʿata ʿashara) / السَّابِعَ عَشَرَ (as-Sābiʿ ʿashara)",
+   "१७ / सप्तदशन् (saptadaśan) / सप्तदश (saptadaśa)",
+   "ἑπτακαίδεκα (heptakaídeka) / ἕβδομος καὶ δέκατος",
+   "ιζʹ",
+   "septendecim / septimus decimus",
+   "XVII",
+   "Ὑπὸ τῆς γεφύρας ποταμὸς ῥεῖ. (Hupò tês gephúras potamòs rheî.)",
+   "Sub ponte flūmen fluit."
+  ],
+  [
+   18,
+   "经格 / 穿格 / 沿格 (Perlative / Prolative)",
+   "を（穿越）/ 〜に沿って / 〜を通じて",
+   "鳥が空を飛ぶ。 / 川に沿って歩く。",
+   "צ (Tzadi) | שְׁמוֹנָה עָשָׂר (Shmonah ʿAsar) / הַשְּׁמוֹנָה עָשָׂר",
+   "ص (Ṣād)",
+   "١٨ / ثَمَانِيَةَ عَشَرَ (Thamāniyata ʿashara) / الثَّامِنَ عَشَرَ (ath-Thāmin ʿashara)",
+   "१८ / अष्टादशन् (aṣṭādaśan) / अष्टादश (aṣṭādaśa)",
+   "ὀκτωκαίδεκα (oktōkaídeka) / ὄγδοος καὶ δέκατος",
+   "ιηʹ",
+   "duodēvīgintī / duodēvīcēsimus",
+   "XVIII",
+   "Ὄρνις διὰ τοῦ οὐρανοῦ πέτεται. (Órnis dià toû ouranoû pétetai.)",
+   "Avis per caelum volat."
+  ],
+  [
+   19,
+   "终格 / 界格 (Terminative)",
+   "まで / で（截止）",
+   "駅まで走る。 / 仕事は今日で終わる。",
+   "ק (Qof) | תִּשְׁעָה עָשָׂר (Tishʿah ʿAsar) / הַתִּשְׁעָה עָשָׂר",
+   "ق (Qāf)",
+   "١٩ / تِسْعَةَ عَشَرَ (Tisʿata ʿashara) / التَّاسِعَ عَشَرَ (at-Tāsiʿ ʿashara)",
+   "१९ / नवदशन् (navadaśan) / नवदश (navadaśa)",
+   "ἐννεακαίδεκα (enneakaídeka) / ἔνατος καὶ δέκατος",
+   "ιθʹ",
+   "ūndēvīgintī / ūndēvīcēsimus",
+   "XIX",
+   "Μέχρι τοῦ σταθμοῦ τρέχω. (Méchri toû stathmoû tréchō.)",
+   "Usque ad statiōnem currō."
+  ],
+  [
+   20,
+   "变格 / 转化格 (Translative)",
+   "に / と（变成）",
+   "氷が溶けて水になる。 / 塵と消える。",
+   "ר (Resh) | עֶשְׂרִים (ʿEsrim) / הָעֶשְׂרִים",
+   "ر (Rā')",
+   "٢٠ / عِشْرُونَ (ʿIshrūn) / الْعِشْرُونَ (al-ʿIshrūn)",
+   "२० / विंशति (viṃśati) / विंश (viṃśa)",
+   "εἴκοσι (eíkosi) / εἰκοστός (eikostós)",
+   "κʹ",
+   "vīgintī / vīcēsimus",
+   "XX",
+   "Ὁ κρύσταλλος τηκόμενος εἰς ὕδωρ μεταβάλλει. (Ho krústallos tēkómenos eis húdōr metabállei.)",
+   "Glaciēs liquēfacta in aquam mūtātur."
+  ],
+  [
+   21,
+   "样格 / 职能格 (Essive)",
+   "として / に（作为）",
+   "代表として会議に出席する。",
+   "ש (Shin) | עֶשְׂרִים וְאֶחָד (ʿEsrim ve-Eḥad)",
+   "ش (Shīn)",
+   "٢١ / وَاحِدٌ وَعِشْرُونَ (Wāḥidun wa-ʿishrūn) / الْحَادِي وَالْعِشْرُونَ (al-Ḥādī wa-l-ʿishrūn)",
+   "२१ / एकविंशति (ekaviṃśati) / एकविंश (ekaviṃśa)",
+   "εἷς καὶ εἴκοσι (heîs kaì eíkosi) / πρῶτος καὶ εἰκοστός",
+   "καʹ",
+   "vīgintī ūnus / vīcēsimus prīmus",
+   "XXI",
+   "Ὡς πρεσβευτὴς τῇ βουλῇ πάρειμι. (Hōs presbeutḕs têi boulêi páreimi.)",
+   "Prō lēgātō conciliō adsum."
+  ],
+  [
+   22,
+   "形格 / 模拟格 (Modal / Equative)",
+   "と（当作）/ のように",
+   "彼を師と仰ぐ。 / 雪のように白い。",
+   "ת (Tav) | עֶשְׂרִים וּשְׁנַיִם (ʿEsrim u-Shnayim)",
+   "ت (Tā')",
+   "٢٢ / اِثْنَانِ وَعِشْرُونَ (Ithnāni wa-ʿishrūn) / الثَّانِي وَالْعِشْرُونَ (ath-Thānī wa-l-ʿishrūn)",
+   "२२ / द्वाविंशति (dvāviṃśati) / द्वाविंश (dvāviṃśa)",
+   "δύο καὶ εἴκοσι (dúo kaì eíkosi) / δεύτερος καὶ εἰκοστός",
+   "κβʹ",
+   "vīgintī duo / vīcēsimus secundus",
+   "XXII",
+   "Λευκὸς ὥσπερ χιών ἐστιν. (Leukòs hṓsper chiṓn estin.)",
+   "Candidus tamquam nix est."
+  ],
+  [
+   23,
+   "比较格 (Comparative)",
+   "より / に比べて",
+   "今日は昨日よりずっと暑い。",
+   "ך (Kaf Sofit) | עֶשְׂרִים וּשְׁלוֹשָׁה (ʿEsrim u-Shloshah)",
+   "ث (Thā')",
+   "٢٣ / ثَلَاثَةٌ وَعِشْرُونَ (Thalāthatun wa-ʿishrūn) / الثَّالِثُ وَالْعِشْرُونَ (ath-Thālith wa-l-ʿishrūn)",
+   "२३ / त्रयोविंशति (trayoviṃśati) / त्रयोविंश (trayoviṃśa)",
+   "τρεῖς καὶ εἴκοσι (treîs kaì eíkosi) / τρίτος καὶ εἰκοστός",
+   "κγʹ",
+   "vīgintī trēs / vīcēsimus tertius",
+   "XXIII",
+   "Σήμερον πολὺ θερμότερόν ἐστι τῆς χθές. (Sḗmeron polù thermóterón esti tês chthés.)",
+   "Hodiē multō calidius est quam herī."
+  ],
+  [
+   24,
+   "部分格 / 分格 (Partitive)",
+   "の（部分）/ のうち",
+   "ケーキの半分を食べた。",
+   "ם (Mem Sofit) | עֶשְׂרִים וְאַרְבָּעָה (ʿEsrim ve-Arbaʿah)",
+   "خ (Khā')",
+   "٢٤ / أَرْبَعَةٌ وَعِشْرُونَ (Arbaʿatun wa-ʿishrūn) / الرَّابِعُ وَالْعِشْرُونَ (ar-Rābiʿ wa-l-ʿishrūn)",
+   "२४ / चतुर्विंशति (caturviṃśati) / चतुर्विंश (caturviṃśa)",
+   "τέτταρες καὶ εἴκοσι (téttares kaì eíkosi) / τέταρτος καὶ εἰκοστός",
+   "κδʹ",
+   "vīgintī quattuor / vīcēsimus quārtus",
+   "XXIV",
+   "Τοῦ πλακοῦντος τὸ ἥμισυ ἔφαγον. (Toû plakoûntos tò hḗmisu éphagon.)",
+   "Placentae dīmidium ēdī."
+  ],
+  [
+   25,
+   "欠缺格 / 排除格 (Abessive / Exessive)",
+   "〜を除いて / 〜なしで / 〜を問わず",
+   "日曜日を除いて毎日働く。",
+   "ן (Nun Sofit) | עֶשְׂרִים וַחֲמִשָּׁה (ʿEsrim va-Ḥamishah)",
+   "ذ (Dhāl)",
+   "٢٥ / خَمْسَةٌ وَعِشْرُونَ (Khamsatun wa-ʿishrūn) / الْخَامِسُ وَالْعِشْرُونَ (al-Khāmis wa-l-ʿishrūn)",
+   "२५ / पञ्चविंशति (pañcaviṃśati) / पञ्चविंश (pañcaviṃśa)",
+   "πέντε καὶ εἴκοσι (pénte kaì eíkosi) / πέμπτος καὶ εἰκοστός",
+   "κεʹ",
+   "vīgintī quīnque / vīcēsimus quīntus",
+   "XXV",
+   "Πλὴν τῆς Κυριακῆς καθ' ἑκάστην ἡμέραν ἐργάζομαι. (Plḕn tês Kuriakês kath' hekástēn hēméran ergázomai.)",
+   "Praeter diem Dominicum cotīdiē labōrō."
+  ],
+  [
+   26,
+   "分配格 (Distributive)",
+   "に（比例）/ ずつ / ごとに",
+   "一人にリンゴを二つずつ配る。",
+   "ף (Pe Sofit) | עֶשְׂרִים וְשִׁשָּׁה (ʿEsrim ve-Shishah)",
+   "ض (Ḍād)",
+   "٢٦ / سِتَّةٌ وَعِشْرُونَ (Sittatun wa-ʿishrūn) / السَّادِسُ وَالْعِشْرُونَ (as-Sādis wa-l-ʿishrūn)",
+   "२६ / षड्विंशति (ṣaḍviṃśati) / षड्विंश (ṣaḍviṃśa)",
+   "ἕξ καὶ εἴκοσι (héx kaì eíkosi) / ἕκτος καὶ εἰκοστός",
+   "κϛʹ (或 κστʹ)",
+   "vīgintī sex / vīcēsimus sextus",
+   "XXVI",
+   "Ἑκάστῳ ἀνὰ δύο μῆλα νέμω. (Hekástōi anà dúo mêla némō.)",
+   "Singulīs bīna māla distribuō."
+  ],
+  [
+   27,
+   "立场评估格 / 论题格 (Standpoint / Topic-Oblique)",
+   "〜にとって / 〜について",
+   "私にとって時間は命だ。 / 歴史について語る。",
+   "ץ (Tzadi Sofit) | עֶשְׂרִים וְשִׁבְעָה (ʿEsrim ve-Shivʿah)",
+   "ظ (Ẓā')",
+   "٢٧ / سَبْعَةٌ وَعِشْرُونَ (Sabʿatun wa-ʿishrūn) / السَّابِعُ وَالْعِشْرُونَ (as-Sābiʿ wa-l-ʿishrūn)",
+   "२७ / सप्तविंशति (saptaviṃśati) / सप्तविंश (saptaviṃśa)",
+   "ἑπτά καὶ εἴκοσι (heptá kaì eíkosi) / ἕβδομος καὶ εἰκοστός",
+   "κζʹ",
+   "vīgintī septem / vīcēsimus septimus",
+   "XXVII",
+   "Ἐμοὶ ὁ χρόνος ζωή ἐστιν. (Emoì ho chrónos zōḗ estin.)",
+   "Mihi tempus vīta est."
+  ],
+  [
+   28,
+   "靶向对格 / 相互格 / 替代格 (Adversive / Reciprocal / Substitutive)",
+   "〜に対して / と（相互）/ 〜に代わって",
+   "客に対して丁寧に話す。 / 部長に代わって挨拶する。",
+   "א׳ (Alef Gadol) | עֶשְׂרִים וּשְׁמוֹנָה (ʿEsrim u-Shmonah)",
+   "غ (Ghayn)",
+   "٢٨ / ثَمَانِيَةٌ وَعِشْرُونَ (Thamāniyatun wa-ʿishrūn) / الثَّامِنُ وَالْعِشْرُونَ (ath-Thāmin wa-l-ʿishrūn)",
+   "२८ / अष्टाविंशति (aṣṭāviṃśati) / अष्टाविंश (aṣṭāviṃśa)",
+   "ὀκτώ καὶ εἴκοσι (oktṓ kaì eíkosi) / ὄγδοος καὶ εἰκοστός",
+   "κηʹ",
+   "duodētrīgintā / duodētrīcēsimus",
+   "XXVIII",
+   "Ἀντὶ τοῦ ἄρχοντος προσαγορεύω. (Antì toû árchontos prosagoreúō.)",
+   "Prō praefectō salūtō."
+  ],
+  [
+   29,
+   "提题格 / 主题格 (Topic / Theme)",
+   "は / って / なら",
+   "象は鼻が長い。 / 彼ならもう帰ったよ。",
+   "כ״ט (29) | עֶשְׂרִים וְתִשְׁעָה (ʿEsrim ve-Tishʿah)",
+   "كط (Kāf-Ṭā')",
+   "٢٩ / تِسْعَةٌ وَعِشْرُونَ (Tisʿatun wa-ʿishrūn) / التَّاسِعُ وَالْعِشْرُونَ (at-Tāsiʿ wa-l-ʿishrūn)",
+   "२९ / नवविंशति (navaviṃśati) / नवविंश (navaviṃśa)",
+   "ἐννέα καὶ εἴκοσι (ennéa kaì eíkosi) / ἔνατος καὶ εἰκοστός",
+   "κθʹ",
+   "ūndētrīgintā / ūndētrīcēsimus",
+   "XXIX",
+   "Ὁ μὲν ἐλέφας μακρὰν ἔχει τὴν ῥῖνα. (Ho mèn eléphas makràn échei tḕn rhîna.)",
+   "Quod ad elephantum attinet, longum nāsum habet."
+  ],
+  [
+   30,
+   "依据格 / 遵从格 (Evidential / Accordance)",
+   "〜によると / 〜に従って / 〜に基づいて",
+   "天気予報によると明日は雨だ。",
+   "ל׳ (30) | שְׁלוֹשִׁים (Shloshim)",
+   "ل (Lām 30)",
+   "٣٠ / ثَلَاثُونَ (Thalāthūn) / الثَّلَاثُونَ (ath-Thalāthūn)",
+   "३० / त्रिंशत् (triṃśat) / त्रिंश (triṃśa)",
+   "τριάκοντα (triákonta) / τριακοστός (triakostós)",
+   "λʹ",
+   "trīgintā / trīcēsimus",
+   "XXX",
+   "Κατὰ τὴν πρόγνωσιν αὔριον ὕσει. (Katà tḕn prógnōsin aúrion húsei.)",
+   "Secundum praesāgium crās pluet."
+  ],
+  [
+   31,
+   "随伴状态格 (Concomitant State)",
+   "〜たまま / 〜ながら / 〜つつ",
+   "靴を履いたまま部屋に入る。",
+   "ל״א (31) | שְׁלוֹשִׁים וְאֶחָד (Shloshim ve-Eḥad)",
+   "لا (Lām-Alif)",
+   "٣١ / وَاحِدٌ وَثَلَاثُونَ (Wāḥidun wa-thalāthūn) / الْحَادِي وَالثَّلَاثُونَ (al-Ḥādī wa-th-thalāthūn)",
+   "३१ / एकत्रिंशत् (ekatriṃśat) / एकत्रिंश (ekatriṃśa)",
+   "εἷς καὶ τριάκοντα (heîs kaì triákonta) / πρῶτος καὶ τριακοστός",
+   "λαʹ",
+   "trīgintā ūnus / trīcēsimus prīmus",
+   "XXXI",
+   "Ὑποδεδεμένος εἰς τὸ δωμάτιον εἰσέρχεται. (Hupodedeménos eis tò dōmátion eisérchetai.)",
+   "Calceātus in cubiculum intrat."
+  ],
+  [
+   32,
+   "限度格 / 排他量化格 (Limitative / Exclusive)",
+   "〜だけ / 〜しか / 〜ばかり / 〜ほど",
+   "水しか飲まない。 / 死ぬほど疲れた。",
+   "ל״ב (32) | שְׁלוֹשִׁים וּשְׁנַיִם (Shloshim u-Shnayim)",
+   "لب (Lām-Bā')",
+   "٣٢ / اِثْنَانِ وَثَلَاثُونَ (Ithnāni wa-thalāthūn) / الثَّانِي وَالثَّلَاثُونَ (ath-Thānī wa-th-thalāthūn)",
+   "३२ / द्वात्रिंशत् (dvātriṃśat) / द्वात्रिंश (dvātriṃśa)",
+   "δύο καὶ τριάκοντα (dúo kaì triákonta) / δεύτερος καὶ τριακοστός",
+   "λβʹ",
+   "trīgintā duo / trīcēsimus secundus",
+   "XXXII",
+   "Ὕδωρ μόνον πίνει. (Húdōr mónon pínei.)",
+   "Aquam tantum bibit."
+  ],
+  [
+   33,
+   "体验者—刺激源分裂格 (Experiencer-Stimulus Split)",
+   "〜には〜がわかる / 〜ができる",
+   "私には彼の気持ちがよくわかる。",
+   "ל״ג (33) | שְׁלוֹשִׁים וּשְׁלוֹשָׁה (Shloshim u-Shloshah)",
+   "لج (Lām-Jīm)",
+   "٣٣ / ثَلَاثَةٌ وَثَلَاثُونَ (Thalāthatun wa-thalāthūn) / الثَّالِثُ وَالثَّلَاثُونَ (ath-Thālith wa-th-thalāthūn)",
+   "३३ / त्रयस्त्रिंशत् (trayastriṃśat) / त्रयस्त्रिंश (trayastriṃśa)",
+   "τρεῖς καὶ τριάκοντα (treîs kaì triákonta) / τρίτος καὶ τριακοστός",
+   "λγʹ",
+   "trīgintā trēs / trīcēsimus tertius",
+   "XXXIII",
+   "Ἐμοὶ ἡ γνώμη αὐτοῦ σαφής ἐστιν. (Emoì hē gnṓmē autoû saphḗs estin.)",
+   "Mihi animus eius bene nōtus est."
+  ]
+ ],
+ "matrixHeaders": [
+  "现代阿拉伯数字",
+  "现代语言学格位",
+  "日语核心标记",
+  "日语典型例句",
+  "希伯来文字母与数词(基/序)",
+  "阿拉伯语字母",
+  "阿拉伯字母数字(基/序)",
+  "梵语数词(基/序)",
+  "古希腊语数词(基/序)",
+  "古希腊爱奥尼亚字母数字",
+  "拉丁语数词(基/序)",
+  "古典罗马数字",
+  "古希腊语语义对应例句",
+  "拉丁语语义对应例句"
+ ]
+};
+
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const escAttr = esc;
+
+function speak(text) {
+  if (!('speechSynthesis' in window)) {
+    alert('当前浏览器不支持语音合成。');
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'ja-JP';
+  u.rate = 0.92;
+  u.pitch = 1.0;
+  const voices = window.speechSynthesis.getVoices();
+  const ja = voices.find(v => (v.lang || '').toLowerCase().startsWith('ja'));
+  if (ja) u.voice = ja;
+  window.speechSynthesis.speak(u);
+}
+
+function pointHTML(p) {
+  return `<div class="point">
+    <div class="point-main">
+      <span class="form">${esc(p.form)}</span>
+      <p class="example">${esc(p.example)}</p>
+    </div>
+    <button class="speak" data-speak="${escAttr(p.example)}" title="朗读例句" aria-label="朗读例句">🔊</button>
+  </div>`;
+}
+
+function layerClass(layer) {
+  if (String(layer).startsWith('S0')) return 'c';
+  if (String(layer).startsWith('S1')) return 'c';
+  return 'c';
+}
+
+function relationLabel(pmap) {
+  if (!pmap || pmap === '—') return '—';
+  if (pmap === 'M（認知層）') return '认知层之桥';
+  if (String(pmap).includes('/')) return '多分支';
+  return '桥接';
+}
+
+/* ---------- C layer ---------- */
+let cLayerFilter = 'all';
+function renderC() {
+  const q = ($('#c-search')?.value || '').trim().toLowerCase();
+  const list = $('#c-list');
+  if (!list) return;
+  const items = DATA.cCases.filter(c => {
+    if (cLayerFilter === 'S0' && !String(c.layer).includes('S0')) return false;
+    if (cLayerFilter === 'S1' && !String(c.layer).includes('S1')) return false;
+    if (!q) return true;
+    const hay = [c.id, c.name, c.layer, c.note, c.pMap, ...c.points.map(p => p.form + ' ' + p.example)].join(' ').toLowerCase();
+    return hay.includes(q);
+  });
+  $('#c-count').textContent = `${items.length} 个格`;
+  list.innerHTML = items.map(c => {
+    const points = c.points.map(pointHTML).join('');
+    const pBadge = c.pMap && c.pMap !== '—' ? `<span class="badge p">→ ${esc(c.pMap)}</span>` : '';
+    return `<article class="case-card c">
+      <div class="case-head">
+        <span class="case-id">${esc(c.id)}</span>
+        <h3>${esc(c.name)}</h3>
+        <span class="badge c">${esc(c.layer)}</span>
+        <span class="badge">斜化度 ${esc(c.oblique)}</span>
+        ${pBadge}
+      </div>
+      ${c.note ? `<p class="note">${esc(c.note)}</p>` : ''}
+      <div class="point-list">${points}</div>
+    </article>`;
+  }).join('') || `<div class="card"><p>没有匹配的格。</p></div>`;
+}
+
+/* ---------- P layer ---------- */
+let pN1 = 'all';
+function renderP() {
+  const q = ($('#p-search')?.value || '').trim().toLowerCase();
+  const list = $('#p-list');
+  if (!list) return;
+  const items = DATA.pCases.filter(p => {
+    if (pN1 !== 'all' && p.n1 !== pN1) return false;
+    if (!q) return true;
+    const hay = [p.id, p.name, p.cn, p.definition, p.connection, p.classical, p.note, p.c, ...p.points.map(x => x.form + ' ' + x.example)].join(' ').toLowerCase();
+    return hay.includes(q);
+  });
+  $('#p-count').textContent = `${items.length} 个命题格`;
+  $('#p-toc').innerHTML = items.map(p => `<a href="#p-${esc(p.id)}">${esc(p.id)} ${esc(p.cn || p.name)}</a>`).join('');
+  list.innerHTML = items.map(p => {
+    const points = p.points.map(pointHTML).join('');
+    return `<article class="case-card p" id="p-${esc(p.id)}">
+      <div class="case-head">
+        <span class="case-id">${esc(p.id)}</span>
+        <h3>${esc(p.name)} <small>${esc(p.cn || '')}</small></h3>
+        <span class="badge n1 n1-${esc(p.n1)}">N1 ${esc(p.n1)}</span>
+        <span class="badge p">↔ ${esc(p.c)}</span>
+        <span class="badge">斜化度 ${esc(p.oblique)}</span>
+      </div>
+      <p class="def">${esc(p.definition)}</p>
+      <div class="meta"><span>接续：${esc(p.connection)}</span><span>古典：${esc(p.classical)}</span></div>
+      ${p.note ? `<p class="note">${esc(p.note)}</p>` : ''}
+      <div class="point-list">${points}</div>
+    </article>`;
+  }).join('') || `<div class="card"><p>没有匹配的命题格。</p></div>`;
+}
+
+/* ---------- M layer ---------- */
+function renderM() {
+  const q = ($('#m-search')?.value || '').trim().toLowerCase();
+  const list = $('#m-list');
+  if (!list) return;
+  const items = DATA.mCases.filter(m => {
+    if (!q) return true;
+    const hay = [m.id, m.name, m.cn, m.note, ...m.points.map(x => x.form + ' ' + x.example)].join(' ').toLowerCase();
+    return hay.includes(q);
+  });
+  $('#m-count').textContent = `${items.length} 个功能`;
+  list.innerHTML = items.map(m => {
+    const points = m.points.map(pointHTML).join('');
+    return `<article class="case-card m">
+      <div class="case-head">
+        <span class="case-id">${esc(m.id)}</span>
+        <h3>${esc(m.name)} <small>${esc(m.cn || '')}</small></h3>
+        <span class="badge m">S3 认知格</span>
+        <span class="badge">主观度 1.0</span>
+      </div>
+      ${m.note ? `<p class="note">${esc(m.note)}</p>` : ''}
+      <div class="point-list">${points}</div>
+    </article>`;
+  }).join('') || `<div class="card"><p>没有匹配的功能。</p></div>`;
+}
+
+/* ---------- Mapping ---------- */
+function renderMapping() {
+  const cb = $('#map-c-body');
+  const pb = $('#map-p-body');
+  if (cb) {
+    cb.innerHTML = DATA.cCases.map(c => `<tr>
+      <td>${esc(c.id)}</td><td>${esc(c.name)}</td><td>${esc(c.layer)}</td><td>${esc(c.oblique)}</td>
+      <td>${esc(c.pMap)}</td><td>${esc(relationLabel(c.pMap))}</td><td>${esc(c.note)}</td>
+    </tr>`).join('');
+  }
+  if (pb) {
+    pb.innerHTML = DATA.pCases.map(p => `<tr>
+      <td>${esc(p.id)}</td><td>${esc(p.name)}</td><td>${esc(p.c)}</td><td>${esc(p.n1)}</td><td>${esc(p.note)}</td>
+    </tr>`).join('');
+  }
+}
+
+/* ---------- Polysemy ---------- */
+function renderPoly() {
+  const body = $('#poly-body');
+  if (!body) return;
+  body.innerHTML = DATA.poly.map(x => `<tr>
+    <td><b>${esc(x.form)}</b></td><td>${esc(x.layers)}</td><td>${esc(x.labels)}</td><td>${esc(x.test)}</td><td class="jp">${esc(x.examples)}</td>
+  </tr>`).join('');
+}
+
+/* ---------- Examples ---------- */
+let exLayer = 'all';
+function renderExamples() {
+  const q = ($('#ex-search')?.value || '').trim().toLowerCase();
+  const body = $('#ex-body');
+  if (!body) return;
+  const items = DATA.points.filter(p => {
+    if (exLayer !== 'all' && p.layer !== exLayer) return false;
+    if (!q) return true;
+    const hay = [p.layer, p.id, p.category, p.form, p.example].join(' ').toLowerCase();
+    return hay.includes(q);
+  });
+  $('#ex-count').textContent = `${items.length} 个点`;
+  body.innerHTML = items.map(p => `<tr>
+    <td><span class="badge ${p.layer === 'C' ? 'c' : p.layer === 'P' ? 'p' : 'm'}">${esc(p.layer)}</span></td>
+    <td>${esc(p.id)}</td><td>${esc(p.category)}</td>
+    <td><b>${esc(p.form)}</b></td>
+    <td class="jp">${esc(p.example)}</td>
+    <td><button class="speak" data-speak="${escAttr(p.example)}" title="朗读例句" aria-label="朗读例句">🔊</button></td>
+  </tr>`).join('');
+}
+
+/* ---------- Matrix ---------- */
+function renderMatrix() {
+  const table = $('#matrix-table');
+  if (!table) return;
+  const head = `<thead><tr>${DATA.matrixHeaders.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>`;
+  const rows = DATA.matrix.map(row => `<tr>${row.map(cell => `<td>${esc(cell).replace(/ \| /g, '<br>')}</td>`).join('')}</tr>`).join('');
+  table.innerHTML = head + `<tbody>${rows}</tbody>`;
+}
+
+/* ---------- Quiz ---------- */
+function shuffle(a) {
+  const arr = [...a];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function quizPool() {
+  return DATA.points
+    .filter(p => (p.layer === 'P' || p.layer === 'M'))
+    .map(p => {
+      const base = p.form.replace(/（.*?）/g, '');
+      return { ...p, quizForm: base };
+    })
+    .filter(p => p.quizForm && !/[…〜]/.test(p.quizForm) && p.example.includes(p.quizForm));
+}
+
+let quizState = null;
+
+function initQuiz() {
+  const pool = quizPool();
+  const picked = shuffle(pool).slice(0, 20);
+  const questions = picked.map(p => {
+    const sentence = p.example.replace(p.quizForm, '（　）');
+    const others = pool.filter(x => x.layer === p.layer && x.quizForm !== p.quizForm).map(x => x.quizForm);
+    const opts = shuffle([p.quizForm, ...shuffle([...new Set(others)]).slice(0, 3)]);
+    return { p, sentence, opts, answer: p.quizForm, picked: null };
+  });
+  quizState = { questions, index: 0, score: 0 };
+  renderQuiz();
+}
+
+function renderQuiz() {
+  const root = $('#quiz-root');
+  if (!root || !quizState) return;
+  const { questions, index, score } = quizState;
+  if (index >= questions.length) {
+    root.innerHTML = `<div class="quiz-card quiz-result">
+      <p class="quiz-prompt">完成</p>
+      <b>${score} / ${questions.length}</b>
+      <p class="quiz-prompt">${score >= 16 ? '很稳。回到例句总览，把错题对应的 P 卡再读一遍。' : '别急，先回到 P 层，按 P-ID 顺序读一遍例句，再来。'}</p>
+      <div class="quiz-actions"><button id="quiz-restart">再来一轮</button></div>
+    </div>`;
+    $('#quiz-restart').addEventListener('click', initQuiz);
+    return;
+  }
+  const q = questions[index];
+  root.innerHTML = `<div class="quiz-card">
+    <div class="quiz-top"><span>第 ${index + 1} / ${questions.length} 题</span><span>得分 ${score}</span></div>
+    <p class="quiz-prompt">次の例句の（　）に入る文法点はどれか。</p>
+    <p class="quiz-sentence">${esc(q.sentence)}</p>
+    <div class="quiz-options" id="quiz-options">
+      ${q.opts.map((o, i) => `<button class="quiz-opt" data-opt="${i}">${esc(o)}</button>`).join('')}
+    </div>
+    <div class="quiz-feedback" id="quiz-feedback"></div>
+    <div class="quiz-actions"><button id="quiz-next" disabled>下一题</button></div>
+  </div>`;
+
+  $$('#quiz-options .quiz-opt').forEach((btn, i) => {
+    btn.addEventListener('click', () => {
+      if (q.picked !== null) return;
+      q.picked = q.opts[i];
+      const ok = q.picked === q.answer;
+      if (ok) quizState.score++;
+      $$('#quiz-options .quiz-opt').forEach((b, j) => {
+        b.disabled = true;
+        if (q.opts[j] === q.answer) b.classList.add('correct');
+        if (j === i && !ok) b.classList.add('wrong');
+      });
+      const fb = $('#quiz-feedback');
+      fb.className = `quiz-feedback show ${ok ? 'ok' : 'ng'}`;
+      fb.innerHTML = `${ok ? '✓ 正确。' : `✗ 正确答案是「${esc(q.p.label || q.p.form)}」。`}<br>
+        完整例句：<span class="jp">${esc(q.p.example)}</span><br>
+        <span style="opacity:.8">${esc(q.p.id)} · ${esc(q.p.category)} · ${esc(q.p.form)}</span>`;
+      $('#quiz-next').disabled = false;
+      $('#quiz-next').focus();
+    });
+  });
+  $('#quiz-next').addEventListener('click', () => {
+    quizState.index++;
+    renderQuiz();
+  });
+}
+
+/* ---------- Tabs ---------- */
+function activateTab(id, push = true, scroll = true) {
+  const panel = document.getElementById(id);
+  if (!panel) return;
+  $$('.panel').forEach(p => p.classList.toggle('active', p.id === id));
+  $$('.tab').forEach(t => t.classList.toggle('active', t.dataset.target === id));
+  if (push) history.replaceState(null, '', '#' + id);
+  const tabs = document.getElementById('tabs');
+  if (scroll && tabs) window.scrollTo({ top: tabs.offsetTop, behavior: 'smooth' });
+}
+
+/* ---------- Events ---------- */
+document.addEventListener('click', (e) => {
+  const speakBtn = e.target.closest('.speak');
+  if (speakBtn) {
+    e.preventDefault();
+    speak(speakBtn.dataset.speak || '');
+    return;
+  }
+  const tabBtn = e.target.closest('[data-tab]');
+  if (tabBtn) {
+    e.preventDefault();
+    activateTab(tabBtn.dataset.tab);
+    return;
+  }
+  const tableTab = e.target.closest('.tab');
+  if (tableTab) {
+    activateTab(tableTab.dataset.target);
+  }
+});
+
+document.addEventListener('input', (e) => {
+  if (e.target.id === 'c-search') renderC();
+  if (e.target.id === 'p-search') renderP();
+  if (e.target.id === 'm-search') renderM();
+  if (e.target.id === 'ex-search') renderExamples();
+});
+
+document.addEventListener('click', (e) => {
+  const cBtn = e.target.closest('#c-seg button');
+  if (cBtn) {
+    cLayerFilter = cBtn.dataset.layer;
+    $$('#c-seg button').forEach(b => b.classList.toggle('active', b === cBtn));
+    renderC();
+    return;
+  }
+  const pBtn = e.target.closest('#p-seg button');
+  if (pBtn) {
+    pN1 = pBtn.dataset.n1;
+    $$('#p-seg button').forEach(b => b.classList.toggle('active', b === pBtn));
+    renderP();
+    return;
+  }
+  const exBtn = e.target.closest('#ex-seg button');
+  if (exBtn) {
+    exLayer = exBtn.dataset.layer;
+    $$('#ex-seg button').forEach(b => b.classList.toggle('active', b === exBtn));
+    renderExamples();
+  }
+});
+
+/* ---------- Init ---------- */
+renderC();
+renderP();
+renderM();
+renderMapping();
+renderPoly();
+renderExamples();
+renderMatrix();
+initQuiz();
+
+if ('speechSynthesis' in window) {
+  window.speechSynthesis.onvoiceschanged = () => {};
+}
+
+const initial = (location.hash || '').replace('#', '');
+if (initial) {
+  const el = document.getElementById(initial);
+  if (el && el.classList.contains('panel')) {
+    activateTab(initial, false, false);
+  } else if (initial.startsWith('p-')) {
+    activateTab('p-layer', false, false);
+    setTimeout(() => { const card = document.getElementById(initial); if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+  }
+}
+</script>
+</body>
+</html>
