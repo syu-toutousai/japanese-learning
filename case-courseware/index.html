@@ -5625,7 +5625,7 @@ function openCaseModal(caseId, lang, text) {
   $('#case-modal-title').textContent = `${info.title} · ${num}`;
   $('#case-modal-origin').innerHTML = `<b>${esc(info.title)}</b> · 行列原文<br><span class="jp">${esc(text).replace(/ \| /g, '<br>')}</span>`;
   $('#case-modal-lang-intro').textContent = info.intro || '';
-  $('#case-modal-case').innerHTML = c.points.map(p => pointHTML(p)).join('');
+  $('#case-modal-case').innerHTML = `<p class="modal-label">C 层斜度 ${degreeText(c.oblique)}</p>${c.note ? `<p class="note">${esc(c.note)}</p>` : ''}` + c.points.map(p => pointHTML(p)).join('');
   $('#case-modal-speak').onclick = () => speak(c.points[0]?.example || '');
   const courseUrl = basicCourseUrl(lang, parseInt(num, 10) || 0, text);
   const courseLink = $('#case-modal-course');
