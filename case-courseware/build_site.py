@@ -58,6 +58,7 @@ for m in M_CASES:
     m_cases.append({
         'id': m['id'], 'name': m['name'], 'cn': M_CN.get(m['id'], ''),
         'note': m['note'],
+        'oblique': '—（非格）',
         'points': [{'form': f, 'example': e} for f, e in m['points']],
     })
 

@@ -363,6 +363,26 @@ table.matrix tr:nth-child(even) td:first-child{background:#f3f6fd}
     </table>
   </div>
 
+  <h3 style="margin:26px 0 10px">斜度——真の斜めさ（層とは別軸）</h3>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>斜度</th><th>関係</th><th>例</th></tr></thead>
+      <tbody>
+        <tr><td><b>0.00</b></td><td>直格（呼格、または呼格として機能する主格）</td><td>神よ／太郎！</td></tr>
+        <tr><td>0.25</td><td>主格（非呼格）</td><td>激しい雨が降っている。</td></tr>
+        <tr><td>0.50</td><td>対格・受格</td><td>職人が熱い鉄を打つ。</td></tr>
+        <tr><td>0.75</td><td>属格・部分格</td><td>私の辞書／ケーキの半分</td></tr>
+        <tr><td>1.00</td><td>与格・受益・道具・共同・施事</td><td>母に贈る／ペンで書く／同僚と帰る</td></tr>
+        <tr><td>1.25</td><td>空間・時間格</td><td>東京に住む／駅まで歩く／家を出る</td></tr>
+        <tr><td>1.50</td><td>抽象名詞格（変格・様格・比況・比較・欠格・分配など）</td><td>代表として／雪のように</td></tr>
+        <tr><td>1.75</td><td>談話・認知寄りの名詞格（立場・提題・依据・随伴・限度・経験者）</td><td>私にとって／象は／天気予報によると</td></tr>
+        <tr><td>2.00–2.75</td><td>命題格（P 層）</td><td>ために／のに／を契機に</td></tr>
+        <tr><td><b>—</b></td><td>認知層（M 層。格ではないため斜度は定義しない）</td><td>はずだ／べきだ／かもしれない</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note" style="margin-top:10px">斜度は「層（S0–S3）」とは別軸。層は存在論的段階（実体→関係名詞→命題→認知）、斜度は格関係の斜めさ。直格は呼格（および呼格として機能する主格）だけであり、主格・対格は核心格（項格）として斜度 &gt; 0 を持つ。M 層は格ではないので斜度を数値化しない。</p>
+
   <div class="callout">
     <h3>边界不是二分，而是连续体</h3>
     <p>原表并不是纯物的。C08 原因、C09 目的、C21 样格、C22 比况、C27 立场评价、C29 提题、C30 依据、C32 限度、C33 经验者—刺激源分裂，已经带有关系名词性（S1），是 P 层的桥头堡。因此，这份材料不是「物 vs 命题」的二元对立，而是「物 → 关系名词 → 命题 → 认知」的连续斜化。</p>
@@ -437,14 +457,14 @@ table.matrix tr:nth-child(even) td:first-child{background:#f3f6fd}
   <h3 style="margin:10px 0">C 层 → P 层</h3>
   <div class="table-wrap">
     <table class="data">
-      <thead><tr><th>C-ID</th><th>C 名</th><th>层</th><th>斜化度</th><th>对应 P</th><th>关系</th><th>备注</th></tr></thead>
+      <thead><tr><th>C-ID</th><th>C 名</th><th>层</th><th>斜度</th><th>对应 P</th><th>关系</th><th>备注</th></tr></thead>
       <tbody id="map-c-body"></tbody>
     </table>
   </div>
   <h3 style="margin:26px 0 10px">P 层 → C 层</h3>
   <div class="table-wrap">
     <table class="data">
-      <thead><tr><th>P-ID</th><th>命题格</th><th>对应 C</th><th>N1</th><th>备注</th></tr></thead>
+      <thead><tr><th>P-ID</th><th>命题格</th><th>对应 C</th><th>斜度</th><th>N1</th><th>备注</th></tr></thead>
       <tbody id="map-p-body"></tbody>
     </table>
   </div>
@@ -484,7 +504,7 @@ table.matrix tr:nth-child(even) td:first-child{background:#f3f6fd}
   </div>
   <div class="table-wrap">
     <table class="data">
-      <thead><tr><th>层</th><th>ID</th><th>分类</th><th>语法点</th><th>例句</th><th>朗读</th></tr></thead>
+      <thead><tr><th>层</th><th>ID</th><th>分类</th><th>语法点</th><th>例句</th><th>斜度</th><th>朗读</th></tr></thead>
       <tbody id="ex-body"></tbody>
     </table>
   </div>
@@ -513,7 +533,7 @@ table.matrix tr:nth-child(even) td:first-child{background:#f3f6fd}
   </div>
   <div class="callout">
     <h3>字母·数词 → C 层基础课程</h3>
-    <p>矩阵中只要是「用字母表示基数/序数」的单元格（希伯来字母、阿拉伯字母、阿拉伯字母数字、梵语数词、希腊语数词、爱奥尼亚字母数字、拉丁语数词、罗马数字），点击即可打开：<b>该语言系统的迷你基础课</b>（文字·数词说明＋原文朗读）＋<b>该行 C 层格知识点</b>（日语例句＋朗读）。现代阿拉伯数字列仅作索引，不链接。</p>
+    <p>矩阵中只要是「用字母表示基数/序数」的单元格（希伯来字母、阿拉伯字母、阿拉伯字母数字、梵语数词、希腊语数词、爱奥尼亚字母数字、拉丁语数词、罗马数字），点击即可打开：<b>该语言系统的基础课程</b>（外部链接：字母·数词入门音视频）＋<b>该行 C 层格知识点</b>（日语例句＋朗读）。现代阿拉伯数字列仅作索引，不链接。</p>
   </div>
   <div class="matrix-wrap">
     <table class="matrix" id="matrix-table"></table>
@@ -541,8 +561,8 @@ table.matrix tr:nth-child(even) td:first-child{background:#f3f6fd}
     <div class="modal-divider">C 層基礎課程 · 日本語の格</div>
     <div class="modal-case" id="case-modal-case"></div>
     <div class="modal-actions">
-      <button class="btn primary" id="case-modal-speak">🔊 朗读日语例句</button>
-      <button class="btn" id="case-modal-speak-origin">🔊 朗读矩阵原文</button>
+      <a class="btn primary" id="case-modal-course" href="#" target="_blank" rel="noopener">▶ 打开语言基础课程</a>
+      <button class="btn" id="case-modal-speak">🔊 朗读日语例句</button>
       <a class="btn" id="case-modal-link" href="#">打开完整 C 层卡片 →</a>
     </div>
   </div>
@@ -598,6 +618,11 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const escAttr = esc;
+function degreeText(v) {
+  if (v === null || v === undefined || v === '') return '—';
+  const n = Number(v);
+  return Number.isFinite(n) ? n.toFixed(2) : String(v);
+}
 
 function speak(text) {
   if (!('speechSynthesis' in window)) {
@@ -638,6 +663,77 @@ function relationLabel(pmap) {
   return '桥接';
 }
 
+const HEBREW_LETTER_VIDEOS = {
+  1: 'Njv3SsfLVEw', 2: 'qfcCp5bKUfE', 3: 'Yi5OWteelHc', 4: 'dQvGUQpD4Ww',
+  5: 'uKfMKf69I20', 6: 'tcmVTkfOj-Y', 7: 'dHphhL2oCRc', 8: '8fHNPNViTpM',
+  9: 'F-tdVSw259A', 10: 'HTXpAciuHTE', 11: 'TM2VJPG0NG8', 12: 'OnNKv5YElmY',
+  13: 'DVGONGGlSuM', 14: 'ruBxQZlUruE', 15: 'LLv2-jeEI3Q', 16: '8XzixYmtKYI',
+  17: 'BK6kOipwljw', 18: '-LI0RLf5IJA', 19: 'Bhs8fHGBiIY', 20: 'eQ-zrmirH-o',
+  21: 'YnmdKsrS8k8', 22: 'q81uyjNwUAk'
+};
+const ARABIC_LESSON_URLS = {
+  2: 'https://www.learnarabiconline.com/arabic-alphabet/2-letter-aleph/',
+  3: 'https://www.learnarabiconline.com/arabic-alphabet/3-letters-baa-taa-thaa/',
+  6: 'https://www.learnarabiconline.com/arabic-alphabet/6-letters-jeem-haa-khaa/',
+  8: 'https://www.learnarabiconline.com/arabic-alphabet/8-letters-daal-dhaal/',
+  9: 'https://www.learnarabiconline.com/arabic-alphabet/9-letters-raa-zeiy/',
+  11: 'https://www.learnarabiconline.com/arabic-alphabet/11-letters-seen-sheen/',
+  12: 'https://www.learnarabiconline.com/arabic-alphabet/12-letters-saad-daad/',
+  14: 'https://www.learnarabiconline.com/arabic-alphabet/14-letters-taa-zaa/',
+  15: 'https://www.learnarabiconline.com/arabic-alphabet/15-letters-ein-ghein/',
+  17: 'https://www.learnarabiconline.com/arabic-alphabet/17-letters-faa-qaaf-kaaf/',
+  18: 'https://www.learnarabiconline.com/arabic-alphabet/18-letters-laam-meem-noon/',
+  19: 'https://www.learnarabiconline.com/arabic-alphabet/19-rest-of-alphabet/'
+};
+const ARABIC_LESSON_BY_ROW = {
+  1: 2, 2: 3, 3: 6, 4: 8, 5: 6, 6: 19, 7: 9, 8: 6, 9: 14, 10: 19,
+  11: 17, 12: 18, 13: 18, 14: 18, 15: 11, 16: 15, 17: 17, 18: 12,
+  19: 17, 20: 9, 21: 11, 22: 3, 23: 3, 24: 6, 25: 8, 26: 12, 27: 14, 28: 15
+};
+const GREEK_LETTER_PAGES = {
+  'α': 'alpha', 'β': 'beta', 'γ': 'gamma', 'δ': 'delta', 'ε': 'epsilon',
+  'ζ': 'zeta', 'η': 'eta', 'θ': 'theta', 'ι': 'iota', 'κ': 'kappa',
+  'λ': 'lambda', 'μ': 'mu', 'ν': 'nu', 'ξ': 'xi', 'ο': 'omicron',
+  'π': 'pi', 'ρ': 'ro', 'σ': 'sigma', 'τ': 'tau', 'υ': 'upsilon',
+  'φ': 'phi', 'χ': 'chi', 'ψ': 'psi', 'ω': 'omega'
+};
+const COURSE_URLS = {
+  hebrewIntro: 'https://www.youtube.com/watch?v=rdrtLMYGRSI&t=14s',
+  hebrewGematria: 'https://www.youtube.com/watch?v=rdrtLMYGRSI&t=329s',
+  arabicNumbers: 'https://www.learnarabiconline.com/arabic-numbers/',
+  sanskritNumbers: 'https://www.youtube.com/watch?v=4G4hC16gv5M',
+  greekNumbers: 'https://www.youtube.com/watch?v=3X2VVtfMvW4',
+  latinNumbers: 'https://www.youtube.com/watch?v=8sY8ykRXAZs',
+  romanNumerals: 'https://www.youtube.com/watch?v=P_qD1GJ1dR8'
+};
+
+function basicCourseUrl(lang, num, text) {
+  if (lang === '希伯来文字母与数词') {
+    if (num === 0) return COURSE_URLS.hebrewIntro;
+    if (num >= 1 && num <= 22) return `https://www.youtube.com/watch?v=${HEBREW_LETTER_VIDEOS[num]}`;
+    if (num >= 23 && num <= 27) {
+      const map = { 23: 11, 24: 13, 25: 14, 26: 17, 27: 18 };
+      return `https://www.youtube.com/watch?v=${HEBREW_LETTER_VIDEOS[map[num]]}`;
+    }
+    return COURSE_URLS.hebrewGematria;
+  }
+  if (lang === '阿拉伯语字母') {
+    const lesson = ARABIC_LESSON_BY_ROW[num];
+    return lesson ? ARABIC_LESSON_URLS[lesson] : 'https://www.learnarabiconline.com/arabic-alphabet/';
+  }
+  if (lang === '阿拉伯字母数字') return COURSE_URLS.arabicNumbers;
+  if (lang === '梵语数词') return COURSE_URLS.sanskritNumbers;
+  if (lang === '古希腊语数词') return COURSE_URLS.greekNumbers;
+  if (lang === '古希腊爱奥尼亚字母数字') {
+    const first = String(text).trim().charAt(0);
+    const page = GREEK_LETTER_PAGES[first];
+    return page ? `https://www.greek-language.com/${page}.html` : 'https://www.greek-language.com/Alphabet.html';
+  }
+  if (lang === '拉丁语数词') return COURSE_URLS.latinNumbers;
+  if (lang === '古典罗马数字') return COURSE_URLS.romanNumerals;
+  return '';
+}
+
 /* ---------- C layer ---------- */
 let cLayerFilter = 'all';
 function renderC() {
@@ -660,7 +756,7 @@ function renderC() {
         <span class="case-id">${esc(c.id)}</span>
         <h3>${esc(c.name)}</h3>
         <span class="badge c">${esc(c.layer)}</span>
-        <span class="badge">斜化度 ${esc(c.oblique)}</span>
+        <span class="badge">斜度 ${degreeText(c.oblique)}</span>
         ${pBadge}
       </div>
       ${c.note ? `<p class="note">${esc(c.note)}</p>` : ''}
@@ -691,7 +787,7 @@ function renderP() {
         <h3>${esc(p.name)} <small>${esc(p.cn || '')}</small></h3>
         <span class="badge n1 n1-${esc(p.n1)}">N1 ${esc(p.n1)}</span>
         <span class="badge p">↔ ${esc(p.c)}</span>
-        <span class="badge">斜化度 ${esc(p.oblique)}</span>
+        <span class="badge">斜度 ${degreeText(p.oblique)}</span>
       </div>
       <p class="def">${esc(p.definition)}</p>
       <div class="meta"><span>接续：${esc(p.connection)}</span><span>古典：${esc(p.classical)}</span></div>
@@ -719,6 +815,7 @@ function renderM() {
         <span class="case-id">${esc(m.id)}</span>
         <h3>${esc(m.name)} <small>${esc(m.cn || '')}</small></h3>
         <span class="badge m">S3 认知格</span>
+        <span class="badge">斜度 —（非格）</span>
         <span class="badge">主观度 1.0</span>
       </div>
       ${m.note ? `<p class="note">${esc(m.note)}</p>` : ''}
@@ -733,13 +830,13 @@ function renderMapping() {
   const pb = $('#map-p-body');
   if (cb) {
     cb.innerHTML = DATA.cCases.map(c => `<tr>
-      <td>${esc(c.id)}</td><td>${esc(c.name)}</td><td>${esc(c.layer)}</td><td>${esc(c.oblique)}</td>
+      <td>${esc(c.id)}</td><td>${esc(c.name)}</td><td>${esc(c.layer)}</td><td>${degreeText(c.oblique)}</td>
       <td>${esc(c.pMap)}</td><td>${esc(relationLabel(c.pMap))}</td><td>${esc(c.note)}</td>
     </tr>`).join('');
   }
   if (pb) {
     pb.innerHTML = DATA.pCases.map(p => `<tr>
-      <td>${esc(p.id)}</td><td>${esc(p.name)}</td><td>${esc(p.c)}</td><td>${esc(p.n1)}</td><td>${esc(p.note)}</td>
+      <td>${esc(p.id)}</td><td>${esc(p.name)}</td><td>${esc(p.c)}</td><td>${degreeText(p.oblique)}</td><td>${esc(p.n1)}</td><td>${esc(p.note)}</td>
     </tr>`).join('');
   }
 }
@@ -771,6 +868,7 @@ function renderExamples() {
     <td>${esc(p.id)}</td><td>${esc(p.category)}</td>
     <td><b>${esc(p.form)}</b></td>
     <td class="jp">${esc(p.example)}</td>
+    <td>${degreeText(p.oblique)}</td>
     <td><button class="speak" data-speak="${escAttr(p.example)}" title="朗读例句" aria-label="朗读例句">🔊</button></td>
   </tr>`).join('');
 }
@@ -844,10 +942,14 @@ function openCaseModal(caseId, lang, text) {
   $('#case-modal-lang-intro').textContent = info.intro || '';
   $('#case-modal-case').innerHTML = c.points.map(p => pointHTML(p)).join('');
   $('#case-modal-speak').onclick = () => speak(c.points[0]?.example || '');
-  $('#case-modal-speak-origin').onclick = () => {
-    const clean = String(text).replace(/ \| /g, '。').replace(/ \/ /g, '。');
-    speakWithLang(clean, info.tts || 'ja-JP');
-  };
+  const courseUrl = basicCourseUrl(lang, parseInt(num, 10) || 0, text);
+  const courseLink = $('#case-modal-course');
+  if (courseUrl) {
+    courseLink.href = courseUrl;
+    courseLink.style.display = '';
+  } else {
+    courseLink.style.display = 'none';
+  }
   $('#case-modal-link').onclick = (e) => {
     e.preventDefault();
     closeCaseModal();

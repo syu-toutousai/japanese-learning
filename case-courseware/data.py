@@ -583,6 +583,25 @@ C_NAMES = {
 }
 
 
+C_OBLIQUE = {
+ 0: 0.00, 1: 0.25, 2: 0.50, 3: 0.75, 4: 1.00, 5: 1.00, 6: 1.00, 7: 1.00,
+ 8: 1.50, 9: 1.50, 10: 1.00, 11: 1.25, 12: 1.25, 13: 1.25, 14: 1.25, 15: 1.25,
+ 16: 1.25, 17: 1.25, 18: 1.25, 19: 1.25, 20: 1.50, 21: 1.50, 22: 1.50, 23: 1.50,
+ 24: 0.75, 25: 1.50, 26: 1.50, 27: 1.75, 28: 1.50, 29: 1.75, 30: 1.75, 31: 1.75,
+ 32: 1.75, 33: 1.75,
+}
+
+P_OBLIQUE = {
+ 'P01': 2.50, 'P02': 2.50, 'P03': 2.50, 'P04': 2.50, 'P05': 2.50, 'P06': 2.50,
+ 'P07': 2.25, 'P08': 2.25, 'P09': 2.25, 'P10': 2.25, 'P11': 2.25, 'P12': 2.25,
+ 'P13': 2.75, 'P14': 2.00, 'P15': 2.00, 'P16': 2.50, 'P17': 2.00, 'P18': 2.25,
+ 'P19': 2.00, 'P20': 2.25, 'P21': 2.50, 'P22': 2.50, 'P23': 2.00, 'P24': 2.50,
+}
+
+for _p in P_CASES:
+    if _p["id"] in P_OBLIQUE:
+        _p["oblique"] = P_OBLIQUE[_p["id"]]
+
 def all_points():
     """Flatten all C/P/M points."""
     out = []
@@ -591,18 +610,21 @@ def all_points():
             out.append({
                 "layer": "C", "id": f"C{cid:02d}", "category": C_NAMES[cid],
                 "form": form, "example": example,
+                "oblique": C_OBLIQUE.get(cid, 0.0),
             })
     for p in P_CASES:
         for form, example in p["points"]:
             out.append({
                 "layer": "P", "id": p["id"], "category": p["name"],
                 "form": form, "example": example,
+                "oblique": p.get("oblique", 2.0),
             })
     for m in M_CASES:
         for form, example in m["points"]:
             out.append({
                 "layer": "M", "id": m["id"], "category": m["name"],
                 "form": form, "example": example,
+                "oblique": "—（非格）",
             })
     return out
 
@@ -625,7 +647,7 @@ if __name__ == "__main__":
 
 
 C_META = {0: ('S0 実体格', 0.0, '—', '発話行為層（呼びかけ）。格ではないがC層の起点。'),
- 1: ('S0 実体格', 0.0, '—', '述語の主体。命題のSubject。'),
+ 1: ('S0 実体格', 0.25, '—', '述語の主体。呼格用法なら斜度0.00；が標示の主格は0.25。'),
  2: ('S0 実体格', 0.0, '—', '直接対象。'),
  3: ('S0 実体格', 0.5, '—', '所属。名詞化の「の」はP層への橋。'),
  4: ('S0 実体格', 0.0, 'P14', '受け手・対象。'),
@@ -658,3 +680,9 @@ C_META = {0: ('S0 実体格', 0.0, '—', '発話行為層（呼びかけ）。�
  31: ('S1 関係名詞格', 1.0, 'P07', '付帯状態。'),
  32: ('S1 関係名詞格', 1.0, 'P18/P21', '限界・程度。'),
  33: ('S1 関係名詞格', 1.5, 'M（認知層）', '経験者—刺激源。認知層への橋。')}
+
+
+# --- true obliqueness overrides (0 = direct address / vocative only) ---
+for _cid, _v in C_OBLIQUE.items():
+    _layer, _old, _pmap, _note = C_META[_cid]
+    C_META[_cid] = (_layer, _v, _pmap, _note)
