@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>日语格位与命题斜格 · 完整课件</title>
 <meta name="description" content="从物与人的实体格，到命题斜格，再到认知格的日语语法课件。34 个实体格、24 个命题格、12 个认知功能，255 个语法点，一点一例句。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Egyptian+Hieroglyphs&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f5f7fb; --card:#ffffff; --ink:#1c2333; --sub:#5b6478; --line:#e4e7f0;
@@ -177,6 +180,7 @@ table.matrix tr:nth-child(even) td:first-child{background:#f3f6fd}
 .matrix-link:hover{background:#eef2ff;color:var(--acc-dark);text-decoration:none}
 .matrix-link:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
 .matrix-play{float:right;font-size:10px;color:var(--acc);opacity:.65;margin-left:6px}
+.egyptian{font-family:"Noto Sans Egyptian Hieroglyphs","Noto Sans CJK JP",sans-serif;font-size:1.15em;line-height:1.5}
 .modal-backdrop{position:fixed;inset:0;background:rgba(12,18,40,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:100;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .modal-backdrop[hidden]{display:none}
 .modal{background:#fff;border-radius:20px;max-width:780px;width:100%;max-height:86vh;overflow:auto;padding:26px;box-shadow:0 30px 80px rgba(0,0,0,.35);position:relative}
@@ -533,7 +537,7 @@ table.matrix tr:nth-child(even) td:first-child{background:#f3f6fd}
   </div>
   <div class="callout">
     <h3>字母·数词 → C 层基础课程</h3>
-    <p>矩阵中只要是「用字母表示基数/序数」的单元格（希伯来字母、阿拉伯字母、阿拉伯字母数字、梵语数词、希腊语数词、爱奥尼亚字母数字、拉丁语数词、罗马数字），点击即可打开：<b>该语言系统的基础课程</b>（外部链接：字母·数词入门音视频）＋<b>该行 C 层格知识点</b>（日语例句＋朗读）。现代阿拉伯数字列仅作索引，不链接。</p>
+    <p>矩阵中只要是「用字母/数字符号表示基数/序数」的单元格（希伯来字母、阿拉伯字母、阿拉伯字母数字、梵语数词、希腊语数词、爱奥尼亚字母数字、拉丁语数词、罗马数字、埃及圣书体、甲骨文），点击即可打开：<b>该语言系统的基础课程</b>（外部链接：字母·数词入门音视频）＋<b>该行 C 层格知识点</b>（日语例句＋朗读）。现代阿拉伯数字列仅作索引，不链接。</p>
   </div>
   <div class="matrix-wrap">
     <table class="matrix" id="matrix-table"></table>
@@ -562,6 +566,7 @@ table.matrix tr:nth-child(even) td:first-child{background:#f3f6fd}
     <div class="modal-case" id="case-modal-case"></div>
     <div class="modal-actions">
       <a class="btn primary" id="case-modal-course" href="#" target="_blank" rel="noopener">▶ 打开语言基础课程</a>
+      <a class="btn" id="case-modal-course2" href="#" target="_blank" rel="noopener" style="display:none">▶ 补充教程</a>
       <button class="btn" id="case-modal-speak">🔊 朗读日语例句</button>
       <a class="btn" id="case-modal-link" href="#">打开完整 C 层卡片 →</a>
     </div>
@@ -4707,7 +4712,9 @@ const DATA = {
    "nihil / nūllus",
    "(无独立符号 / 中世纪用 N 记 nulla)",
    "Ὦ Θεέ, ὁδήγησον ἡμᾶς. (Ō Theé, hodḗgēson hēmâs.)",
-   "Ō Deus, dūc nōs."
+   "Ō Deus, dūc nōs.",
+   "—（零の記号なし）",
+   "無（甲骨文に零なし）"
   ],
   [
    1,
@@ -4723,7 +4730,9 @@ const DATA = {
    "ūnus / prīmus",
    "I",
    "Πολὺς ὄμβρος καταφέρεται. (Polùs ómbros kataphéretai.)",
-   "Gravis imber cadit."
+   "Gravis imber cadit.",
+   "𓏺（一画×1）",
+   "一"
   ],
   [
    2,
@@ -4739,7 +4748,9 @@ const DATA = {
    "duo / secundus",
    "II",
    "Ὁ χαλκεὺς θερμὸν σίδηρον τύπτει. (Ho chalkeùs thermòn sídēron túptei.)",
-   "Faber ferrum calidum cudit."
+   "Faber ferrum calidum cudit.",
+   "𓏺𓏺（一画×2）",
+   "二"
   ],
   [
    3,
@@ -4755,7 +4766,9 @@ const DATA = {
    "trēs / tertius",
    "III",
    "Τοῦτό ἐστι τὸ παλαιὸν λεξικόν μου. (Toûtó esti tò palaiòn lexikón mou.)",
-   "Hoc est antīquum lexīcon meum."
+   "Hoc est antīquum lexīcon meum.",
+   "𓏺𓏺𓏺（一画×3）",
+   "三"
   ],
   [
    4,
@@ -4771,7 +4784,9 @@ const DATA = {
    "quattuor / quārtus",
    "IV",
    "Τῷ φίλῳ ἐπιστολὴν ἔπεμψα. (Tôi phílōi epistolḕn épempsa.)",
-   "Amīcō epistulam mīsī."
+   "Amīcō epistulam mīsī.",
+   "𓏺𓏺𓏺𓏺（一画×4）",
+   "四"
   ],
   [
    5,
@@ -4787,7 +4802,9 @@ const DATA = {
    "quīnque / quīntus",
    "V",
    "Τῇ μητρὶ ἄνθη ἐπριάμην. (Têi mētrì ánthē epriámēn.)",
-   "Mātrī flōrēs ēmī."
+   "Mātrī flōrēs ēmī.",
+   "𓏺𓏺𓏺𓏺𓏺（一画×5）",
+   "五"
   ],
   [
    6,
@@ -4803,7 +4820,9 @@ const DATA = {
    "sex / sextus",
    "VI",
    "Καλάμῳ τὸ ὄνομα γράφω. (Kalámōi tò ónoma gráphō.)",
-   "Calamō nōmen scrībō."
+   "Calamō nōmen scrībō.",
+   "𓏺𓏺𓏺𓏺𓏺𓏺（一画×6）",
+   "六"
   ],
   [
    7,
@@ -4819,7 +4838,9 @@ const DATA = {
    "septem / septimus",
    "VII",
    "Σὺν τῷ συνεργῷ ἐπανέρχομαι. (Sùn tôi sunergôi epanérchomai.)",
-   "Cum collēgā redeō."
+   "Cum collēgā redeō.",
+   "𓏺𓏺𓏺𓏺𓏺𓏺𓏺（一画×7）",
+   "七"
   ],
   [
    8,
@@ -4835,7 +4856,9 @@ const DATA = {
    "octō / octāvus",
    "VIII",
    "Ὑπὸ τῆς θυέλλης τὸ παλαιὸν δένδρον ἔπεσεν. (Hupò tês thuéllēs tò palaiòn déndron épesen.)",
-   "Turbinis vī antīqua arbor cecidit."
+   "Turbinis vī antīqua arbor cecidit.",
+   "𓏺𓏺𓏺𓏺𓏺𓏺𓏺𓏺（一画×8）",
+   "八"
   ],
   [
    9,
@@ -4851,7 +4874,9 @@ const DATA = {
    "novem / nōnus",
    "IX",
    "Ἕνεκα τῆς εὐτυχίας σπουδάζω. (Héneka tês eutuchías spoudázō.)",
-   "Successūs causā labōrō."
+   "Successūs causā labōrō.",
+   "𓏺𓏺𓏺𓏺𓏺𓏺𓏺𓏺𓏺（一画×9）",
+   "九"
   ],
   [
    10,
@@ -4867,7 +4892,9 @@ const DATA = {
    "decem / decimus",
    "X",
    "Ὑπὸ τοῦ διδασκάλου ἐπῃνέθην. (Hupò toû didaskálou epēinéthēn.)",
-   "Ā magistrō laudātus sum."
+   "Ā magistrō laudātus sum.",
+   "𓎆（踵骨×1）",
+   "十"
   ],
   [
    11,
@@ -4883,7 +4910,9 @@ const DATA = {
    "ūndecim / ūndecimus",
    "XI",
    "Ἐπὶ τῆς τραπέζης βιβλίον ἐστίν. (Epì tês trapézēs biblíon estín.)",
-   "In mēnsā liber est."
+   "In mēnsā liber est.",
+   "𓎆𓏺（踵骨×1＋一画×1）",
+   "十一"
   ],
   [
    12,
@@ -4899,7 +4928,9 @@ const DATA = {
    "duodecim / duodecimus",
    "XII",
    "Ἐν τῇ βιβλιοθήκῃ ἱστορίαν μανθάνω. (En têi bibliothḗkēi historían manthánō.)",
-   "In bibliothēcā historiam discō."
+   "In bibliothēcā historiam discō.",
+   "𓎆𓏺𓏺（踵骨×1＋一画×2）",
+   "十二"
   ],
   [
    13,
@@ -4915,7 +4946,9 @@ const DATA = {
    "tredecim / tertius decimus",
    "XIII",
    "Πρωῒ ἐκ τῆς οἰκίας ἐξέρχομαι. (Prōῒ ek tês oikías exérchomai.)",
-   "Māne domō exeō."
+   "Māne domō exeō.",
+   "𓎆𓏺𓏺𓏺（踵骨×1＋一画×3）",
+   "十三"
   ],
   [
    14,
@@ -4931,7 +4964,9 @@ const DATA = {
    "quattuordecim / quārtus decimus",
    "XIV",
    "Ἡ ναῦς πρὸς ἕω ἔπλευσεν. (Hē naûs pròs héō épleusen.)",
-   "Nāvis ad orientem nāvigāvit."
+   "Nāvis ad orientem nāvigāvit.",
+   "𓎆𓏺𓏺𓏺𓏺（踵骨×1＋一画×4）",
+   "十四"
   ],
   [
    15,
@@ -4947,7 +4982,9 @@ const DATA = {
    "quīndecim / quīntus decimus",
    "XV",
    "Ἡσυχῇ εἰς τὸ δωμάτιον εἰσέρχομαι. (Hēsuchêi eis tò dōmátion eisérchomai.)",
-   "Quietē in cubiculum intrō."
+   "Quietē in cubiculum intrō.",
+   "𓎆𓏺𓏺𓏺𓏺𓏺（踵骨×1＋一画×5）",
+   "十五"
   ],
   [
    16,
@@ -4963,7 +5000,9 @@ const DATA = {
    "sēdecim / sextus decimus",
    "XVI",
    "Πρὸς τῷ λευκῷ τοίχῳ πρόγραμμα κολλῶ. (Pròs tôi leukôi toíchōi prógramma kollô.)",
-   "Ad album parietem tabellam affīgō."
+   "Ad album parietem tabellam affīgō.",
+   "𓎆𓏺𓏺𓏺𓏺𓏺𓏺（踵骨×1＋一画×6）",
+   "十六"
   ],
   [
    17,
@@ -4979,7 +5018,9 @@ const DATA = {
    "septendecim / septimus decimus",
    "XVII",
    "Ὑπὸ τῆς γεφύρας ποταμὸς ῥεῖ. (Hupò tês gephúras potamòs rheî.)",
-   "Sub ponte flūmen fluit."
+   "Sub ponte flūmen fluit.",
+   "𓎆𓏺𓏺𓏺𓏺𓏺𓏺𓏺（踵骨×1＋一画×7）",
+   "十七"
   ],
   [
    18,
@@ -4995,7 +5036,9 @@ const DATA = {
    "duodēvīgintī / duodēvīcēsimus",
    "XVIII",
    "Ὄρνις διὰ τοῦ οὐρανοῦ πέτεται. (Órnis dià toû ouranoû pétetai.)",
-   "Avis per caelum volat."
+   "Avis per caelum volat.",
+   "𓎆𓏺𓏺𓏺𓏺𓏺𓏺𓏺𓏺（踵骨×1＋一画×8）",
+   "十八"
   ],
   [
    19,
@@ -5011,7 +5054,9 @@ const DATA = {
    "ūndēvīgintī / ūndēvīcēsimus",
    "XIX",
    "Μέχρι τοῦ σταθμοῦ τρέχω. (Méchri toû stathmoû tréchō.)",
-   "Usque ad statiōnem currō."
+   "Usque ad statiōnem currō.",
+   "𓎆𓏺𓏺𓏺𓏺𓏺𓏺𓏺𓏺𓏺（踵骨×1＋一画×9）",
+   "十九"
   ],
   [
    20,
@@ -5027,7 +5072,9 @@ const DATA = {
    "vīgintī / vīcēsimus",
    "XX",
    "Ὁ κρύσταλλος τηκόμενος εἰς ὕδωρ μεταβάλλει. (Ho krústallos tēkómenos eis húdōr metabállei.)",
-   "Glaciēs liquēfacta in aquam mūtātur."
+   "Glaciēs liquēfacta in aquam mūtātur.",
+   "𓎆𓎆（踵骨×2）",
+   "二十"
   ],
   [
    21,
@@ -5043,7 +5090,9 @@ const DATA = {
    "vīgintī ūnus / vīcēsimus prīmus",
    "XXI",
    "Ὡς πρεσβευτὴς τῇ βουλῇ πάρειμι. (Hōs presbeutḕs têi boulêi páreimi.)",
-   "Prō lēgātō conciliō adsum."
+   "Prō lēgātō conciliō adsum.",
+   "𓎆𓎆𓏺（踵骨×2＋一画×1）",
+   "二十一"
   ],
   [
    22,
@@ -5059,7 +5108,9 @@ const DATA = {
    "vīgintī duo / vīcēsimus secundus",
    "XXII",
    "Λευκὸς ὥσπερ χιών ἐστιν. (Leukòs hṓsper chiṓn estin.)",
-   "Candidus tamquam nix est."
+   "Candidus tamquam nix est.",
+   "𓎆𓎆𓏺𓏺（踵骨×2＋一画×2）",
+   "二十二"
   ],
   [
    23,
@@ -5075,7 +5126,9 @@ const DATA = {
    "vīgintī trēs / vīcēsimus tertius",
    "XXIII",
    "Σήμερον πολὺ θερμότερόν ἐστι τῆς χθές. (Sḗmeron polù thermóterón esti tês chthés.)",
-   "Hodiē multō calidius est quam herī."
+   "Hodiē multō calidius est quam herī.",
+   "𓎆𓎆𓏺𓏺𓏺（踵骨×2＋一画×3）",
+   "二十三"
   ],
   [
    24,
@@ -5091,7 +5144,9 @@ const DATA = {
    "vīgintī quattuor / vīcēsimus quārtus",
    "XXIV",
    "Τοῦ πλακοῦντος τὸ ἥμισυ ἔφαγον. (Toû plakoûntos tò hḗmisu éphagon.)",
-   "Placentae dīmidium ēdī."
+   "Placentae dīmidium ēdī.",
+   "𓎆𓎆𓏺𓏺𓏺𓏺（踵骨×2＋一画×4）",
+   "二十四"
   ],
   [
    25,
@@ -5107,7 +5162,9 @@ const DATA = {
    "vīgintī quīnque / vīcēsimus quīntus",
    "XXV",
    "Πλὴν τῆς Κυριακῆς καθ' ἑκάστην ἡμέραν ἐργάζομαι. (Plḕn tês Kuriakês kath' hekástēn hēméran ergázomai.)",
-   "Praeter diem Dominicum cotīdiē labōrō."
+   "Praeter diem Dominicum cotīdiē labōrō.",
+   "𓎆𓎆𓏺𓏺𓏺𓏺𓏺（踵骨×2＋一画×5）",
+   "二十五"
   ],
   [
    26,
@@ -5123,7 +5180,9 @@ const DATA = {
    "vīgintī sex / vīcēsimus sextus",
    "XXVI",
    "Ἑκάστῳ ἀνὰ δύο μῆλα νέμω. (Hekástōi anà dúo mêla némō.)",
-   "Singulīs bīna māla distribuō."
+   "Singulīs bīna māla distribuō.",
+   "𓎆𓎆𓏺𓏺𓏺𓏺𓏺𓏺（踵骨×2＋一画×6）",
+   "二十六"
   ],
   [
    27,
@@ -5139,7 +5198,9 @@ const DATA = {
    "vīgintī septem / vīcēsimus septimus",
    "XXVII",
    "Ἐμοὶ ὁ χρόνος ζωή ἐστιν. (Emoì ho chrónos zōḗ estin.)",
-   "Mihi tempus vīta est."
+   "Mihi tempus vīta est.",
+   "𓎆𓎆𓏺𓏺𓏺𓏺𓏺𓏺𓏺（踵骨×2＋一画×7）",
+   "二十七"
   ],
   [
    28,
@@ -5155,7 +5216,9 @@ const DATA = {
    "duodētrīgintā / duodētrīcēsimus",
    "XXVIII",
    "Ἀντὶ τοῦ ἄρχοντος προσαγορεύω. (Antì toû árchontos prosagoreúō.)",
-   "Prō praefectō salūtō."
+   "Prō praefectō salūtō.",
+   "𓎆𓎆𓏺𓏺𓏺𓏺𓏺𓏺𓏺𓏺（踵骨×2＋一画×8）",
+   "二十八"
   ],
   [
    29,
@@ -5171,7 +5234,9 @@ const DATA = {
    "ūndētrīgintā / ūndētrīcēsimus",
    "XXIX",
    "Ὁ μὲν ἐλέφας μακρὰν ἔχει τὴν ῥῖνα. (Ho mèn eléphas makràn échei tḕn rhîna.)",
-   "Quod ad elephantum attinet, longum nāsum habet."
+   "Quod ad elephantum attinet, longum nāsum habet.",
+   "𓎆𓎆𓏺𓏺𓏺𓏺𓏺𓏺𓏺𓏺𓏺（踵骨×2＋一画×9）",
+   "二十九"
   ],
   [
    30,
@@ -5187,7 +5252,9 @@ const DATA = {
    "trīgintā / trīcēsimus",
    "XXX",
    "Κατὰ τὴν πρόγνωσιν αὔριον ὕσει. (Katà tḕn prógnōsin aúrion húsei.)",
-   "Secundum praesāgium crās pluet."
+   "Secundum praesāgium crās pluet.",
+   "𓎆𓎆𓎆（踵骨×3）",
+   "三十"
   ],
   [
    31,
@@ -5203,7 +5270,9 @@ const DATA = {
    "trīgintā ūnus / trīcēsimus prīmus",
    "XXXI",
    "Ὑποδεδεμένος εἰς τὸ δωμάτιον εἰσέρχεται. (Hupodedeménos eis tò dōmátion eisérchetai.)",
-   "Calceātus in cubiculum intrat."
+   "Calceātus in cubiculum intrat.",
+   "𓎆𓎆𓎆𓏺（踵骨×3＋一画×1）",
+   "三十一"
   ],
   [
    32,
@@ -5219,7 +5288,9 @@ const DATA = {
    "trīgintā duo / trīcēsimus secundus",
    "XXXII",
    "Ὕδωρ μόνον πίνει. (Húdōr mónon pínei.)",
-   "Aquam tantum bibit."
+   "Aquam tantum bibit.",
+   "𓎆𓎆𓎆𓏺𓏺（踵骨×3＋一画×2）",
+   "三十二"
   ],
   [
    33,
@@ -5235,7 +5306,9 @@ const DATA = {
    "trīgintā trēs / trīcēsimus tertius",
    "XXXIII",
    "Ἐμοὶ ἡ γνώμη αὐτοῦ σαφής ἐστιν. (Emoì hē gnṓmē autoû saphḗs estin.)",
-   "Mihi animus eius bene nōtus est."
+   "Mihi animus eius bene nōtus est.",
+   "𓎆𓎆𓎆𓏺𓏺𓏺（踵骨×3＋一画×3）",
+   "三十三"
   ]
  ],
  "matrixHeaders": [
@@ -5252,7 +5325,9 @@ const DATA = {
   "拉丁语数词(基/序)",
   "古典罗马数字",
   "古希腊语语义对应例句",
-  "拉丁语语义对应例句"
+  "拉丁语语义对应例句",
+  "埃及圣书体文字·数词 (Egyptian hieroglyphs)",
+  "甲骨文数字 (Oracle Bone Script)"
  ]
 };
 const C_BY_ID = Object.fromEntries(DATA.cCases.map(c => [c.id, c]));
@@ -5296,6 +5371,22 @@ const LANG_INFO = {
     title: 'ローマ数字',
     intro: 'I, V, X, L, C, D, M の字母で表す古典ローマ数字。',
     tts: 'it-IT',
+  },
+  '埃及圣书体文字·数词': {
+    title: 'エジプト聖刻文字と数詞',
+    intro: 'ヒエログリフの十進加法式。1=一画、10=踵骨、100=巻紐、1000=蓮、10,000=指、100,000=蛙、1,000,000=神。0は記号なし。',
+    course: 'https://www.youtube.com/watch?v=EQgKDYMQDw4',
+    courseLabel: '▶ 数字教程',
+    course2: 'https://www.youtube.com/watch?v=xuv7JRAmc7M',
+    course2Label: '▶ 字母教程',
+  },
+  '甲骨文数字': {
+    title: '甲骨文数字',
+    intro: '甲骨文の数字は一・二・三・四・五・六・七・八・九・十を基にした漢字系。0は記号なし。ここでは現行字で表示し、甲骨文字形は教程を参照。',
+    course: 'https://www.youtube.com/watch?v=XXw878JNNLA',
+    courseLabel: '▶ 数字教程',
+    course2: 'https://www.youtube.com/watch?v=RdTmjsKFNYo',
+    course2Label: '▶ 甲骨文入門',
   },
 };
 
@@ -5416,6 +5507,8 @@ function basicCourseUrl(lang, num, text) {
   }
   if (lang === '拉丁语数词') return COURSE_URLS.latinNumbers;
   if (lang === '古典罗马数字') return COURSE_URLS.romanNumerals;
+  if (lang === '埃及圣书体文字·数词') return 'https://www.youtube.com/watch?v=EQgKDYMQDw4';
+  if (lang === '甲骨文数字') return 'https://www.youtube.com/watch?v=XXw878JNNLA';
   return '';
 }
 
@@ -5559,7 +5652,7 @@ function renderExamples() {
 }
 
 /* ---------- Matrix ---------- */
-const LETTER_COLS = new Set([4, 5, 6, 7, 8, 9, 10, 11]);
+const LETTER_COLS = new Set([4, 5, 6, 7, 8, 9, 10, 11, 14, 15]);
 const LANG_BY_COL = {
   4: '希伯来文字母与数词',
   5: '阿拉伯语字母',
@@ -5569,6 +5662,8 @@ const LANG_BY_COL = {
   9: '古希腊爱奥尼亚字母数字',
   10: '拉丁语数词',
   11: '古典罗马数字',
+  14: '埃及圣书体文字·数词',
+  15: '甲骨文数字',
 };
 
 function renderMatrix() {
@@ -5580,10 +5675,12 @@ function renderMatrix() {
     const cname = DATA.cCases[i]?.name || '';
     return `<tr>${row.map((cell, j) => {
       const text = cell == null ? '' : String(cell);
+      const inner = esc(text).replace(/ \| /g, '<br>');
+      const rendered = j === 14 ? `<span class="egyptian">${inner}</span>` : inner;
       if (LETTER_COLS.has(j) && text) {
-        return `<td><a class="matrix-link" href="#c-${cid}" data-case="${cid}" data-lang="${escAttr(LANG_BY_COL[j] || '')}" data-text="${escAttr(text)}" title="打开 C 层基础课程：${cid} ${escAttr(cname)}">${esc(text).replace(/ \| /g, '<br>')}<span class="matrix-play">▶</span></a></td>`;
+        return `<td><a class="matrix-link" href="#c-${cid}" data-case="${cid}" data-lang="${escAttr(LANG_BY_COL[j] || '')}" data-text="${escAttr(text)}" title="打开 C 层基础课程：${cid} ${escAttr(cname)}">${rendered}<span class="matrix-play">▶</span></a></td>`;
       }
-      return `<td>${esc(text).replace(/ \| /g, '<br>')}</td>`;
+      return `<td>${rendered}</td>`;
     }).join('')}</tr>`;
   }).join('');
   table.innerHTML = head + `<tbody>${rows}</tbody>`;
@@ -5627,13 +5724,22 @@ function openCaseModal(caseId, lang, text) {
   $('#case-modal-lang-intro').textContent = info.intro || '';
   $('#case-modal-case').innerHTML = `<p class="modal-label">C 层斜度 ${degreeText(c.oblique)}</p>${c.note ? `<p class="note">${esc(c.note)}</p>` : ''}` + c.points.map(p => pointHTML(p)).join('');
   $('#case-modal-speak').onclick = () => speak(c.points[0]?.example || '');
-  const courseUrl = basicCourseUrl(lang, parseInt(num, 10) || 0, text);
+  const courseUrl = info.course || basicCourseUrl(lang, parseInt(num, 10) || 0, text);
   const courseLink = $('#case-modal-course');
   if (courseUrl) {
     courseLink.href = courseUrl;
+    courseLink.textContent = info.courseLabel || '▶ 打开语言基础课程';
     courseLink.style.display = '';
   } else {
     courseLink.style.display = 'none';
+  }
+  const course2Link = $('#case-modal-course2');
+  if (info.course2) {
+    course2Link.href = info.course2;
+    course2Link.textContent = info.course2Label || '▶ 补充教程';
+    course2Link.style.display = '';
+  } else {
+    course2Link.style.display = 'none';
   }
   $('#case-modal-link').onclick = (e) => {
     e.preventDefault();
